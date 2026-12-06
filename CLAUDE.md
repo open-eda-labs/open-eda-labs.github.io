@@ -8,6 +8,8 @@ Este repositório é o centro do laboratório **open-eda-labs**: workflows agên
 
 Decisão nova, tomada depois do plano, vira um ADR em `docs/adr/` (convenção em `docs/adr/README.md`). `graphify-out/graph.json` é o grafo do Graphify self-hosted com toda a organização indexada, a memória entre máquinas: consulte com `graphify query "<pergunta>" --seed <nó> --graph graphify-out/graph.json` antes de reler os documentos inteiros, e regenere pela skill `/graphify` quando documentos ou código mudarem. A página do projeto no GitHub Pages fica para depois (ADR-0003).
 
+Navegação de código durante a tarefa: CodeGraph (ADR-0010). Em cada repositório com `.codegraph/`, use `codegraph explore "<símbolo ou pergunta>"` (ou a ferramenta MCP `codegraph_explore`) antes de grep ou de ler arquivos inteiros. Se não estiver instalado, siga a seção "Como instalar" do ADR-0010.
+
 ## Regras que não se negociam
 
 - Nenhum dado, código ou nome da empresa do Rafa entra na org (D-24, D-27). Só dados sintéticos ou públicos.
