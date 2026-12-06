@@ -11,5 +11,7 @@ Convenção: `NNNN-titulo-curto.md`, numeração sequencial, com as seções Est
 | [0003](0003-repositorio-central-pagina-e-memoria.md) | Repositório central, página do projeto e memória em grafo | aceita em parte |
 | [0004](0004-modelo-padrao-do-laboratorio.md) | Modelo padrão do laboratório: `qwen3:4b` | aceita |
 | [0005](0005-correcao-total-e-regra-de-ouro.md) | Correção 100% na última versão; fix sempre no parent ou na lib | aceita |
-| [0006](0006-modelos-por-rota-no-gateway.md) | Modelos por rota no gateway; roteador por A/B em P4 (Decision-1.1 ou Switchyard) | proposta |
+| [0006](0006-modelos-por-rota-no-gateway.md) | Modelos por rota no gateway; roteador por A/B em P4 (Decision-1.1 ou Switchyard) | aceita, reduzida pelo ADR-0009 |
 | [0007](0007-n2-dentro-do-pod-do-fix.md) | N2 roda dentro do pod do fix, harness do agent-step-images como base da imagem | aceita |
+| [0008](0008-executor-argo-sem-ci-nativo-e-avaliador-por-saida.md) | Executor próprio sobre o Argo, P6 descartada; avaliador definido pela saída | aceita |
+| [0009](0009-fechamento-da-poc-escopo-e-definicoes.md) | Fechamento da PoC: escopo, corte e definições de P0, P1, P3 e P5 | aceita |

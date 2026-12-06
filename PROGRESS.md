@@ -4,6 +4,26 @@ Leia este arquivo no início de toda sessão e atualize-o ao fim de cada tarefa.
 
 ## Próximo passo
 
+### Fechamento da PoC (ADR-0008 e ADR-0009, prazo de 4 dias)
+
+Rafa, antes de tudo (bloqueiam o resto):
+
+1. [ ] Ultrabook: `make up`, `./check-model.sh`, `./footprint.sh` no `lab-infra` (fecha G-P2 e Q-10).
+2. [ ] Secret `github-packages-read` (PAT `read:packages`); incoming webhook do Slack; GitHub App do vuln fixer (ou PAT fine-grained de 7 dias, desvio do ADR-0009).
+3. [ ] Publicar a imagem do harness N2 no GHCR por tag.
+4. [ ] Assinar `docs/kill-criteria.md` (60% útil, 30% para, mediana abaixo de 120 s); licença Apache-2.0 e visibilidade pública dos repositórios; rulesets da `main` e 2FA.
+5. [ ] Espelhar no Plano Mestre vivo: D-45, ADRs 0004 a 0009, P4 não feita, P6 descartada, Q-08 e Q-11 respondidas.
+
+Claude, em ordem:
+
+1. [ ] `intake-adapter`: webhook do Grafana para `alert-event`, nome do Workflow por hash de `source` e `id`, 5xx em falha, Workflow de 4 passos, gerador de rajada (500 eventos em 10 s, 20% duplicata, 5% reentrega), suíte de injeção e canários, relatório G-P3.
+2. [ ] `triage-eval`: replay-set em JSONL (5 tipos, 50 ou mais casos), runbooks, `allowed-fields.md` derivado do schema com teste no `triage-contract`, juiz e auditoria cega, `docs/replay-report.md` (G-P1).
+3. [ ] `lab-infra`: MinIO (digest pinado, bucket `alert-payloads`) e LiteLLM só com `fix-n2`.
+4. [ ] P5 em cluster: 10 pacotes que voltaram como eval do N2 (meta de G-P5: 80%, 0 escrita fora do PR draft).
+5. [ ] `docs/poc-gate.md`, grafo (`/graphify . --update`, com `--force` se houver remoções) e este arquivo.
+
+### Antes do fechamento (itens anteriores que seguem valendo)
+
 Merges do kickoff ao ADR-0005 feitos; `demo-parent` e `demo-lib` 1.0.0 publicados no GitHub Packages.
 
 1. [ ] `agent-workflows` #3 (segunda rodada do fixer) → revisar e mergear. Três decisões para confirmar no corpo do PR.
@@ -33,6 +53,7 @@ Merges do kickoff ao ADR-0005 feitos; `demo-parent` e `demo-lib` 1.0.0 publicado
 
 | Data | Feito | Pendente | Decisões |
 | --- | --- | --- | --- |
+| 2026-12-06 | Grilling dos pontos em aberto: 14 decisões gravadas em ADR-0008 (executor próprio sobre Argo, P6 descartada por vendor lock-in, avaliador definido pela saída do workflow) e ADR-0009 (escopo, corte e definições de P0, P1, P3, P5). ADR-0006 aceito, reduzido à rota `fix-n2`. Sem código novo | Tudo da lista acima; nada rodou em cluster; grafo não regenerado (só documentos novos) | P4 não feita; P6 descartada; MinIO para o `dataref`; juiz de P1 com auditoria cega; PAT de 7 dias como desvio se a App não sair |
 | 2026-11-18 | N2: `agent-step-images` com Dockerfile (Cline CLI 3.0.74 por npm, binário único, JDK 21 e Maven), `n2-adapter` (179 linhas; 37 específicas do Cline), prompt `n2-migration.v1`, `AGENTS.md` do agente, testes (14, um com o Cline real contra modelo falso). `agent-workflows`: `FROM` a imagem do harness, `N2_HOOK`, gateway e chave no `fix`, `N2_PROMPT`/`N2_MODEL` no publish. Ensaio: snakeyaml fechado pelo Gemma 4 31B no NIM em 5 passos (28.007 tokens de entrada, 538 de saída, 112 s) | Imagens não construídas (sem Docker); LiteLLM e Secret não existem; ADR do gancho no pod; bug do `update-parent` sem colchetes (prova verde por engano com `~/.m2` velho). Grafo não regenerado nesta sub-sessão | Gancho N2 no pod do `fix` (Rafa); imagem dos passos `FROM` a do harness; Maven offline e nenhum segredo do pod no ambiente do agente; limite de passos contado no stream JSON do Cline |
 | 2026-11-18 | ADR-0006 proposto: LiteLLM obrigatório, rotas `fix-n2` (Gemma 4 31B no NIM free tier, testado com chave do ambiente; Kimi em ajuste, DeepSeek V4.1 Flash fora de linha; fine-tuning do Gemma descartado por custo), `simple` e `internal` (vLLM) e `classify`, decidida por A/B em P4 entre Decision-1.1 e Switchyard | Termos e retenção do NIM e da OpenRouter; versão, licença, API e GPU do Switchyard. Grafo sem o ADR novo (só documentos) | Switchyard volta do adiado como braço de P4; roteador só entra depois de P4; classe de dado decide a rota antes de qualquer roteador |
 | 2026-11-18 | Todos os PRs abertos mesclados. `demo-parent` e `demo-lib` 1.0.0 publicados por tag no GitHub Packages; `demo-service` compilado e testado (11 de 11) só com os artefatos baixados de lá. Segunda rodada do fixer (`agent-workflows` #3): detecta tag nova de parent e lib e abre o PR do serviço; medida com release 1.0.1 simulada (serviço sobe as duas versões, build e testes verdes, 46 advisories restantes, iguais aos da primeira rodada). Grafo do código regenerado com `--force` sobre as `main` mescladas (1.581 nós, 3.013 arestas) | Leitura do GitHub Packages pelo cluster. Grafo desatualizado para os documentos (sem a skill `/graphify` nesta sessão); o `.github` não estava clonado e ficou fora do grafo | Token do GitHub Packages como segredo de rede do ambiente cloud, nunca em variável. `settings.xml` do fixer num ConfigMap, token no Secret `github-packages-read` |

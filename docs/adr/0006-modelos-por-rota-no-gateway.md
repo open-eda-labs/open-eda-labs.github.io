@@ -2,7 +2,7 @@
 
 ## Estado
 
-Proposta em 2026-11-18 (Rafa). Revê o ADR-0004 (modelo padrão), o D-07 (AI Gateway), o D-16 (modelo local), a linha "'Auto', Switchyard, qualquer roteador" de "Descartado ou adiado" e a entrada do Switchyard no glossário ("fora da Fase 1"). A espelhar no Plano Mestre.
+Proposta em 2026-11-18; aceita em 2026-12-06 com o corte do ADR-0009 (só a rota `fix-n2` entra antes do fim da PoC). Revê o ADR-0004 (modelo padrão), o D-07 (AI Gateway), o D-16 (modelo local), a linha "'Auto', Switchyard, qualquer roteador" de "Descartado ou adiado" e a entrada do Switchyard no glossário ("fora da Fase 1"). A espelhar no Plano Mestre.
 
 ## Contexto
 
