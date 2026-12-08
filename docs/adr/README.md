@@ -16,3 +16,4 @@ Convenção: `NNNN-titulo-curto.md`, numeração sequencial, com as seções Est
 | [0008](0008-executor-argo-sem-ci-nativo-e-avaliador-por-saida.md) | Executor próprio sobre o Argo, P6 descartada; avaliador definido pela saída | aceita |
 | [0009](0009-fechamento-da-poc-escopo-e-definicoes.md) | Fechamento da PoC: escopo, corte e definições de P0, P1, P3 e P5 | aceita |
 | [0010](0010-codegraph-para-navegacao-de-codigo.md) | CodeGraph para navegação de código nas sessões (adendo ao desenvolvimento) | aceita |
+| [0011](0011-classe-de-dado-de-identificadores-de-codigo.md) | Identificadores de código são D0; anonimizar só dado pessoal ou de cliente | aceita |
