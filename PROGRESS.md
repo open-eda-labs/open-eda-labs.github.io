@@ -13,6 +13,7 @@ Rafa, antes de tudo (bloqueiam o resto):
 3. [ ] Publicar a imagem do harness N2 no GHCR por tag.
 4. [ ] Assinar `docs/kill-criteria.md` (60% útil, 30% para, mediana abaixo de 120 s); licença Apache-2.0 e visibilidade pública dos repositórios; rulesets da `main` e 2FA.
 5. [ ] Espelhar no Plano Mestre vivo: D-45, ADRs 0004 a 0009, P4 não feita, P6 descartada, Q-08 e Q-11 respondidas.
+6. [ ] Validar se o Gemma saiu do free tier do NIM: `google/gemma-3-12b-it` aparece em `/models`, mas responde HTTP 404 (ensaio de 2026-12-08, `triage-eval/docs/rehearsal.md`); o Gemma 4 31B não aparece. Isso decide o modelo do retry do G-P1 e a rota `fix-n2` (ADR-0006).
 
 Claude, em ordem:
 
