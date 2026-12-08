@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "agent-workflows/README.md": {
-    "mtime": 1796766345.1615832,
-    "seen": 1796766548.674572,
-    "ast_hash": "64412b1c54c0a17f4f7c762d6a64025f",
+    "mtime": 1796770926.4104686,
+    "seen": 1796770990.0106885,
+    "ast_hash": "7fb6e8930b6b845a7bb947909afea253",
     "semantic_hash": ""
   },
   "demo-service/README.md": {
@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "lab-infra/README.md": {
-    "mtime": 1796574911.692346,
-    "seen": 1796574977.6973975,
-    "ast_hash": "0b8fc031b056c287bc4761b1f67a8e89",
+    "mtime": 1796770969.049226,
+    "seen": 1796770990.01071,
+    "ast_hash": "1158098f9eea7ac5571a87ead26942dd",
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/CLAUDE.md": {
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/PROGRESS.md": {
-    "mtime": 1796766542.6305811,
-    "seen": 1796766548.6746023,
-    "ast_hash": "8970c119e6dba54b6591cf26e483ff0b",
+    "mtime": 1796770983.376091,
+    "seen": 1796770990.010716,
+    "ast_hash": "9bbd0e3c9e2d3c3321ac6ccadefbbac5",
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/README.md": {
@@ -420,9 +420,9 @@
     "semantic_hash": ""
   },
   "lab-infra/k8s/kustomization.yaml": {
-    "mtime": 1796574335.8003118,
-    "seen": 1796574977.697359,
-    "ast_hash": "649a1557d946eac27fe4b78bcedb4303",
+    "mtime": 1796770935.703216,
+    "seen": 1796770990.0106084,
+    "ast_hash": "adb4d1172aeae465502ee53da347aa8d",
     "semantic_hash": ""
   },
   "lab-infra/k8s/mlflow.yaml": {
@@ -486,9 +486,9 @@
     "semantic_hash": ""
   },
   "lab-infra/k8s/networkpolicy.yaml": {
-    "mtime": 1796254707.1441886,
-    "seen": 1796574977.6973643,
-    "ast_hash": "9e7d783821f5e73321cc9eba9ced84d9",
+    "mtime": 1796770935.7035081,
+    "seen": 1796770990.010614,
+    "ast_hash": "d88aad9b5ad69c4ba11451c34a392d85",
     "semantic_hash": ""
   },
   "agent-workflows/requirements-dev.txt": {
@@ -738,9 +738,9 @@
     "semantic_hash": ""
   },
   "lab-infra/k8s/minio.yaml": {
-    "mtime": 1796574321.968311,
-    "seen": 1796574977.69736,
-    "ast_hash": "5c20e7210812be8797c8083bc5be46c5",
+    "mtime": 1796770935.703775,
+    "seen": 1796770990.0106099,
+    "ast_hash": "49f1be56b2bb549143404d8d48dae68f",
     "semantic_hash": ""
   },
   "agent-step-images/docs/exit-cost.md": {
@@ -1266,9 +1266,9 @@
     "semantic_hash": ""
   },
   "agent-workflows/workflows/alert-triage.yaml": {
-    "mtime": 1796766510.4332573,
-    "seen": 1796766548.6743643,
-    "ast_hash": "007f4fb870ba05e88c6778e8a2c93ef5",
+    "mtime": 1796770926.4102085,
+    "seen": 1796770990.0104752,
+    "ast_hash": "7146fdb74107a5cc4deb5e8d594128fb",
     "semantic_hash": ""
   },
   "triage-eval/src/triage_eval/queries.yaml": {
@@ -1311,6 +1311,12 @@
     "mtime": 1796691494.4569952,
     "seen": 1796766548.67468,
     "ast_hash": "ef190b5c67cd42cbfe823d562259e55c",
+    "semantic_hash": ""
+  },
+  "lab-infra/k8s/ollama.yaml": {
+    "mtime": 1796770935.6911478,
+    "seen": 1796770990.0106158,
+    "ast_hash": "901dde9675cbbc019364f03777d80153",
     "semantic_hash": ""
   }
 }
