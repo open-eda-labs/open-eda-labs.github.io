@@ -26,7 +26,7 @@ Os portões de qualidade da org são lint, tipos e testes verdes. Nada mede se o
 
 - crapper: 12 funções com CRAP 10 ou mais. A pior é `report.compute` (CC 52, CRAP 52,1); depois `audit.sample` 17, `run._assemble` 16,1, `report._row` 16, `audit.score` 15,3, `judge.judge_run` 15. A cobertura é alta: o problema é complexidade, e a saída é dividir a função.
 - dryer: nenhuma duplicação a 0,8.
-- mutator: em andamento em 2026-12-08; resultado entra num commit seguinte.
+- mutator: 321 mutantes; 236 mortos, 60 sobreviventes e 25 em linhas sem cobertura (escore 80%). Sobreviventes por arquivo: `run.py` 13, `report.py` 12, `cli.py` 10, `judge.py` 9, `audit.py` 7, `llm.py` 6, `context.py` 2, `canary.py` 1. No `report.py`, vários estão em comparações de limiar (`>` trocado por `>=`, `==` por `!=`): os testes não fixam a borda dos limiares do G-P1.
 
 `intake-adapter` (Go):
 
