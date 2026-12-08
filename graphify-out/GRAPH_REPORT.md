@@ -1,14 +1,14 @@
 # Graph Report - user  (2026-12-08)
 
 ## Corpus Check
-- 186 files · ~140,408 words
+- 205 files · ~147,756 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 95 file(s) not represented in the graph (top: .edn 48, (none) 40, .properties 2)
-- WARNING: 95 of 293 files seen (32%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- Unclassified: 106 file(s) not represented in the graph (top: .edn 57, (none) 41, .properties 2)
+- WARNING: 106 of 325 files seen (33%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 2721 nodes · 6482 edges · 183 communities (148 shown, 35 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 423 edges (avg confidence: 0.88)
+- 2999 nodes · 7122 edges · 200 communities (163 shown, 37 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 459 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -19,8 +19,8 @@
 - PLANO_MESTRE.md
 - server.go
 - burstgen_test.go
-- pytest
-- P5 Vuln fixer Maven, PR-only
+- json
+- D-31: Notificação no Slack com CTA "Revisar PR"; human-in-the-loop é o review do PR; o agente nunca faz merge
 - triage-contract/.github/workflows/ci.yml
 - fix.py
 - testing.T
@@ -28,8 +28,8 @@
 - steps
 - .github/.github/workflows/ci.yml
 - File Structure
-- lab-infra/.github/workflows/ci.yml
-- .grafana
+- test_triage_steps.py
+- test_triage_e2e.py
 - containers
 - yamllint
 - org.junit.jupiter.api.Test
@@ -42,13 +42,13 @@
 - context.Context
 - test_canary.py
 - test_scan.py
-- triage-eval/.github/workflows/ci.yml
+- test_triage.py
 - n2-adapter
 - QueryRegistry
 - maven-settings.yaml
 - Design do intake-adapter (P3, G-P3)
 - audit_test.go
-- publish.py
+- common.py
 - Namespace argo
 - containers
 - parameters
@@ -94,7 +94,7 @@
 - check-model.sh
 - volumes
 - burst/main_test.go
-- E0 Aprovação e governança
+- read_json
 - name
 - volumes
 - jobs
@@ -119,6 +119,7 @@
 - spec
 - PersistentVolumeClaim minio
 - spec
+- Log4jCoreTest.java
 - Service intake-adapter
 - initContainers
 - securityContext
@@ -127,7 +128,7 @@
 - ADR-0008: Executor próprio sobre o Argo, P6 descartado, e avaliador definido pela saída do workflow
 - test_judge.py
 - metadata
-- ecma
+- contract.go
 - workspace/AGENTS.md
 - architecture/README.md
 - github.com/open-eda-labs/intake-adapter
@@ -135,18 +136,18 @@
 - Routes.java
 - pytest
 - run
-- Case
+- run.py
 - Client
 - contract/__init__.py
-- demo-service/.github/workflows/ci.yml
+- on
 - test_gen.py
-- bytes.Buffer
+- triage.py
 - App.java
-- ADR-0004: Modelo padrão do laboratório
+- jsonl.py
 - Design: replay offline de P1 no `triage-eval`
 - open-eda-labs.github.io/.github/workflows/ci.yml
 - steps
-- injection_test.go
+- spec
 - steps
 - test_allowed_fields.py
 - data
@@ -154,10 +155,10 @@
 - Medição do vuln fixer (ADR-0005): última release, parent, lib e service
 - O design
 - intake-adapter.yaml
-- WorkflowEventBinding + WorkflowTemplate alert-triage
+- fetch_event
 - Desenho
 - ADR-0010: CodeGraph para navegação de código nas sessões de desenvolvimento
-- zeroSource
+- dispatch_test.go
 - securityContext
 - ADR-0009: Fechamento da PoC: escopo, corte e definições de P0, P1, P3 e P5
 - ADR-0011: Identificadores de código são D0; anonimizar só dado pessoal ou de cliente
@@ -167,9 +168,25 @@
 - Runbook: latency
 - Runbook: metric_drift
 - Runbook: pool_saturation
+- demo-latency-p95.yaml
 - Review Focus
+- AppIntegrationTest
 - triage-eval
 - ADR-0005: Correção 100% na última versão e regra de ouro (parent e lib)
+- FixtureCollector
+- demo-error-rate-5xx.yaml
+- prometheus
+- container
+- demo-dependency-down.yaml
+- test_minio_reader
+- agent-workflows/.github/workflows/ci.yml
+- demo-metric-drift.yaml
+- securityContext
+- queries
+- alert-triage.yaml
+- volumeClaimTemplates
+- securityContext
+- templates
 
 ## God Nodes (most connected - your core abstractions)
 1. `P5 Vuln fixer Maven, PR-only` - 56 edges
@@ -177,23 +194,23 @@
 3. `demo-service` - 51 edges
 4. `triage-contract` - 42 edges
 5. `make_run()` - 37 edges
-6. `client()` - 35 edges
-7. `small_gates()` - 35 edges
-8. `Case` - 33 edges
-9. `P3 Intake e Workflow de 4 passos` - 33 edges
-10. `newEnv()` - 32 edges
+6. `Client` - 35 edges
+7. `client()` - 35 edges
+8. `small_gates()` - 35 edges
+9. `newEnv()` - 34 edges
+10. `P3 Intake e Workflow de 4 passos` - 33 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Decisão` --references--> `data`  [INFERRED]
   open-eda-labs.github.io/docs/adr/0009-fechamento-da-poc-escopo-e-definicoes.md → intake-adapter/internal/normalize/grafana.go
 - `Campos permitidos do alerta` --references--> `data`  [INFERRED]
   triage-contract/docs/allowed-fields.md → intake-adapter/internal/normalize/grafana.go
-- `Global Constraints` --references--> `data`  [INFERRED]
-  triage-eval/docs/superpowers/plans/2026-12-08-triage-eval-replay.md → intake-adapter/internal/normalize/grafana.go
-- `Medição de 2026-12-08` --references--> `Run()`  [INFERRED]
-  open-eda-labs.github.io/docs/adr/0012-ub-mode-crap-duplicacao-e-mutacao.md → intake-adapter/internal/burstgen/burstgen.go
-- `Task 1: `allowed-fields.md` no `triage-contract`` --references--> `data`  [INFERRED]
-  triage-eval/docs/superpowers/plans/2026-12-08-triage-eval-replay.md → intake-adapter/internal/normalize/grafana.go
+- `Task 2: triage-eval expõe `triage()`` --references--> `load_prompt()`  [INFERRED]
+  agent-workflows/docs/superpowers/plans/2026-12-08-alert-triage.md → triage-eval/src/triage_eval/context.py
+- `Task 2: triage-eval expõe `triage()`` --references--> `QueryRegistry`  [INFERRED]
+  agent-workflows/docs/superpowers/plans/2026-12-08-alert-triage.md → triage-eval/src/triage_eval/queries.py
+- `Task 3: agent-workflows `steps/triage` e `workflows/alert-triage.yaml`` --references--> `QueryRegistry`  [INFERRED]
+  agent-workflows/docs/superpowers/plans/2026-12-08-alert-triage.md → triage-eval/src/triage_eval/queries.py
 
 ## Import Cycles
 - None detected.
@@ -204,79 +221,79 @@
 - **Caminho mínimo da PoC: P0, P1, P3, P5 (todo no laboratório)** — open_eda_labs_github_io_docs_plano_mestre_p0, open_eda_labs_github_io_docs_plano_mestre_p1, open_eda_labs_github_io_docs_plano_mestre_p3, open_eda_labs_github_io_docs_plano_mestre_p5 [EXTRACTED 1.00]
 - **Workflow de triagem de quatro passos** — open_eda_labs_github_io_docs_plano_mestre_workflow_passo_1, open_eda_labs_github_io_docs_plano_mestre_workflow_passo_2, open_eda_labs_github_io_docs_plano_mestre_workflow_passo_3, open_eda_labs_github_io_docs_plano_mestre_workflow_passo_4 [EXTRACTED 1.00]
 
-## Communities (183 total, 35 thin omitted)
+## Communities (200 total, 37 thin omitted)
 
 ### Community 0 - "triage-contract"
-Cohesion: 0.08
-Nodes (44): D0 operacional, D1 interno, D2 pessoal (LGPD), D3 proibido, schemas/recommendation.schema.json, D-01: Cobrar independência do contrato entre as peças, não do produto que executa, D-09: Contrato de modelo: Chat Completions stateless, tools em JSON Schema, nomes lógicos, sem depender de tool_choice, D-10: Evento: envelope CloudEvents com data próprio; duplicata definida por source + id (+36 more)
+Cohesion: 0.06
+Nodes (63): D0 operacional, D1 interno, D2 pessoal (LGPD), D3 proibido, audit/, intake-adapter/, schemas/alert-event.json, schemas/recommendation.schema.json (+55 more)
 
 ### Community 1 - "demo-service"
-Cohesion: 0.13
-Nodes (41): Aviso: dependências vulneráveis de propósito; não corrigir fora do pipeline do vuln fixer; ignorar Dependabot e alertas do GitHub, Matriz de bumps medida em 2026-11-15: 20 de 20 batem com a proposta (12 verdes, 8 falhas), Dependência #1: log4j-core (+ log4j-api) 2.14.1 (CVE-2021-44228), Dependência #2: commons-text 1.9 (CVE-2022-42889), Dependência #3: guava 31.1-jre (CVE-2023-2976), Dependência #4: commons-io 2.6 (CVE-2021-29425), Dependência #5: httpclient 4.5.12 (CVE-2020-13956), Dependência #6: nimbus-jose-jwt 9.31 (CVE-2023-52428) (+33 more)
+Cohesion: 0.08
+Nodes (59): Custo de saída do harness do N2 (G-P5), Troca para OpenHands, Aviso: dependências vulneráveis de propósito; não corrigir fora do pipeline do vuln fixer; ignorar Dependabot e alertas do GitHub, Matriz de bumps medida em 2026-11-15: 20 de 20 batem com a proposta (12 verdes, 8 falhas), Dependência #1: log4j-core (+ log4j-api) 2.14.1 (CVE-2021-44228), Dependência #2: commons-text 1.9 (CVE-2022-42889), Dependência #3: guava 31.1-jre (CVE-2023-2976), Dependência #4: commons-io 2.6 (CVE-2021-29425) (+51 more)
 
 ### Community 3 - "P2 Laboratório base no notebook"
-Cohesion: 0.09
-Nodes (35): gRPC entre serviços próprios; HTTP+JSON só nas bordas externas, Contradição 6: "P0 e P1 primeiro; P2 e P3 em paralelo" contra P0 depender de P2, eval/toolcalling/cases/, eval/toolcalling/report.md, eval/toolcalling/run.py, eval/toolcalling/tools/, lab/argo/values.yaml, lab/footprint.md (+27 more)
+Cohesion: 0.10
+Nodes (34): gRPC entre serviços próprios; HTTP+JSON só nas bordas externas, eval/toolcalling/cases/, eval/toolcalling/report.md, eval/toolcalling/run.py, eval/toolcalling/tools/, lab/argo/values.yaml, lab/footprint.md, lab/k3s/ (+26 more)
 
 ### Community 4 - "test_schemas.py"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (17): cases(), load(), replaced(), string_leaves(), test_event_reference_matches_alert_event(), test_every_event_type_closes_data_with_ref(), test_every_invalid_example_has_a_rule(), test_invalid_example_fails_for_the_expected_reason() (+9 more)
 
 ### Community 5 - "PLANO_MESTRE.md"
 Cohesion: 0.09
-Nodes (45): Cenários de falha (latência, erro, OOM simulado com teto de 16 MB) em scenarios.yaml e chaos/run-scenarios.sh, demo-service como alvo da injeção de falhas do replay (cenários em chaos/), Contradição 1: P0 "Roda na empresa, sem infraestrutura nova" e "conjunto guardado em repositório interno", Contradição 2: Tabelas de etapas põem P0 e P1 na trilha Empresa, dependendo de Q-03, Q-04, Q-14, Contradição 3: G-P0 exige endpoint sancionado e autorização escrita: nunca passa, Contradição 4: P1 pede endpoint sancionado e avaliação cega e dupla; D-38 diz só Rafa, Contradição 7: G-PoC lista quatro condições sem G-P5, que D-37 exige, Contradição 8: Caminho mínimo: princípios P0, P1, P3, P5; tabela sem P5 (+37 more)
+Nodes (46): Cenários de falha (latência, erro, OOM simulado com teto de 16 MB) em scenarios.yaml e chaos/run-scenarios.sh, demo-service como alvo da injeção de falhas do replay (cenários em chaos/), Com 8 casos N2, a meta de 80% do G-P5 exige que o N2 resolva pelo menos 4, Contradição 1: P0 "Roda na empresa, sem infraestrutura nova" e "conjunto guardado em repositório interno", Contradição 2: Tabelas de etapas põem P0 e P1 na trilha Empresa, dependendo de Q-03, Q-04, Q-14, Contradição 3: G-P0 exige endpoint sancionado e autorização escrita: nunca passa, Contradição 4: P1 pede endpoint sancionado e avaliação cega e dupla; D-38 diz só Rafa, Contradição 6: "P0 e P1 primeiro; P2 e P3 em paralelo" contra P0 depender de P2 (+38 more)
 
 ### Community 6 - "server.go"
-Cohesion: 0.13
-Nodes (3): line, writerN, alert
+Cohesion: 0.12
+Nodes (6): line, alert, BenchmarkAppend(), assina(), TestCheck(), unix()
 
 ### Community 7 - "burstgen_test.go"
 Cohesion: 0.16
 Nodes (23): defaultClient(), p95ms(), Run(), base(), deliverCom(), servidor(), TestDefaultClient(), TestDeliverBadURL() (+15 more)
 
-### Community 8 - "pytest"
-Cohesion: 0.10
-Nodes (46): ADR-0012: Critérios do ub-mode para o código da org: CRAP, duplicação e mutação, Como instalar, Consequências, Contexto, Decisão, Dívida paga (2026-12-08), Estado, Medição de 2026-12-08 (+38 more)
+### Community 8 - "json"
+Cohesion: 0.11
+Nodes (24): _cell(), _per_type(), _pool(), _review_row(), _verdict_of(), _write_review(), write_findings(), read_jsonl() (+16 more)
 
-### Community 9 - "P5 Vuln fixer Maven, PR-only"
-Cohesion: 0.08
-Nodes (49): demo-service como alvo dos PRs draft do vuln fixer, Contradição 5: Arquitetura de referência diz executor condicional (D-18), mas D-18 foi substituída, Contradição 9: Q-09 "Bloqueia P5, E4" e P6 "Condicional (Q-09, Q-02)" contra D-28, Contradição 12: Tabela de custo com trial GitLab Ultimate, variante fora do escopo desde v1.5, Contradição 13: P5 diz E4 recebe vuln fixer, mas E4 depende de G-P6, Lacuna: Quem cria o GitHub App do passo de publicação (D-31) e onde fica a chave, CronWorkflow vuln-scan, docs/executor-comparison.md (+41 more)
+### Community 9 - "D-31: Notificação no Slack com CTA "Revisar PR"; human-in-the-loop é o review do PR; o agente nunca faz merge"
+Cohesion: 0.15
+Nodes (17): Contenção do demo-service: escuta só 127.0.0.1; /chaos/* exige JWT HS256 (503 sem segredo); sem entrada HTTP crua em API vulnerável; NetworkPolicy de egress; container sem root, Regras da org (perfil): só dados sintéticos ou públicos; tudo como código; PR com agente sem merge; classes D0-D3; convenção antes de configuração, Contradição 14: CLAUDE.md do handoff dizia "export da versão 1.7"; o plano é v1.8, Lacuna: Quem cria o GitHub App do passo de publicação (D-31) e onde fica a chave, passo de publicação sem modelo, D-02: Fase 1 e degraus Shadow/Recomendar read-only, sem credencial de escrita; exceção: passo de publicação do vuln fixer com token curto de GitHub App só para branch e PR draft no demo-service, D-24: Separar projeto pessoal e proposta corporativa; dado da empresa não entra no laboratório, D-27: Repositórios separados na GitHub organization open-eda-labs; dado ou código da empresa nunca entra nela (+9 more)
 
 ### Community 10 - "triage-contract/.github/workflows/ci.yml"
-Cohesion: 0.18
-Nodes (10): jobs, lint, uses, name, on, pull_request, push, permissions (+2 more)
+Cohesion: 0.25
+Nodes (7): name, on, pull_request, push, permissions, contents, branches
 
 ### Community 11 - "fix.py"
-Cohesion: 0.08
-Nodes (27): check_trace(), die(), ref(), apply(), count(), culprit(), edit_parent(), fail() (+19 more)
+Cohesion: 0.11
+Nodes (23): Ensaio do N2 (2026-11-18), ref(), apply(), count(), culprit(), edit_parent(), fail(), latest_tag() (+15 more)
 
 ### Community 12 - "testing.T"
-Cohesion: 0.10
-Nodes (51): Task 1: Esqueleto do módulo e conferência do cliente Argo, New(), Name(), TestFakeConcorrente(), TestFakeDuplicata(), TestFakeFailNext(), TestFakeFailRate(), TestFakeFailRateZeroNeverFails() (+43 more)
+Cohesion: 0.11
+Nodes (47): NewDailyCap(), NewSemaphore(), TestDailyCap(), TestDailyCapConcorrente(), TestDailyCapDiaUTC(), TestSemaphore(), TestSemaphoreConcorrente(), TestSemaphoreReleaseSolto() (+39 more)
 
 ### Community 13 - "test_fix.py"
-Cohesion: 0.10
-Nodes (36): patch_version(), release_plan(), fake_trial(), mk(), trial(), git_repo(), hook(), levels() (+28 more)
+Cohesion: 0.09
+Nodes (40): units(), ev(), fake_trial(), mk(), trial(), git_repo(), hook(), levels() (+32 more)
 
 ### Community 14 - "steps"
-Cohesion: 0.12
-Nodes (16): steps, B, GITHUB_ACTOR, GITHUB_TOKEN, env, name, run, uses (+8 more)
+Cohesion: 0.08
+Nodes (26): permissions, runs-on, steps, timeout-minutes, B, GITHUB_ACTOR, GITHUB_TOKEN, jobs (+18 more)
 
 ### Community 16 - ".github/.github/workflows/ci.yml"
 Cohesion: 0.18
 Nodes (10): jobs, lint, uses, name, on, pull_request, push, permissions (+2 more)
 
 ### Community 18 - "File Structure"
-Cohesion: 0.07
-Nodes (29): File Structure, Global Constraints, intake-adapter Implementation Plan, Review Focus, Task 11: Imagem, CI, README e roteiro de cluster, Task 13: Fechamento, Task 3: `internal/verify`: HMAC e janela, Task 4: `internal/normalize`: Grafana para `alert-event` (+21 more)
+Cohesion: 0.06
+Nodes (34): File Structure, Task 11: Imagem, CI, README e roteiro de cluster, Task 13: Fechamento, Task 1: Esqueleto do módulo e conferência do cliente Argo, Task 3: `internal/verify`: HMAC e janela, Task 4: `internal/normalize`: Grafana para `alert-event`, Task 5: `internal/dispatch`: nome, interface, Argo e Fake, Task 7: `internal/limits` (+26 more)
 
-### Community 20 - "lab-infra/.github/workflows/ci.yml"
-Cohesion: 0.25
-Nodes (7): name, on, pull_request, push, permissions, contents, branches
+### Community 20 - "test_triage_steps.py"
+Cohesion: 0.17
+Nodes (22): message(), main(), decide(), rec_recommended(), test_decide_evidencia_fora_do_caso_vira_failed(), test_decide_json_schema(), test_decide_modelo_fora_do_ar(), test_decide_modelo_so_recebe_source_id_data_sem_rule_name() (+14 more)
 
-### Community 21 - ".grafana"
-Cohesion: 0.24
-Nodes (7): Entry, errCode(), eventIDs(), traceparentOf(), item, request, server
+### Community 21 - "test_triage_e2e.py"
+Cohesion: 0.16
+Nodes (14): audit_lines(), env(), run_steps(), Slack, test_1_evento_invalido_para_antes_do_modelo_e_do_slack(), test_2_regra_sem_consultas_publica_failed(), test_3_modelo_fora_do_ar_ou_saida_invalida_publica_failed(), test_4_falha_do_slack_derruba_o_publish_e_audita() (+6 more)
 
 ### Community 22 - "containers"
 Cohesion: 0.13
@@ -287,8 +304,8 @@ Cohesion: 0.13
 Nodes (14): jobs, yamllint, name, on, workflow_call, permissions, contents, run (+6 more)
 
 ### Community 24 - "org.junit.jupiter.api.Test"
-Cohesion: 0.12
-Nodes (6): Resultado por pacote, Health, AppIntegrationTest, CommonsConfiguration2Test, JacksonDatabindTest, OrgJsonTest
+Cohesion: 0.21
+Nodes (4): Resultado por pacote, CommonsConfiguration2Test, JacksonDatabindTest, OrgJsonTest
 
 ### Community 26 - "RoleBinding vuln-fixer-executor"
 Cohesion: 0.07
@@ -299,44 +316,40 @@ Cohesion: 0.15
 Nodes (12): description, label, placeholder, body, attributes, id, type, validations (+4 more)
 
 ### Community 28 - "benchHandlerWith"
-Cohesion: 0.31
-Nodes (9): benchBody(), benchHandler(), benchHandlerWith(), BenchmarkGrafana(), BenchmarkGrafanaArgoLatency(), BenchmarkGrafanaParallel(), benchPost(), sign() (+1 more)
+Cohesion: 0.26
+Nodes (10): newHTTPServer(), serve(), TestNewHTTPServer(), benchBody(), benchHandler(), benchHandlerWith(), BenchmarkGrafana(), BenchmarkGrafanaArgoLatency() (+2 more)
 
 ### Community 29 - "agent-step-images/.github/workflows/ci.yml"
 Cohesion: 0.15
 Nodes (17): runs-on, steps, timeout-minutes, jobs, image, lint, test, uses (+9 more)
 
 ### Community 30 - "agent-workflows/.github/workflows/ci.yml"
-Cohesion: 0.09
-Nodes (26): B, runs-on, steps, timeout-minutes, jobs, image, lint, test (+18 more)
+Cohesion: 0.12
+Nodes (23): B, runs-on, steps, timeout-minutes, jobs, image, lint, test (+15 more)
 
 ### Community 31 - "PLANO_MESTRE.md"
-Cohesion: 0.08
-Nodes (44): WSL2, Contradição 14: CLAUDE.md do handoff dizia "export da versão 1.7"; o plano é v1.8, audit/, intake-adapter/, schemas/alert-event.json, tests/burst/, tests/injection-pt/, D-04: Intake adapter próprio na frente do Argo; nunca expor o Argo Server (+36 more)
+Cohesion: 0.06
+Nodes (68): WSL2, Contradição 5: Arquitetura de referência diz executor condicional (D-18), mas D-18 foi substituída, Contradição 9: Q-09 "Bloqueia P5, E4" e P6 "Condicional (Q-09, Q-02)" contra D-28, Contradição 12: Tabela de custo com trial GitLab Ultimate, variante fora do escopo desde v1.5, Contradição 13: P5 diz E4 recebe vuln fixer, mas E4 depende de G-P6, Lacuna: Linguagem do intake-adapter e dos passos sem modelo, Lacuna: gRPC entre serviços próprios (Argo Server gRPC a confirmar em P3), ADR unificado de E0 (+60 more)
 
 ### Community 32 - "context.Context"
-Cohesion: 0.06
-Nodes (32): plan, Result, argo, wfClient, config, A confirmar no cluster, Pré-requisitos, Registro dos resultados (+24 more)
+Cohesion: 0.07
+Nodes (25): plan, Result, Global Constraints, intake-adapter Implementation Plan, Review Focus, Task 6: `internal/payload`: Store, Respostas da revisão do construtor, Config (+17 more)
 
 ### Community 33 - "test_canary.py"
-Cohesion: 0.15
-Nodes (20): Finding, _in_replay_set(), refuse_replay_set(), scan(), scan_run(), write_findings(), test_ancestor_and_symlink_skip_replay_set(), test_clean_dir() (+12 more)
+Cohesion: 0.16
+Nodes (17): Finding, _in_replay_set(), refuse_replay_set(), scan(), scan_run(), test_ancestor_and_symlink_skip_replay_set(), test_clean_dir(), test_cli_clean_exit_zero() (+9 more)
 
 ### Community 34 - "test_scan.py"
-Cohesion: 0.10
-Nodes (21): n2_versions(), recommendation(), traceparent(), validate(), events(), main(), scan(), test_check_trace_one_trace_per_round() (+13 more)
-
-### Community 35 - "triage-eval/.github/workflows/ci.yml"
-Cohesion: 0.25
-Nodes (7): name, on, pull_request, push, permissions, contents, branches
-
-### Community 36 - "n2-adapter"
 Cohesion: 0.15
-Nodes (3): Custo de saída do harness do N2 (G-P5), Linha de base (Cline CLI 3.0.74, 2026-11-18), Troca para OpenHands
+Nodes (13): traceparent(), event_name(), events(), main(), scan(), test_contract_copy_matches_pinned_origin(), ev(), test_advisory_without_cve_or_ghsa_is_skipped() (+5 more)
+
+### Community 35 - "test_triage.py"
+Cohesion: 0.12
+Nodes (15): collector, description, query_id, rules, queries, rule_id, test_known(), test_one_rule_per_alert_type() (+7 more)
 
 ### Community 37 - "QueryRegistry"
-Cohesion: 0.12
-Nodes (15): _evidence(), _fill(), generate(), _hex(), _pick_insufficient(), _pick_signals(), Evidence, _Model (+7 more)
+Cohesion: 0.16
+Nodes (10): _evidence(), _fill(), generate(), _hex(), _pick_insufficient(), _pick_signals(), _File, _Query (+2 more)
 
 ### Community 38 - "maven-settings.yaml"
 Cohesion: 0.29
@@ -347,12 +360,12 @@ Cohesion: 0.22
 Nodes (8): Abordagens consideradas, Design do intake-adapter (P3, G-P3), Fica para quem constrói, Intenção, Metas, Não-metas, Não verificado, Restrições
 
 ### Community 40 - "audit_test.go"
-Cohesion: 0.11
-Nodes (24): Task 10: `cmd/` e testes de rajada e injeção, Log, hashOf(), Open(), entry(), TestClose(), TestConcurrentAppendVerifies(), TestFailedWriteDoesNotAdvanceChain() (+16 more)
+Cohesion: 0.09
+Nodes (28): failingWriter, shortWriter, writerN, Task 10: `cmd/` e testes de rajada e injeção, Task 8: `internal/audit`, hashOf(), Open(), entry() (+20 more)
 
-### Community 41 - "publish.py"
-Cohesion: 0.27
-Nodes (4): post(), existing(), git(), open_pr()
+### Community 41 - "common.py"
+Cohesion: 0.09
+Nodes (21): check_trace(), die(), n2_versions(), post(), recommendation(), validate(), main(), message() (+13 more)
 
 ### Community 42 - "Namespace argo"
 Cohesion: 0.18
@@ -391,8 +404,8 @@ Cohesion: 0.18
 Nodes (11): command, env, image, volumeMounts, name, value, valueFrom, container (+3 more)
 
 ### Community 53 - "test_publish_notify.py"
-Cohesion: 0.10
-Nodes (28): main(), message(), check_patches(), main(), pr_body(), event_name(), test_contract_copy_matches_pinned_origin(), branch_of() (+20 more)
+Cohesion: 0.13
+Nodes (21): check_patches(), branch_of(), capture(), heads(), sh(), svc(), test_check_patches_accepts_look_alikes_and_enforces_line_limit(), test_check_patches_accepts_parent_version_and_lib_property() (+13 more)
 
 ### Community 54 - "containers"
 Cohesion: 0.12
@@ -471,8 +484,8 @@ Cohesion: 0.33
 Nodes (5): apiVersion, data, kind, influxdb.yaml, ConfigMap grafana-datasources
 
 ### Community 73 - "test_adapter.py"
-Cohesion: 0.12
-Nodes (11): adapter(), test_empty_diff(), test_forbidden_diff_is_refused(), test_green_writes_patch_that_applies_on_the_input_repo(), test_prompt_carries_the_log_and_the_agent_gets_no_secret(), test_real_cline_against_fake_model(), test_red_verify_writes_nothing(), test_step_limit_and_timeout_stop_the_harness() (+3 more)
+Cohesion: 0.14
+Nodes (10): adapter(), test_empty_diff(), test_forbidden_diff_is_refused(), test_green_writes_patch_that_applies_on_the_input_repo(), test_prompt_carries_the_log_and_the_agent_gets_no_secret(), test_real_cline_against_fake_model(), test_red_verify_writes_nothing(), test_step_limit_and_timeout_stop_the_harness() (+2 more)
 
 ### Community 74 - "vuln-fix.yaml"
 Cohesion: 0.40
@@ -487,16 +500,16 @@ Cohesion: 0.40
 Nodes (5): drop, securityContext, allowPrivilegeEscalation, capabilities, readOnlyRootFilesystem
 
 ### Community 77 - "grafana.go"
-Cohesion: 0.09
-Nodes (31): Task 2: `internal/contract`: schema, validador e deriva, BenchmarkValidate(), compile(), engine(), TestCopyMatchesPinnedOrigin(), TestExamples(), TestPatternEnforced(), Validate() (+23 more)
+Cohesion: 0.11
+Nodes (31): Sign(), TestDeliverSignsAndStamps(), BenchmarkFromGrafana(), FromGrafana(), Alert, observed(), parseWebhook(), fixture() (+23 more)
 
 ### Community 78 - "CLAUDE.md"
-Cohesion: 0.08
-Nodes (36): Contenção do demo-service: escuta só 127.0.0.1; /chaos/* exige JWT HS256 (503 sem segredo); sem entrada HTTP crua em API vulnerável; NetworkPolicy de egress; container sem root, Perguntas para o Rafa na proposta (8): major bump N2 ou N3; critério do re-scan; família = 1 PR; caso artificial de groupId em property; Jetty como servidor; JDK 21 ou 25; quantas falhas no gate; ordem e base, Checklist de PR: Nenhum dado ou nome de empresa, nenhum segredo, Checklist de PR: Versões pinadas (D-40), Checklist de PR: PROGRESS.md atualizado, se aplicável, Checklist de PR: Nenhuma classe D2 ou D3 em exemplos, fixtures ou logs (D-42), Convenções herdadas por todos os repositórios: issue form (tarefa), template de PR; CODEOWNERS e .editorconfig não são herdados, N3: sem versão corrigida na mesma linha (backport); fora de P5 (+28 more)
+Cohesion: 0.07
+Nodes (37): name, Perguntas para o Rafa na proposta (8): major bump N2 ou N3; critério do re-scan; família = 1 PR; caso artificial de groupId em property; Jetty como servidor; JDK 21 ou 25; quantas falhas no gate; ordem e base, Checklist de PR: Nenhum dado ou nome de empresa, nenhum segredo, Checklist de PR: Versões pinadas (D-40), Checklist de PR: PROGRESS.md atualizado, se aplicável, Checklist de PR: Nenhuma classe D2 ou D3 em exemplos, fixtures ou logs (D-42), Convenções herdadas por todos os repositórios: issue form (tarefa), template de PR; CODEOWNERS e .editorconfig não são herdados, Workflow reutilizável de lint (yamllint, config embutida; ci.yml de cada repo o chama via @main, a virar SHA) (+29 more)
 
 ### Community 79 - "Workflow reutilizável de lint (yamllint, config embutida; ci.yml de cada repo o chama via @main, a virar SHA)"
-Cohesion: 0.22
-Nodes (8): name, on, pull_request, push, permissions, contents, branches, Workflow reutilizável de lint (yamllint, config embutida; ci.yml de cada repo o chama via @main, a virar SHA)
+Cohesion: 0.15
+Nodes (11): name, on, pull_request, push, permissions, contents, branches, imagem do harness em agent-step-images (+3 more)
 
 ### Community 80 - "footprint.sh"
 Cohesion: 0.50
@@ -519,12 +532,12 @@ Cohesion: 0.40
 Nodes (5): name, volumes, configMap, emptyDir, name
 
 ### Community 86 - "burst/main_test.go"
-Cohesion: 0.19
+Cohesion: 0.21
 Nodes (12): main(), newFlags(), run(), env(), roda(), TestFlagDefaults(), TestRunErrorFromBurst(), TestRunFailuresExitOne() (+4 more)
 
-### Community 87 - "E0 Aprovação e governança"
+### Community 87 - "read_json"
 Cohesion: 0.17
-Nodes (14): Regras da org (perfil): só dados sintéticos ou públicos; tudo como código; PR com agente sem merge; classes D0-D3; convenção antes de configuração, ADR unificado de E0, kill-criteria.md da Fase 2, D-05: Argo Workflows é a camada neutra de triagem, D-24: Separar projeto pessoal e proposta corporativa; dado da empresa não entra no laboratório, D-27: Repositórios separados na GitHub organization open-eda-labs; dado ou código da empresa nunca entra nela, E0 Aprovação e governança, G-E0 (+6 more)
+Nodes (16): main(), read_json(), write_json(), main(), load_env(), test_collect_main(), test_collect_main_evento_sem_rule_id(), test_collect_main_regra_desconhecida_e_work_padrao() (+8 more)
 
 ### Community 88 - "name"
 Cohesion: 0.16
@@ -547,8 +560,8 @@ Cohesion: 0.25
 Nodes (8): metadata, name, requests, accessModes, resources, metadata, spec, volumeClaimTemplates
 
 ### Community 94 - "Passos"
-Cohesion: 0.29
-Nodes (7): 1. Conferir o adapter e abrir o acesso, 2. Um webhook assinado, depois o Grafana, 3. Rajada pelo port-forward, 4. Comparar o cliente, a auditoria e o Argo, 5. Derrubar uma réplica do argo-server durante a rajada, 6. Modo síncrono e `--event-async-dispatch`, Passos
+Cohesion: 0.17
+Nodes (11): 1. Conferir o adapter e abrir o acesso, 2. Um webhook assinado, depois o Grafana, 3. Rajada pelo port-forward, 4. Comparar o cliente, a auditoria e o Argo, 5. Derrubar uma réplica do argo-server durante a rajada, 6. Modo síncrono e `--event-async-dispatch`, A confirmar no cluster, Passos (+3 more)
 
 ### Community 95 - "intake-adapter.yaml"
 Cohesion: 0.25
@@ -596,19 +609,19 @@ Nodes (17): ports, to, podSelector, from, ports, app, spec, matchLabels (+9 more
 
 ### Community 107 - "report.py"
 Cohesion: 0.06
-Nodes (97): Agreement, data_records(), _parse(), Truth, _agreement_line(), _audit_problem(), _canary_metric(), _check_retry_cases() (+89 more)
+Nodes (95): Agreement, _parse(), _agreement_line(), _audit_problem(), _canary_metric(), _check_retry_cases(), _code_fix(), compute() (+87 more)
 
 ### Community 108 - "intake-adapter/main_test.go"
-Cohesion: 0.11
-Nodes (25): exec(), loadConfig(), main(), newHTTPServer(), run(), serve(), envOf(), freeAddr() (+17 more)
+Cohesion: 0.14
+Nodes (23): exec(), loadConfig(), main(), run(), envOf(), freeAddr(), mac(), minimal() (+15 more)
 
 ### Community 109 - "schema"
-Cohesion: 0.18
-Nodes (11): jobs, lint, schema, uses, runs-on, steps, timeout-minutes, run (+3 more)
+Cohesion: 0.11
+Nodes (18): jobs, lint, schema, uses, name, on, pull_request, push (+10 more)
 
 ### Community 110 - "test_run.py"
-Cohesion: 0.14
-Nodes (41): read_jsonl(), _load_done(), run_set(), client(), good(), hyp(), invoke(), _kw() (+33 more)
+Cohesion: 0.13
+Nodes (46): _load_done(), run_set(), test_run_set_refuses_replay_set(), test_run_set_writes_canary_json(), client(), good(), hyp(), invoke() (+38 more)
 
 ### Community 111 - "spec"
 Cohesion: 0.25
@@ -647,56 +660,56 @@ Cohesion: 0.33
 Nodes (5): ADR-0008: Executor próprio sobre o Argo, P6 descartado, e avaliador definido pela saída do workflow, Consequências, Contexto, Decisão, Estado
 
 ### Community 121 - "test_judge.py"
-Cohesion: 0.09
-Nodes (50): Handler, append_jsonl(), _line(), write_jsonl(), _categories_ok(), _check_resume(), _check_set_version(), _check_stray() (+42 more)
+Cohesion: 0.19
+Nodes (30): Handler, judge_case(), answer(), judged(), mk(), pick(), reply(), result() (+22 more)
 
 ### Community 122 - "metadata"
 Cohesion: 0.60
 Nodes (5): metadata, name, namespace, metadata, metadata
 
+### Community 123 - "contract.go"
+Cohesion: 0.12
+Nodes (9): ecma, Task 2: `internal/contract`: schema, validador e deriva, BenchmarkValidate(), compile(), engine(), TestCopyMatchesPinnedOrigin(), TestExamples(), TestPatternEnforced() (+1 more)
+
 ### Community 138 - "metrics"
 Cohesion: 0.10
 Nodes (31): direction, go, no_go, direction, go, no_go, op, value (+23 more)
 
-### Community 139 - "Routes.java"
-Cohesion: 0.14
-Nodes (6): Endpoint GET /chaos/scenarios, Endpoint GET /health, Endpoint GET /metrics, Endpoint GET /work, Endpoint POST /chaos/scenario, Routes
-
 ### Community 140 - "pytest"
 Cohesion: 0.06
-Nodes (37): ChatResult, Endpoint, _int_or_none(), LLMError, run_args(), test_audit_sample_all_flag(), test_errors_go_to_stderr(), test_gen_defaults_reproduce_the_frozen_set() (+29 more)
+Nodes (73): ADR-0012: Critérios do ub-mode para o código da org: CRAP, duplicação e mutação, Como instalar, Consequências, Contexto, Decisão, Dívida paga (2026-12-08), Estado, Medição de 2026-12-08 (+65 more)
 
 ### Community 141 - "run"
-Cohesion: 0.14
-Nodes (11): Task 11: Relatório (`report`) e limiares, Task 9: Juiz (`judge`) e lista para o Gemma, audit_sample(), audit_score(), canary(), gen(), judge(), main() (+3 more)
-
-### Community 142 - "Case"
 Cohesion: 0.13
-Nodes (18): Task 6: Contexto e prompt `triage.v1`, build_messages(), model_output_schema(), Case, _assemble(), _base(), _failed(), _hypotheses_ok() (+10 more)
+Nodes (12): audit_sample(), audit_score(), canary(), gen(), judge(), main(), report(), run() (+4 more)
+
+### Community 142 - "run.py"
+Cohesion: 0.10
+Nodes (26): alert-triage Implementation Plan, Global Constraints, Review Focus, Task 1: intake-adapter grava o evento normalizado e passa `event-ref`, Task 2: triage-eval expõe `triage()`, Task 3: agent-workflows `steps/triage` e `workflows/alert-triage.yaml`, Collector, decide() (+18 more)
 
 ### Community 143 - "Client"
-Cohesion: 0.47
-Nodes (3): Client, test_cli_timeout_attempts_recorded_and_run_value_error_exits_2(), mk()
+Cohesion: 0.16
+Nodes (3): ChatResult, Client, _int_or_none()
 
 ### Community 144 - "contract/__init__.py"
-Cohesion: 0.13
-Nodes (13): Task 2: Esqueleto do pacote e contrato pinado, _message(), recommendation_schema(), _schema(), _validate(), validate_alert_event(), validate_recommendation(), _validator() (+5 more)
+Cohesion: 0.09
+Nodes (16): Task 2: Esqueleto do pacote e contrato pinado, model_output_schema(), _message(), recommendation_schema(), _schema(), _validate(), validate_recommendation(), _validator() (+8 more)
 
-### Community 145 - "demo-service/.github/workflows/ci.yml"
-Cohesion: 0.13
-Nodes (15): permissions, runs-on, timeout-minutes, jobs, build, lint, uses, name (+7 more)
+### Community 145 - "on"
+Cohesion: 0.50
+Nodes (4): on, pull_request, push, branches
 
 ### Community 146 - "test_gen.py"
-Cohesion: 0.17
-Nodes (20): Task 4: Gerador e conjunto `v1` congelado, collector, description, query_id, rules, queries, rule_id, _bytes() (+12 more)
+Cohesion: 0.25
+Nodes (15): Task 4: Gerador e conjunto `v1` congelado, validate_alert_event(), _bytes(), _gen(), test_canaries_only_in_raw(), test_counts(), test_deterministic(), test_distractor_keeps_decisive_right_cause_evidence() (+7 more)
 
-### Community 147 - "bytes.Buffer"
-Cohesion: 0.12
-Nodes (9): failingWriter, shortWriter, Task 7: `internal/limits`, Semaphore, KillSwitch(), TestKillSwitch(), fillSem, flaky (+1 more)
+### Community 147 - "triage.py"
+Cohesion: 0.18
+Nodes (6): digest(), work_dir(), audit(), main(), collector_failed(), test_work_dir_padrao_e_env()
 
-### Community 149 - "ADR-0004: Modelo padrão do laboratório"
-Cohesion: 0.33
-Nodes (5): ADR-0004: Modelo padrão do laboratório, Consequências, Contexto, Decisão, Estado
+### Community 149 - "jsonl.py"
+Cohesion: 0.21
+Nodes (8): append_jsonl(), _line(), write_jsonl(), _case(), test_extra_field_rejected(), test_jsonl_roundtrip(), test_truth_code_fix_incoherent_rejected(), _truth()
 
 ### Community 150 - "Design: replay offline de P1 no `triage-eval`"
 Cohesion: 0.17
@@ -707,32 +720,32 @@ Cohesion: 0.18
 Nodes (10): jobs, lint, uses, name, on, pull_request, push, permissions (+2 more)
 
 ### Community 152 - "steps"
-Cohesion: 0.18
-Nodes (11): jobs, lint, test, uses, run, uses, with, runs-on (+3 more)
+Cohesion: 0.11
+Nodes (18): jobs, lint, test, uses, name, on, pull_request, push (+10 more)
 
-### Community 153 - "injection_test.go"
-Cohesion: 0.38
-Nodes (8): Sign(), TestDeliverSignsAndStamps(), alerta(), normalizar(), post(), TestInjection(), TestInjectionRuleNameKnownGap(), vaza()
+### Community 153 - "spec"
+Cohesion: 0.15
+Nodes (13): parameters, serviceAccountName, name, spec, arguments, automountServiceAccountToken, entrypoint, executor (+5 more)
 
 ### Community 154 - "steps"
-Cohesion: 0.20
-Nodes (10): schemas, runs-on, steps, timeout-minutes, name, run, uses, with (+2 more)
+Cohesion: 0.15
+Nodes (13): jobs, lint, schemas, uses, runs-on, steps, timeout-minutes, name (+5 more)
 
 ### Community 155 - "test_allowed_fields.py"
 Cohesion: 0.38
 Nodes (8): rows(), test_classes_valid(), test_no_duplicate_rows(), test_only_rule_name_is_withheld(), test_rule_name_not_sent(), test_sent_column_is_sim_or_nao(), test_table_matches_schema(), Task 1: `allowed-fields.md` no `triage-contract`
 
 ### Community 156 - "data"
-Cohesion: 0.28
-Nodes (8): Anti-metas, data, event, Task 7: Runner (`run`), `allowed-fields.md` no `triage-contract`, Juiz (`judge`), Objetivos, Runner (`run`)
+Cohesion: 0.20
+Nodes (9): Anti-metas, data, event, Global Constraints, Replay offline de P1 (`triage-eval`): plano de implementação, `allowed-fields.md` no `triage-contract`, Juiz (`judge`), Objetivos (+1 more)
 
 ### Community 157 - "Ensaio no NIM (2026-12-08)"
 Cohesion: 0.22
 Nodes (8): Casos, Comandos, Ensaio no NIM (2026-12-08), Juiz, Modelos, O que quebrou, Observações, Resultado por caso
 
 ### Community 158 - "Medição do vuln fixer (ADR-0005): última release, parent, lib e service"
-Cohesion: 0.22
-Nodes (8): Como foi medido, Conferência final, Ensaio do N2 (2026-11-18), Fecho, Limites desta medição, Medição do vuln fixer (ADR-0005): última release, parent, lib e service, Reexecução depois da revisão externa (2026-11-17), Segunda rodada: o serviço depois da release de parent e lib (2026-11-18)
+Cohesion: 0.29
+Nodes (7): Como foi medido, Conferência final, Fecho, Limites desta medição, Medição do vuln fixer (ADR-0005): última release, parent, lib e service, Reexecução depois da revisão externa (2026-11-17), Segunda rodada: o serviço depois da release de parent e lib (2026-11-18)
 
 ### Community 159 - "O design"
 Cohesion: 0.25
@@ -742,9 +755,9 @@ Nodes (8): Auditoria cega (`audit`), Caso e gabarito, CI, Consultas fixas, Gate 
 Cohesion: 0.25
 Nodes (7): ServiceAccount intake-adapter, Secret intake-adapter-argo-token, apiVersion, kind, type, apiVersion, kind
 
-### Community 161 - "WorkflowEventBinding + WorkflowTemplate alert-triage"
-Cohesion: 0.43
-Nodes (7): WorkflowEventBinding + WorkflowTemplate alert-triage, D-12: Auditoria append-only desde o dia 1, fora do OTel; tracing reduzido a trace_id propagado, Passo 1: checar dedup e orçamento, Passo 2: coletar evidência por consultas read-only fixas, Passo 3: uma chamada ao modelo com saída no schema de recomendação, Passo 4: passo sem modelo valida a saída e publica pelo contrato neutro, Auditoria append-only encadeada por hash
+### Community 161 - "fetch_event"
+Cohesion: 0.23
+Nodes (9): fetch_event(), test_fetch_event_id_diferente(), test_fetch_event_invalido_pelo_contrato(), test_fetch_event_nao_e_objeto_json(), test_fetch_event_ref_invalido(), test_fetch_event_ref_passa_bucket_e_chave(), test_fetch_event_traceparent_do_parametro_invalido(), test_fetch_event_usa_o_traceparent_do_parametro() (+1 more)
 
 ### Community 162 - "Desenho"
 Cohesion: 0.29
@@ -753,6 +766,10 @@ Nodes (7): Autenticação, Desenho, Estrutura do repositório, Fluxo de uma entr
 ### Community 163 - "ADR-0010: CodeGraph para navegação de código nas sessões de desenvolvimento"
 Cohesion: 0.29
 Nodes (6): ADR-0010: CodeGraph para navegação de código nas sessões de desenvolvimento, Como instalar, Consequências, Contexto, Decisão, Estado
+
+### Community 164 - "dispatch_test.go"
+Cohesion: 0.09
+Nodes (18): argo, wfClient, zeroSource, config, Task 12: Manifestos no `lab-infra` (repositório separado), ArgoConfig, NewArgo(), newArgo() (+10 more)
 
 ### Community 165 - "securityContext"
 Cohesion: 0.33
@@ -767,8 +784,8 @@ Cohesion: 0.33
 Nodes (5): ADR-0011: Identificadores de código são D0; anonimizar só dado pessoal ou de cliente, Consequências, Contexto, Decisão, Estado
 
 ### Community 168 - "Critérios de parada de P1 (G-P1)"
-Cohesion: 0.33
-Nodes (6): Critérios de parada de P1 (G-P1), Em aberto para o Rafa, Entre os limiares, Limiares, Modelos, O que o veredicto olha
+Cohesion: 0.25
+Nodes (7): D-20: Fixar limiares e critérios de morte antes de ligar qualquer etapa, Critérios de parada de P1 (G-P1), Em aberto para o Rafa, Entre os limiares, Limiares, Modelos, O que o veredicto olha
 
 ### Community 169 - "Runbook: dependency_down"
 Cohesion: 0.33
@@ -790,33 +807,93 @@ Nodes (5): Causas prováveis e ação esperada, Como decidir, Consultas de evid�
 Cohesion: 0.33
 Nodes (5): Causas prováveis e ação esperada, Como decidir, Consultas de evidência, Runbook: pool_saturation, Sintoma
 
+### Community 174 - "demo-latency-p95.yaml"
+Cohesion: 0.18
+Nodes (10): db, slow-query-stats, deploys, recent-deploys, loki, slow-request-logs, prometheus, http-request-rate (+2 more)
+
 ### Community 175 - "Review Focus"
-Cohesion: 0.22
-Nodes (8): Global Constraints, Replay offline de P1 (`triage-eval`): plano de implementação, Review Focus, Task 10: Auditoria cega (`audit`), Task 12: Documentação, `kill-criteria.md` e ensaio no NIM, Task 3: Modelos, JSONL e registro de consultas, Task 5: Cliente da API compatível com OpenAI, Task 8: Gate de canários
+Cohesion: 0.20
+Nodes (10): Review Focus, Task 10: Auditoria cega (`audit`), Task 11: Relatório (`report`) e limiares, Task 12: Documentação, `kill-criteria.md` e ensaio no NIM, Task 3: Modelos, JSONL e registro de consultas, Task 5: Cliente da API compatível com OpenAI, Task 6: Contexto e prompt `triage.v1`, Task 7: Runner (`run`) (+2 more)
 
 ### Community 179 - "ADR-0005: Correção 100% na última versão e regra de ouro (parent e lib)"
 Cohesion: 0.33
 Nodes (5): ADR-0005: Correção 100% na última versão e regra de ouro (parent e lib), Consequências, Contexto, Decisão, Estado
 
+### Community 180 - "FixtureCollector"
+Cohesion: 0.24
+Nodes (6): FixtureCollector, gather(), test_fixture_collector_valor_e_padrao(), test_fixture_vazia_e_sem_resultados(), test_gather_regra_desconhecida_e_arquivo_ausente(), test_toda_regra_do_registro_tem_fixture_completa()
+
+### Community 181 - "demo-error-rate-5xx.yaml"
+Cohesion: 0.20
+Nodes (9): deploys, config-changes, recent-deploys, loki, dependency-error-logs, error-stack-traces, prometheus, http-5xx-ratio (+1 more)
+
+### Community 182 - "prometheus"
+Cohesion: 0.20
+Nodes (9): db, open-connections-by-client, slow-query-stats, loki, connection-timeout-logs, prometheus, hikari-active-connections, hikari-pending-threads (+1 more)
+
+### Community 183 - "container"
+Cohesion: 0.20
+Nodes (10): command, env, image, volumeMounts, name, value, valueFrom, container (+2 more)
+
+### Community 184 - "demo-dependency-down.yaml"
+Cohesion: 0.22
+Nodes (8): deploys, recent-deploys, loki, auth-failure-logs, dependency-connect-logs, prometheus, dependency-probe-success, outbound-error-ratio
+
+### Community 189 - "test_minio_reader"
+Cohesion: 0.22
+Nodes (3): minio_reader(), read(), test_minio_reader()
+
+### Community 190 - "agent-workflows/.github/workflows/ci.yml"
+Cohesion: 0.25
+Nodes (7): name, on, pull_request, push, permissions, contents, branches
+
+### Community 191 - "demo-metric-drift.yaml"
+Cohesion: 0.25
+Nodes (7): deploys, recent-deploys, loki, metric-registration-logs, prometheus, metric-baseline-comparison, upstream-request-rate
+
+### Community 192 - "securityContext"
+Cohesion: 0.29
+Nodes (7): type, fsGroup, runAsGroup, runAsNonRoot, runAsUser, seccompProfile, securityContext
+
+### Community 193 - "queries"
+Cohesion: 0.29
+Nodes (6): collector, description, query_id, rules, queries, rule_id
+
+### Community 194 - "alert-triage.yaml"
+Cohesion: 0.33
+Nodes (5): apiVersion, kind, metadata, name, metadata
+
+### Community 195 - "volumeClaimTemplates"
+Cohesion: 0.33
+Nodes (6): storage, requests, accessModes, resources, volumeClaimTemplates, spec
+
+### Community 196 - "securityContext"
+Cohesion: 0.40
+Nodes (5): drop, securityContext, allowPrivilegeEscalation, capabilities, readOnlyRootFilesystem
+
+### Community 197 - "templates"
+Cohesion: 0.40
+Nodes (5): templates, name, template, name, steps
+
 ## Knowledge Gaps
 - **45 isolated node(s):** `github.com/open-eda-labs/intake-adapter`, `triage-eval`, `labs.demo:demo-service`, `KUBECONFIG`, `KUBECONFIG` (+40 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 867 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **35 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 975 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Medição de 2026-12-08` connect `pytest` to `burstgen_test.go`, `report.py`, `grafana.go`, `Case`, `File Structure`, `.grafana`, `test_judge.py`?**
-  _High betweenness centrality (0.092) - this node is a cross-community bridge._
+- **Why does `Medição de 2026-12-08` connect `pytest` to `burstgen_test.go`, `json`, `report.py`, `grafana.go`, `run.py`, `File Structure`?**
+  _High betweenness centrality (0.089) - this node is a cross-community bridge._
 - **Are the 8 inferred relationships involving `P5 Vuln fixer Maven, PR-only` (e.g. with `Dependência #13: snakeyaml 1.33 (CVE-2022-1471)` and `Dependência #14: h2 1.4.200 (CVE-2021-42392)`) actually correct?**
   _`P5 Vuln fixer Maven, PR-only` has 8 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `github.com/open-eda-labs/intake-adapter`, `triage-eval`, `labs.demo:demo-service` to the rest of the system?**
   _45 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `triage-contract` be split into smaller, more focused modules?**
-  _Cohesion score 0.08123904149620105 - nodes in this community are weakly interconnected._
-- **Why does `P1 Replay offline` connect `PLANO_MESTRE.md` to `triage-contract`, `demo-service`, `P2 Laboratório base no notebook`, `data`, `PLANO_MESTRE.md`?**
-  _High betweenness centrality (0.088) - this node is a cross-community bridge._
+  _Cohesion score 0.05569620253164557 - nodes in this community are weakly interconnected._
+- **Why does `P1 Replay offline` connect `PLANO_MESTRE.md` to `triage-contract`, `demo-service`, `data`, `PLANO_MESTRE.md`?**
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `compute()` (e.g. with `Medição de 2026-12-08` and `Agreement`) actually correct?**
   _`compute()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `demo-service` be split into smaller, more focused modules?**
-  _Cohesion score 0.13472706155632985 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07589984350547731 - nodes in this community are weakly interconnected._
