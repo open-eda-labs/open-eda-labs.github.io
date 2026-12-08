@@ -36,7 +36,11 @@ Os portões de qualidade da org são lint, tipos e testes verdes. Nada mede se o
 
 `demo-*` (Java) e os passos de `agent-workflows`: não medidos.
 
-### Dívida paga no `triage-eval` (2026-12-08)
+### Dívida paga (2026-12-08)
+
+`intake-adapter`, commits `26070a1` e `26577fd`, revisados: 0 funções com CRAP 10 ou mais (maior 9,0), 262 de 262 mutantes mortos, só o par `FailNext` no dryer. Os dois `main` viraram funções testáveis. Mudança observável: um SIGTERM durante a subida agora encerra de forma limpa (saída 0) em vez de matar o processo (143).
+
+`triage-eval`:
 
 Commits `0272e8a`, `8776061` e `fece18b`: 0 funções com CRAP 10 ou mais (maior 9,3), sem duplicação, 0 mutantes sobreviventes (288 mortos), 323 testes. Os 7 mutantes ainda listados como sem cobertura ficam em linhas de continuação de `def` com várias linhas, que o coverage.py não registra; aplicados à mão, todos derrubam a suíte. Onde o mutante era equivalente, o código saiu em vez de ganhar teste. Uma dessas remoções mudava o comportamento (CSV de rótulos ordenado com o cabeçalho junto) e foi corrigida: o CSV agora tem de começar pelo cabeçalho.
 

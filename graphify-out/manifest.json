@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/PROGRESS.md": {
-    "mtime": 1796731884.2268763,
-    "seen": 1796731891.3878253,
-    "ast_hash": "08669b1ceef192697a096199863d1857",
+    "mtime": 1796746560.4670167,
+    "seen": 1796746565.678929,
+    "ast_hash": "a6a1d23cf1a69e96aec4862a03e33c18",
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/README.md": {
@@ -534,27 +534,27 @@
     "semantic_hash": ""
   },
   "intake-adapter/cmd/burst/main.go": {
-    "mtime": 1796573885.1533723,
-    "seen": 1796574977.6973164,
-    "ast_hash": "873b0c0796d503e9b15b1077846acb03",
+    "mtime": 1796745803.4222782,
+    "seen": 1796746565.6786292,
+    "ast_hash": "6fcf51c002b7a18633f8195fe980d022",
     "semantic_hash": ""
   },
   "intake-adapter/cmd/burst/main_test.go": {
-    "mtime": 1796573865.7217193,
-    "seen": 1796574977.6973176,
-    "ast_hash": "6b04d60a561fad1234d64384522f3b39",
+    "mtime": 1796745821.2297232,
+    "seen": 1796746565.6786323,
+    "ast_hash": "4da7d878802eb18545e40ac9455a786a",
     "semantic_hash": ""
   },
   "intake-adapter/cmd/intake-adapter/main.go": {
-    "mtime": 1796573640.2962706,
-    "seen": 1796574977.6973193,
-    "ast_hash": "4149fd1d6d2a341360b286b7b3bf3321",
+    "mtime": 1796746020.2957973,
+    "seen": 1796746565.678634,
+    "ast_hash": "e5d7a82662eec8d9361d3f6e3751217a",
     "semantic_hash": ""
   },
   "intake-adapter/cmd/intake-adapter/main_test.go": {
-    "mtime": 1796573621.0522695,
-    "seen": 1796574977.6973205,
-    "ast_hash": "e73a2c14b7a8e9bcfe1ffba8d1111a54",
+    "mtime": 1796746550.601186,
+    "seen": 1796746565.6786373,
+    "ast_hash": "486034448810d8ce53bba285021d2609",
     "semantic_hash": ""
   },
   "intake-adapter/go.mod": {
@@ -570,15 +570,15 @@
     "semantic_hash": ""
   },
   "intake-adapter/internal/audit/audit_test.go": {
-    "mtime": 1796573014.6762333,
-    "seen": 1796574977.697324,
-    "ast_hash": "00143f5f1f0a07917d9a2aa543cde2ae",
+    "mtime": 1796745380.166418,
+    "seen": 1796746565.678645,
+    "ast_hash": "4be9df7481209dcf1a0921c0f08ac6ef",
     "semantic_hash": ""
   },
   "intake-adapter/internal/burstgen/burstgen.go": {
-    "mtime": 1796575427.9750245,
-    "seen": 1796698025.7104685,
-    "ast_hash": "c6ba116aaa8de9df87cd51bb593ef14c",
+    "mtime": 1796746092.1414196,
+    "seen": 1796746565.678651,
+    "ast_hash": "8218fea8979d5214c3eded9507f49285",
     "semantic_hash": ""
   },
   "intake-adapter/internal/contract/alert-event.yaml": {
@@ -606,8 +606,8 @@
     "semantic_hash": ""
   },
   "intake-adapter/internal/dispatch/argo.go": {
-    "mtime": 1796572477.4969616,
-    "seen": 1796574977.6973305,
+    "mtime": 1796745434.4781702,
+    "seen": 1796746565.678671,
     "ast_hash": "c7caa3d1109f7017431fbee505342b1f",
     "semantic_hash": ""
   },
@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "intake-adapter/internal/dispatch/dispatch_test.go": {
-    "mtime": 1796572496.0802026,
-    "seen": 1796574977.6973326,
-    "ast_hash": "6ea901696cc69010fe5597acb726b1e1",
+    "mtime": 1796745451.39833,
+    "seen": 1796746565.6786761,
+    "ast_hash": "7ab8660c8c4eec9ea8f4f91e501c6c16",
     "semantic_hash": ""
   },
   "intake-adapter/internal/dispatch/doc.go": {
@@ -630,9 +630,9 @@
     "semantic_hash": ""
   },
   "intake-adapter/internal/dispatch/fake.go": {
-    "mtime": 1796572477.4919999,
-    "seen": 1796574977.6973345,
-    "ast_hash": "77fa4de67d0ccae47b5fca87ff3ae315",
+    "mtime": 1796745448.1063964,
+    "seen": 1796746565.6786811,
+    "ast_hash": "9b8fb784524baddca9309d93cf059eef",
     "semantic_hash": ""
   },
   "intake-adapter/internal/limits/limits.go": {
@@ -648,15 +648,15 @@
     "semantic_hash": ""
   },
   "intake-adapter/internal/normalize/grafana.go": {
-    "mtime": 1796575403.322241,
-    "seen": 1796698025.7104886,
-    "ast_hash": "50090a72a8298181bed773b2505cfef8",
+    "mtime": 1796746048.5267103,
+    "seen": 1796746565.6786926,
+    "ast_hash": "fe8921f3434ae130579d1d0697baf068",
     "semantic_hash": ""
   },
   "intake-adapter/internal/normalize/grafana_test.go": {
-    "mtime": 1796575403.3227322,
-    "seen": 1796698025.7104897,
-    "ast_hash": "e2d3311f58b3ecbe33ce9b0248112287",
+    "mtime": 1796745516.8953614,
+    "seen": 1796746565.6786957,
+    "ast_hash": "8900d97c47c9667303665766f893e5a9",
     "semantic_hash": ""
   },
   "intake-adapter/internal/normalize/testdata/grafana-firing.json": {
@@ -690,15 +690,15 @@
     "semantic_hash": ""
   },
   "intake-adapter/internal/server/server.go": {
-    "mtime": 1796575387.362247,
-    "seen": 1796698025.7104998,
-    "ast_hash": "1a18f4b09bd4605b703de898c52d6b68",
+    "mtime": 1796746325.3076742,
+    "seen": 1796746565.6787126,
+    "ast_hash": "10cbd4af431fe2de44014653bbdb8222",
     "semantic_hash": ""
   },
   "intake-adapter/internal/server/server_test.go": {
-    "mtime": 1796573248.4522471,
-    "seen": 1796574977.697346,
-    "ast_hash": "1c245275dde1d4b36cb43c38097501b9",
+    "mtime": 1796746315.4015732,
+    "seen": 1796746565.678717,
+    "ast_hash": "88ceb1f7770639b1484c1e157982c375",
     "semantic_hash": ""
   },
   "intake-adapter/internal/server/testdata/grafana-firing.json": {
@@ -708,9 +708,9 @@
     "semantic_hash": ""
   },
   "intake-adapter/internal/verify/verify.go": {
-    "mtime": 1796575248.7132702,
-    "seen": 1796698025.7105062,
-    "ast_hash": "30124f499d1084d95854d49df8dd1295",
+    "mtime": 1796746036.9064415,
+    "seen": 1796746565.678725,
+    "ast_hash": "a504c897be4190cdd4f85e91f6b585f4",
     "semantic_hash": ""
   },
   "intake-adapter/internal/verify/verify_test.go": {
@@ -858,9 +858,9 @@
     "semantic_hash": ""
   },
   "intake-adapter/internal/burstgen/burstgen_test.go": {
-    "mtime": 1796575426.9703472,
-    "seen": 1796698025.7104702,
-    "ast_hash": "94e54e5c24e33025a2d3e95c9d2182f1",
+    "mtime": 1796745654.3690028,
+    "seen": 1796746565.6786537,
+    "ast_hash": "d97691abbbb62ca90ff80c1d6a4afbb5",
     "semantic_hash": ""
   },
   "intake-adapter/internal/contract/bench_test.go": {
@@ -882,9 +882,9 @@
     "semantic_hash": ""
   },
   "intake-adapter/internal/server/server_fail_test.go": {
-    "mtime": 1796575308.8822381,
-    "seen": 1796698025.7105007,
-    "ast_hash": "04f41eb4edd6cbf6d97d12e26aea41c5",
+    "mtime": 1796745468.7504213,
+    "seen": 1796746565.6787152,
+    "ast_hash": "4d8366eb1ae28ea10a0b160eab431a35",
     "semantic_hash": ""
   },
   "intake-adapter/internal/verify/bench_test.go": {
@@ -1182,9 +1182,9 @@
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/docs/adr/0012-ub-mode-crap-duplicacao-e-mutacao.md": {
-    "mtime": 1796731884.2263474,
-    "seen": 1796731891.3878374,
-    "ast_hash": "59d56f590e41f01195bb6b05e451278a",
+    "mtime": 1796746560.466484,
+    "seen": 1796746565.6789653,
+    "ast_hash": "41f8ee3a292c28d66a44048b6c31f1c3",
     "semantic_hash": ""
   }
 }
