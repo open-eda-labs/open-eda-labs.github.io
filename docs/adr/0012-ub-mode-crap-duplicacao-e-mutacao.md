@@ -1,0 +1,56 @@
+# ADR-0012: Critérios do ub-mode para o código da org: CRAP, duplicação e mutação
+
+## Estado
+
+Aceita em 2026-12-08 (Rafa) para a adoção dos critérios e das ferramentas. A forma de aplicar (itens 4 e 5) é proposta do Claude, a confirmar.
+
+## Contexto
+
+Os portões de qualidade da org são lint, tipos e testes verdes. Nada mede se os testes pegam defeitos, se a função é complexa demais para a cobertura que tem ou se há código duplicado. O [ub-mode](https://github.com/unclebob/ub-mode) junta três ferramentas para isso, todas locais, sem modelo, licença 0BSD e com suporte a Python, Go e Java (as linguagens da org):
+
+- [crapper](https://github.com/unclebob/crapper): CRAP por função, `CC² × (1 − cobertura)³ + CC`.
+- [dryer](https://github.com/unclebob/dryer): duplicação estrutural por similaridade de Jaccard.
+- [mutator](https://github.com/unclebob/mutator): testes de mutação; um mutante que sobrevive é um teste que falta.
+
+## Decisão
+
+1. **Critérios do ub-mode.** Toda função com CRAP abaixo de 10. Nenhum par de blocos com similaridade de 0,8 ou mais. Nenhum mutante sobrevivente em código coberto: mata-se com teste, ou o código morto sai.
+2. **Versões pinadas** (D-40). As ferramentas não publicam release; pina-se o commit: crapper `fdd0c01`, dryer `ad371d4`, mutator `264dc96` (de 25 e 26/11/2026). `tree-sitter-language-pack==1.29.0` nos três ambientes: a 2.0.0 removeu `download` e quebra as três.
+3. **Fora do Git.** `.metrics/`, `target/coverage/`, `target/mutation-workers/` e `.coverage` ficam no `.git/info/exclude` da máquina, como o `.codegraph/` (ADR-0010). Nenhum arquivo de configuração por repositório (ADR-0001).
+4. **Catraca, não big bang** (proposta). Função nova ou alterada cumpre o item 1 no mesmo PR (`--changed`). A dívida medida abaixo é paga quando a função for tocada, não num PR de limpeza.
+5. **CI depois** (proposta). Primeiro como prática da sessão e item de revisão. Um passo no workflow reutilizável do `.github` só entra quando a dívida de um repositório zerar; antes disso o portão ficaria vermelho sem ninguém ter piorado nada.
+
+## Medição de 2026-12-08
+
+`triage-eval` (Python, 265 testes, cobertura de linhas 97%):
+
+- crapper: 12 funções com CRAP 10 ou mais. A pior é `report.compute` (CC 52, CRAP 52,1); depois `audit.sample` 17, `run._assemble` 16,1, `report._row` 16, `audit.score` 15,3, `judge.judge_run` 15. A cobertura é alta: o problema é complexidade, e a saída é dividir a função.
+- dryer: nenhuma duplicação a 0,8.
+- mutator: em andamento em 2026-12-08; resultado entra num commit seguinte.
+
+`intake-adapter` (Go):
+
+- crapper: 6 funções com CRAP 10 ou mais. `cmd/intake-adapter.run` (90, sem teste) e `cmd/burst.main` (30, sem teste) são os `main`; `burstgen.Run` 23,4, `normalize.FromGrafana` 21, `server.grafana` 19, `verify.Check` 10.
+- dryer: um par com similaridade 1,0, `FailNext` de dois fakes de teste com 4 linhas (`dispatch/fake.go` e `payload/payload.go`). Aceito: juntar os dois criaria um pacote só para isso.
+- mutator: não rodado.
+
+`demo-*` (Java) e os passos de `agent-workflows`: não medidos.
+
+## Consequências
+
+- O mutator roda a suíte uma vez por mutante. No `triage-eval`, 321 mutantes levam dezenas de minutos com 4 workers. Para o dia a dia, `--changed` ou `--since-last-run`.
+- Os critérios medem a qualidade dos testes, não desempenho. Teste de desempenho segue fora deste ADR; o `intake-adapter` já tem benchmarks.
+- Atualizar uma ferramenta é trocar o commit pinado aqui, depois de duas semanas da publicação.
+
+## Como instalar
+
+```bash
+mkdir -p ~/ub && cd ~/ub
+for r in crapper:fdd0c01 dryer:ad371d4 mutator:264dc96; do
+  git clone -q "https://github.com/unclebob/${r%%:*}.git" && git -C "${r%%:*}" checkout -q "${r##*:}"
+  "./${r%%:*}/${r%%:*}" --help >/dev/null
+  "${r%%:*}/.venv/bin/pip" install -q 'tree-sitter-language-pack==1.29.0'
+done
+```
+
+O mutator procura o crapper em `../crapper`; por isso os três ficam lado a lado. Uso, na raiz do repositório medido: `~/ub/crapper/crapper`, `~/ub/dryer/dryer --threshold 0.8 src tests`, `~/ub/mutator/mutator --changed`.
