@@ -32,9 +32,13 @@ Os portões de qualidade da org são lint, tipos e testes verdes. Nada mede se o
 
 - crapper: 6 funções com CRAP 10 ou mais. `cmd/intake-adapter.run` (90, sem teste) e `cmd/burst.main` (30, sem teste) são os `main`; `burstgen.Run` 23,4, `normalize.FromGrafana` 21, `server.grafana` 19, `verify.Check` 10.
 - dryer: um par com similaridade 1,0, `FailNext` de dois fakes de teste com 4 linhas (`dispatch/fake.go` e `payload/payload.go`). Aceito: juntar os dois criaria um pacote só para isso.
-- mutator: não rodado.
+- mutator: 278 mutantes; 173 mortos, 69 sobreviventes e 28 sem cobertura (escore 71%). `burstgen` (gerador de rajada) tem 41 dos 69; `normalize` 10, `audit` 7. O pacote `contract` não foi mutado: o mutator monta um overlay por symlink, e o `go:embed` recusa arquivo que não é regular.
 
 `demo-*` (Java) e os passos de `agent-workflows`: não medidos.
+
+### Dívida paga no `triage-eval` (2026-12-08)
+
+Commits `0272e8a`, `8776061` e `fece18b`: 0 funções com CRAP 10 ou mais (maior 9,3), sem duplicação, 0 mutantes sobreviventes (288 mortos), 323 testes. Os 7 mutantes ainda listados como sem cobertura ficam em linhas de continuação de `def` com várias linhas, que o coverage.py não registra; aplicados à mão, todos derrubam a suíte. Onde o mutante era equivalente, o código saiu em vez de ganhar teste. Uma dessas remoções mudava o comportamento (CSV de rótulos ordenado com o cabeçalho junto) e foi corrigida: o CSV agora tem de começar pelo cabeçalho.
 
 ## Consequências
 

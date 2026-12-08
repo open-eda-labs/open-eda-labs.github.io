@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/PROGRESS.md": {
-    "mtime": 1796698017.0371604,
-    "seen": 1796698025.7106009,
-    "ast_hash": "c5ae730c842523a1782574cef8510980",
+    "mtime": 1796731884.2268763,
+    "seen": 1796731891.3878253,
+    "ast_hash": "08669b1ceef192697a096199863d1857",
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/README.md": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/docs/adr/README.md": {
-    "mtime": 1796689727.00521,
-    "seen": 1796698025.7106166,
-    "ast_hash": "0406edb4257063c09ed3585316389e41",
+    "mtime": 1796728657.0951965,
+    "seen": 1796731891.3878384,
+    "ast_hash": "59f1f9edbdf96a0b4b26baab552393d9",
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/docs/contradicoes-plano.md": {
@@ -924,20 +924,20 @@
     "semantic_hash": ""
   },
   "triage-eval/src/triage_eval/audit.py": {
-    "mtime": 1796697754.324688,
-    "seen": 1796698025.710539,
-    "ast_hash": "a247f8b683f85785537aa32699e21881",
+    "mtime": 1796731580.758973,
+    "seen": 1796731891.387774,
+    "ast_hash": "8984666062dd621957695d410fb8c1e7",
     "semantic_hash": ""
   },
   "triage-eval/src/triage_eval/canary.py": {
-    "mtime": 1796691877.0268497,
-    "seen": 1796698025.7105403,
-    "ast_hash": "009f9217ef67cf72fc3a207b4bee53ee",
+    "mtime": 1796730094.1765666,
+    "seen": 1796731891.3877754,
+    "ast_hash": "e167b695539287aba9b3c70137bc1b7f",
     "semantic_hash": ""
   },
   "triage-eval/src/triage_eval/cli.py": {
-    "mtime": 1796697797.1836565,
-    "seen": 1796698025.7105412,
+    "mtime": 1796731258.2640886,
+    "seen": 1796731891.3877764,
     "ast_hash": "6e9804b3a8214ca559536c5ae5462cf2",
     "semantic_hash": ""
   },
@@ -966,9 +966,9 @@
     "semantic_hash": ""
   },
   "triage-eval/src/triage_eval/gen.py": {
-    "mtime": 1796691303.0748158,
-    "seen": 1796698025.7105463,
-    "ast_hash": "26050a7bba55770182431540fbefec2d",
+    "mtime": 1796730801.7911787,
+    "seen": 1796731891.3877814,
+    "ast_hash": "fec850a13fc0936ce056d437dfaafbe0",
     "semantic_hash": ""
   },
   "triage-eval/src/triage_eval/jsonl.py": {
@@ -978,15 +978,15 @@
     "semantic_hash": ""
   },
   "triage-eval/src/triage_eval/judge.py": {
-    "mtime": 1796697802.3782666,
-    "seen": 1796698025.710548,
-    "ast_hash": "b9688e99910faf69dd6afcf2de27983e",
+    "mtime": 1796731157.6711915,
+    "seen": 1796731891.3877828,
+    "ast_hash": "ffc080a88b2798b1cf385df9df838ef7",
     "semantic_hash": ""
   },
   "triage-eval/src/triage_eval/llm.py": {
-    "mtime": 1796697748.4362862,
-    "seen": 1796698025.7105489,
-    "ast_hash": "83425edfdf58395cd2e8cb0e09487d1e",
+    "mtime": 1796730813.090432,
+    "seen": 1796731891.3877842,
+    "ast_hash": "8b5b3c099ad826dec154016d832c05bb",
     "semantic_hash": ""
   },
   "triage-eval/src/triage_eval/models.py": {
@@ -1002,15 +1002,15 @@
     "semantic_hash": ""
   },
   "triage-eval/src/triage_eval/report.py": {
-    "mtime": 1796697823.2118888,
-    "seen": 1796698025.7105515,
-    "ast_hash": "cb10c4fd6ee7f93663fa522c2a980500",
+    "mtime": 1796731562.184798,
+    "seen": 1796731891.3877869,
+    "ast_hash": "945b05ffa955947be0507d3ce40db23a",
     "semantic_hash": ""
   },
   "triage-eval/src/triage_eval/run.py": {
-    "mtime": 1796697748.4370458,
-    "seen": 1796698025.7105522,
-    "ast_hash": "2d5f2bc2cfc83d7f1620415a7809cc5b",
+    "mtime": 1796731765.2157133,
+    "seen": 1796731891.3877878,
+    "ast_hash": "3859a955c12aa1c075ac1a9228161459",
     "semantic_hash": ""
   },
   "triage-eval/tests/fixtures/contract-examples/alert-event.yaml": {
@@ -1026,21 +1026,21 @@
     "semantic_hash": ""
   },
   "triage-eval/tests/test_audit.py": {
-    "mtime": 1796697870.763206,
-    "seen": 1796698025.710559,
-    "ast_hash": "2ad118e05d115dd836e962f9dabd9b92",
+    "mtime": 1796730236.2031586,
+    "seen": 1796731891.38779,
+    "ast_hash": "74992d02c875aef430ec8e9d4d4d63d4",
     "semantic_hash": ""
   },
   "triage-eval/tests/test_canary.py": {
-    "mtime": 1796691879.2967381,
-    "seen": 1796698025.7105606,
-    "ast_hash": "a6efef8e745cada1c01365c4c3766ab3",
+    "mtime": 1796730127.5191545,
+    "seen": 1796731891.3877912,
+    "ast_hash": "a3588f188bc5a17241eae45255407b9a",
     "semantic_hash": ""
   },
   "triage-eval/tests/test_context.py": {
-    "mtime": 1796691494.494827,
-    "seen": 1796698025.7105613,
-    "ast_hash": "65c27558a577292b0f31cc431edbd46d",
+    "mtime": 1796730127.5191545,
+    "seen": 1796731891.3877938,
+    "ast_hash": "04d55faa5c87403d0192442b40c74f3e",
     "semantic_hash": ""
   },
   "triage-eval/tests/test_contract.py": {
@@ -1056,15 +1056,15 @@
     "semantic_hash": ""
   },
   "triage-eval/tests/test_judge.py": {
-    "mtime": 1796697837.070933,
-    "seen": 1796698025.710564,
-    "ast_hash": "10d061a253732630580ee911f0897160",
+    "mtime": 1796730111.0308995,
+    "seen": 1796731891.3877969,
+    "ast_hash": "905dd604b574c11e8eb16b148200d20c",
     "semantic_hash": ""
   },
   "triage-eval/tests/test_llm.py": {
-    "mtime": 1796691437.4566655,
-    "seen": 1796698025.7105649,
-    "ast_hash": "14f5c28b6cf1c3501a5d06eba78a7bda",
+    "mtime": 1796730111.0311542,
+    "seen": 1796731891.3877978,
+    "ast_hash": "04a5a5050c6bf56e9ef0d509915561f2",
     "semantic_hash": ""
   },
   "triage-eval/tests/test_models.py": {
@@ -1080,15 +1080,15 @@
     "semantic_hash": ""
   },
   "triage-eval/tests/test_report.py": {
-    "mtime": 1796697860.5869339,
-    "seen": 1796698025.710568,
-    "ast_hash": "78a0d88ebfced0bf278ed1b867c5e354",
+    "mtime": 1796731569.9430864,
+    "seen": 1796731891.3878007,
+    "ast_hash": "2094028ef06b8f024c9c30b942b42980",
     "semantic_hash": ""
   },
   "triage-eval/tests/test_run.py": {
-    "mtime": 1796697870.7912061,
-    "seen": 1796698025.710569,
-    "ast_hash": "81700d47ae4a0b8efd6a4d726290e855",
+    "mtime": 1796731818.1067462,
+    "seen": 1796731891.3878014,
+    "ast_hash": "7aac01999a4ae9e3b9a8187b654725a0",
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/docs/adr/0010-codegraph-para-navegacao-de-codigo.md": {
@@ -1173,6 +1173,18 @@
     "mtime": 1796691062.847791,
     "seen": 1796698025.7106397,
     "ast_hash": "e74ed3c4202c127e5defb0364bcde3b8",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_cli.py": {
+    "mtime": 1796730236.1584713,
+    "seen": 1796731891.3877923,
+    "ast_hash": "17193a9aefe6bafa8a624a2303694cf0",
+    "semantic_hash": ""
+  },
+  "open-eda-labs.github.io/docs/adr/0012-ub-mode-crap-duplicacao-e-mutacao.md": {
+    "mtime": 1796731884.2263474,
+    "seen": 1796731891.3878374,
+    "ast_hash": "59d56f590e41f01195bb6b05e451278a",
     "semantic_hash": ""
   }
 }
