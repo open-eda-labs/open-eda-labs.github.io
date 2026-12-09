@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "agent-workflows/README.md": {
-    "mtime": 1796815325.2162786,
-    "seen": 1796815350.325178,
-    "ast_hash": "c1ae5efe196e7b70e85c34bcce5c0489",
+    "mtime": 1796830012.9199202,
+    "seen": 1796833333.7701383,
+    "ast_hash": "4f28b1809e8d7ed899c2d722dd3d8018",
     "semantic_hash": ""
   },
   "demo-service/README.md": {
@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "lab-infra/README.md": {
-    "mtime": 1796813747.6163511,
-    "seen": 1796813787.1914556,
-    "ast_hash": "2cf3a0d1e5201f5ff852f159a5efc223",
+    "mtime": 1796830979.6519516,
+    "seen": 1796833333.7701674,
+    "ast_hash": "625dc2c88af96898a4fb8f4aff74189f",
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/CLAUDE.md": {
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/PROGRESS.md": {
-    "mtime": 1796815347.317596,
-    "seen": 1796815350.3251967,
-    "ast_hash": "7908985a9931811c1621d2f27c894821",
+    "mtime": 1796833325.2296593,
+    "seen": 1796833333.7701755,
+    "ast_hash": "9c4d4f6d95ed88a24cfd7e31036d6be1",
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/README.md": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/docs/adr/README.md": {
-    "mtime": 1796765297.793034,
-    "seen": 1796766548.6746333,
-    "ast_hash": "fcd0cfc0977b4a2cdfca3ac14ca0cfd2",
+    "mtime": 1796831003.7962697,
+    "seen": 1796833333.77021,
+    "ast_hash": "a3576b8687e84d2355e66596f0d699c1",
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/docs/contradicoes-plano.md": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "agent-workflows/steps/fix/fix.py": {
-    "mtime": 1796813460.5054536,
-    "seen": 1796813787.191225,
-    "ast_hash": "82e0d1ec73bdefdfa9eca5270777e7ac",
+    "mtime": 1796830012.9190776,
+    "seen": 1796833333.7698252,
+    "ast_hash": "37c0de940ac45d140fbb8aa635c24daa",
     "semantic_hash": ""
   },
   "agent-workflows/steps/notify/notify.py": {
@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "agent-workflows/tests/test_fix.py": {
-    "mtime": 1796813387.9087687,
-    "seen": 1796813787.1912498,
-    "ast_hash": "e5adaafe33436645607d9594a3c742fe",
+    "mtime": 1796829189.943842,
+    "seen": 1796833333.7698736,
+    "ast_hash": "3682c342728f3f4ad9d85bd94e047ed0",
     "semantic_hash": ""
   },
   "agent-workflows/tests/test_publish_notify.py": {
@@ -390,9 +390,9 @@
     "semantic_hash": ""
   },
   "agent-workflows/workflows/vuln-scan.yaml": {
-    "mtime": 1796815325.2162786,
-    "seen": 1796815350.3250139,
-    "ast_hash": "907d92ae3369d0595a4a8cb21de7a88e",
+    "mtime": 1796830514.7554567,
+    "seen": 1796833333.769896,
+    "ast_hash": "6f688f39c84fd1bbfea1d4c27f473480",
     "semantic_hash": ""
   },
   "lab-infra/check-model.sh": {
@@ -420,9 +420,9 @@
     "semantic_hash": ""
   },
   "lab-infra/k8s/kustomization.yaml": {
-    "mtime": 1796778807.5711987,
-    "seen": 1796785188.228438,
-    "ast_hash": "ee56a71cc6d1b0f54a4f5602a95c9257",
+    "mtime": 1796830652.608442,
+    "seen": 1796833333.7700162,
+    "ast_hash": "36291bf2f76210d50cb4d0ef69c2b810",
     "semantic_hash": ""
   },
   "lab-infra/k8s/mlflow.yaml": {
@@ -738,9 +738,9 @@
     "semantic_hash": ""
   },
   "lab-infra/k8s/minio.yaml": {
-    "mtime": 1796813742.9267676,
-    "seen": 1796813787.191317,
-    "ast_hash": "880de79aae51681058e7464d021f978b",
+    "mtime": 1796830652.6076927,
+    "seen": 1796833333.77002,
+    "ast_hash": "dd5ce17d0df470fdad224a972905bd00",
     "semantic_hash": ""
   },
   "agent-step-images/docs/exit-cost.md": {
@@ -1326,9 +1326,9 @@
     "semantic_hash": ""
   },
   "lab-infra/k8s/minio-users.yaml": {
-    "mtime": 1796813742.9260902,
-    "seen": 1796813787.1913157,
-    "ast_hash": "71d8a510ee66605ebd14dd907d47cc41",
+    "mtime": 1796830652.6081207,
+    "seen": 1796833333.7700183,
+    "ast_hash": "327d71c5322d7178bcccdd2e6a0a6b0b",
     "semantic_hash": ""
   },
   "agent-workflows/tests/conftest.py": {
@@ -1341,6 +1341,18 @@
     "mtime": 1796815300.4685075,
     "seen": 1796815350.3250072,
     "ast_hash": "de3376a3c6616b3f481e8c195173c8f8",
+    "semantic_hash": ""
+  },
+  "lab-infra/.github/workflows/release.yml": {
+    "mtime": 1796830652.5907104,
+    "seen": 1796833333.7700043,
+    "ast_hash": "52d84a7d7a1dff072a333b9898e352f4",
+    "semantic_hash": ""
+  },
+  "open-eda-labs.github.io/docs/adr/0014-minio-construido-do-codigo-fonte.md": {
+    "mtime": 1796831003.7755535,
+    "seen": 1796833333.7702076,
+    "ast_hash": "bd596f01f86347574dbedbc9ccc5b2dd",
     "semantic_hash": ""
   }
 }
