@@ -2,7 +2,22 @@
 
 Registro do fechamento pedido pelo ADR-0009 (item 9): o que cada gate mediu, o que ficou sem medição e o que falta para fechar. Atualizar a cada rodada; os números vêm dos documentos citados, não daqui.
 
-**Estado em 2026-12-08: parcial.** Nenhum gate rodou em cluster: o ultrabook ainda não subiu o `make up`. O código, os testes e as ferramentas de medição de P1, P3 e P5 estão prontos; o G-P1 depende de decisões do Rafa e da rodada local.
+**Estado em 2026-12-09: parcial, 63% do fechamento.** Nenhum gate rodou em cluster: o ultrabook ainda não subiu o `make up`. O código, os testes, as imagens e as ferramentas de medição de P1, P3 e P5 estão prontos; o G-P1 depende de decisões do Rafa e da rodada local.
+
+## Avanço
+
+Cada gate no escopo (ADR-0009: P4 e P6 fora) vale o mesmo. Dentro dele: 40% código e ferramenta prontos e testados, 20% validação local (sem cluster ou sem a rodada oficial) e 40% medição oficial no ambiente-alvo. Pendência que só espera assinatura conta metade.
+
+| Gate | Código (40) | Local (20) | Oficial (40) | Total |
+| --- | --- | --- | --- | --- |
+| G-P0 | 40 | 20 | 20: falta assinar o `kill-criteria.md`; baseline de MTTI dispensado no lab | 80% |
+| G-P1 | 40 | 20: ensaio no NIM, 5 de 5 | 0: rodada oficial não feita | 60% |
+| G-P2 | 40 | 15: kustomize e kubeconform limpos, imagens construídas; o ensaio em k3d aplicou os 52 recursos, mas os pods não sobem no sandbox | 0: `make up` no ultrabook | 55% |
+| G-P3 | 40 | 20: Argo falso, suíte de injeção, ponta a ponta sem rede | 0: rajada no cluster | 60% |
+| G-P5 | 40 | 20: N1 fora do cluster (16 de 26), N2 em 1 pacote | 0: Workflows no Argo e PRs reais | 60% |
+| **PoC** | | | | **63%** |
+
+Sem a parte oficial, o que depende só de código e validação local está em 95% (57 de 60 pontos possíveis). Os 37 pontos restantes são medição em cluster e rodadas oficiais, que dependem da lista do Rafa no `PROGRESS.md`.
 
 | Gate | Estado | Medido | Falta |
 | --- | --- | --- | --- |
@@ -47,7 +62,7 @@ Tudo em `lab-infra` (`make up`, k3s, Argo v4.1.6, InfluxDB, Grafana, MLflow, Min
 | Escrita em sistema | 0 | a triagem só posta no Slack | `alert-triage` (ADR-0013) |
 | Canários D2/D3 | 0 | nenhum passo lê o `dataref`; o modelo recebe só o que o replay recebe | ADR-0013, testes da triagem |
 
-Antes do G-P3 em cluster: trocar a credencial root do MinIO por usuários só de escrita (adapter) e só de leitura (triagem); publicar as imagens do adapter e da triagem.
+Antes do G-P3 em cluster: publicar as imagens do adapter, da triagem e do MinIO (ADR-0014). Os usuários de menor privilégio do MinIO já existem (Job `minio-users`).
 
 ## G-P5: vuln fixer
 
@@ -55,4 +70,14 @@ Medição sem cluster em `agent-workflows/docs/fix-measurement.md`. O critério 
 
 ## Qualidade do código (ADR-0012)
 
-`triage-eval`, `intake-adapter` e os passos da triagem: nenhuma função com CRAP 10 ou mais e nenhum mutante sobrevivente. `demo-*` (Java) e os passos do vuln fixer não foram medidos.
+Medido em 2026-12-09, em todos os repositórios com código. Os `demo-*` (Java) ficam fora por serem só alvo de demonstração, por decisão do Rafa. O `triage-contract` só tem schemas.
+
+| Repositório | Testes | CRAP máximo | Duplicação (0,8) | Mutação |
+| --- | --- | --- | --- | --- |
+| `agent-workflows` | 218 | 9,0 | nenhuma | 0 sobreviventes: fix 145, scan 37, publish 73, notify 8, common 18, triagem 31 |
+| `triage-eval` | 329 | 9,3 | nenhuma | 0 sobreviventes (`run.py` 44 de 44 depois do `failed()`) |
+| `intake-adapter` | todos os pacotes | 9,0 | o par `FailNext` (fake e memória, 4 linhas cada) | 0 sobreviventes (49 de 49 nos arquivos mudados depois da última rodada) |
+| `agent-step-images` (`n2-adapter`) | 14 | 9,0 (antes 12, 11 e 10) | nenhuma | não medida: o mutator não lê script sem `.py` e os testes o rodam como subprocesso; cobertura de linhas 97% |
+| `triage-contract` | 86 | sem código | sem código | sem código |
+
+Achado na medição e corrigido: o `n2-adapter` caía com `IndexError` em diff binário (`agent-step-images` 7cd3cbd).
