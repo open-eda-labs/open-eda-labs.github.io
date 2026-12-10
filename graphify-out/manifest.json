@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/PROGRESS.md": {
-    "mtime": 1796867590.697408,
-    "seen": 1796867596.4706275,
-    "ast_hash": "8d99ab3e261ca1365bd597e136e5721e",
+    "mtime": 1796898830.82878,
+    "seen": 1796898839.0992856,
+    "ast_hash": "ea02f4fca7c24e2c2dd13ec5a2af4fb0",
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/README.md": {
@@ -768,9 +768,9 @@
     "semantic_hash": ""
   },
   "intake-adapter/docs/g-p3-roteiro.md": {
-    "mtime": 1796765509.665856,
-    "seen": 1796766548.6745903,
-    "ast_hash": "ede490028f0ea6e8b41e7a7893ad3c8b",
+    "mtime": 1796898797.717354,
+    "seen": 1796898839.0992775,
+    "ast_hash": "25430d8409d76bb555bc5fc865f99cd3",
     "semantic_hash": ""
   },
   "intake-adapter/docs/superpowers/plans/2026-12-06-intake-adapter.md": {
@@ -1320,9 +1320,9 @@
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/docs/poc-gate.md": {
-    "mtime": 1796867590.6958158,
-    "seen": 1796867596.4706488,
-    "ast_hash": "2571351556bedcd12a37cfbf649b82c7",
+    "mtime": 1796898830.8282056,
+    "seen": 1796898839.0993118,
+    "ast_hash": "5bac67985b7140af0a792bf3754f477f",
     "semantic_hash": ""
   },
   "lab-infra/k8s/minio-users.yaml": {
