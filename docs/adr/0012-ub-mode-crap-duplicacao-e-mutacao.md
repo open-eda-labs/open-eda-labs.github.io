@@ -34,7 +34,19 @@ Os portões de qualidade da org são lint, tipos e testes verdes. Nada mede se o
 - dryer: um par com similaridade 1,0, `FailNext` de dois fakes de teste com 4 linhas (`dispatch/fake.go` e `payload/payload.go`). Aceito: juntar os dois criaria um pacote só para isso.
 - mutator: 278 mutantes; 173 mortos, 69 sobreviventes e 28 sem cobertura (escore 71%). `burstgen` (gerador de rajada) tem 41 dos 69; `normalize` 10, `audit` 7. O pacote `contract` não foi mutado: o mutator monta um overlay por symlink, e o `go:embed` recusa arquivo que não é regular.
 
-`demo-*` (Java) e os passos de `agent-workflows`: não medidos.
+`demo-*` (Java): não medidos (são demos para o vuln fixer).
+
+### Medição de 2026-12-10
+
+`agent-workflows` (passos Python, 220 testes). O crapper procura `unittest`; aqui vai com `--coverage-command` rodando o pytest sob o coverage. Cada arquivo foi mutado com os testes que o cobrem (`--test-command`, pytest com `-x`), porque a suíte inteira leva cerca de 60 s:
+
+- crapper: 0 funções com CRAP 10 ou mais (maior 9,0: `fix.main` e `publish.service_line`), cobertura de 100% em quase todas.
+- dryer: nenhuma duplicação a 0,8.
+- mutator: 313 mutantes, 313 mortos, 0 sobreviventes, 0 sem cobertura (`fix.py` 146, `publish.py` 73, `scan.py` 37, triagem 31, `common.py` 18, `notify.py` 8). Nenhuma mudança de código foi preciso.
+
+`intake-adapter`, junto com o `golangci-lint` v2.15.0 (commit `b7bd125`): o mutante `make(chan error, 0)` em `serve` sobrevivia, porque o `TestServeLeavesNoGoroutine` procurava `main.serve.func1` e a pilha mostra o caminho do pacote. Com o nome corrigido, o teste derruba o mutante: 106 de 106 mortos nos arquivos alterados.
+
+`triage-eval` (commits `f0df48d` e `b52b88f`): 299 mortos e 0 sobreviventes no repositório inteiro antes da troca para o schema de geração sem `pattern`; depois dela, 7 de 7 no `context.py`. CRAP máximo 9,3.
 
 ### Dívida paga (2026-12-08)
 
