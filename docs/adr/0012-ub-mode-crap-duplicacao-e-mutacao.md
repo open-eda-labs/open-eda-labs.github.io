@@ -48,6 +48,10 @@ Os portões de qualidade da org são lint, tipos e testes verdes. Nada mede se o
 
 `triage-eval` (commits `f0df48d` e `b52b88f`): 299 mortos e 0 sobreviventes no repositório inteiro antes da troca para o schema de geração sem `pattern`; depois dela, 7 de 7 no `context.py`. CRAP máximo 9,3.
 
+`triage-eval`, registro das retomadas no `meta.json` (`5072204`): 34 de 34 mortos no trecho novo, depois de reforçar o teste (sobreviviam `[-1]` trocado por `[0]` e `sort_keys` desligado).
+
+`agent-step-images` (`n2-adapter`, `63a17a5`), medido pela primeira vez. O mutator só lê arquivo `.py` e roda cada mutante num overlay de symlinks, e o teste carrega o adaptador pelo caminho com `Path(__file__).resolve()`, que volta ao original: os 57 mutantes "sobreviviam" sem o teste ver a mutação. Medição feita numa cópia: adaptador renomeado para `n2_adapter.py` com symlink no nome antigo, teste importando o módulo pelo nome e sem `resolve()`, e `PYTHONDONTWRITEBYTECODE=1` (o `.pyc` do script sem extensão ficava velho). Resultado: 39 de 57 mortos; com testes novos (mensagens de log, `follow()` direto, `check()` do lado do que passa, `inputs()` com uma condição faltando por vez) e o `flush=True` do log fora (equivalente), 56 de 56.
+
 ### Dívida paga (2026-12-08)
 
 `intake-adapter`, commits `26070a1` e `26577fd`, revisados: 0 funções com CRAP 10 ou mais (maior 9,0), 262 de 262 mutantes mortos, só o par `FailNext` no dryer. Os dois `main` viraram funções testáveis. Mudança observável: um SIGTERM durante a subida agora encerra de forma limpa (saída 0) em vez de matar o processo (143).

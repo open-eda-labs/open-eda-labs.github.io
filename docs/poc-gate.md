@@ -77,14 +77,14 @@ Medição sem cluster em `agent-workflows/docs/fix-measurement.md`. O critério 
 
 ## Qualidade do código (ADR-0012)
 
-Medido em 2026-12-09, em todos os repositórios com código. Os `demo-*` (Java) ficam fora por serem só alvo de demonstração, por decisão do Rafa. O `triage-contract` só tem schemas.
+Medido em 2026-12-09, em todos os repositórios com código; o `n2-adapter` em 2026-12-10. Os `demo-*` (Java) ficam fora por serem só alvo de demonstração, por decisão do Rafa. O `triage-contract` só tem schemas.
 
 | Repositório | Testes | CRAP máximo | Duplicação (0,8) | Mutação |
 | --- | --- | --- | --- | --- |
 | `agent-workflows` | 218 | 9,0 | nenhuma | 0 sobreviventes: fix 145, scan 37, publish 73, notify 8, common 18, triagem 31 |
 | `triage-eval` | 329 | 9,3 | nenhuma | 0 sobreviventes (`run.py` 44 de 44 depois do `failed()`) |
 | `intake-adapter` | todos os pacotes | 9,0 | o par `FailNext` (fake e memória, 4 linhas cada) | 0 sobreviventes (49 de 49 nos arquivos mudados depois da última rodada) |
-| `agent-step-images` (`n2-adapter`) | 14 | 9,0 (antes 12, 11 e 10) | nenhuma | não medida: o mutator não lê script sem `.py` e os testes o rodam como subprocesso; cobertura de linhas 97% |
+| `agent-step-images` (`n2-adapter`) | 19 | 9,0 (antes 12, 11 e 10) | nenhuma | 0 sobreviventes: 56 de 56 (medido em 2026-12-10 numa cópia com o adaptador como `.py`; antes dos testes novos, 39 de 57) |
 | `triage-contract` | 86 | sem código | sem código | sem código |
 
 Achado na medição e corrigido: o `n2-adapter` caía com `IndexError` em diff binário (`agent-step-images` 7cd3cbd).
