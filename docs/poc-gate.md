@@ -2,7 +2,7 @@
 
 Registro do fechamento pedido pelo ADR-0009 (item 9): o que cada gate mediu, o que ficou sem medição e o que falta para fechar. Atualizar a cada rodada; os números vêm dos documentos citados, não daqui.
 
-**Estado em 2026-12-10: parcial, 64% do fechamento.** Nenhum gate rodou no ambiente-alvo: o ultrabook ainda não subiu o `make up`. Houve um ensaio em k3d na sessão (abaixo). O código, os testes, as imagens e as ferramentas de medição de P1, P3 e P5 estão prontos; o G-P1 depende de decisões do Rafa e da rodada local.
+**Estado em 2026-12-10: parcial, 64% do fechamento** (o que se valida sem o Rafa está feito). Nenhum gate rodou no ambiente-alvo: o ultrabook ainda não subiu o `make up`. Houve um ensaio em k3d na sessão (abaixo). O código, os testes, as imagens e as ferramentas de medição de P1, P3 e P5 estão prontos; o G-P1 depende de decisões do Rafa e da rodada local.
 
 ## Avanço
 
@@ -20,6 +20,11 @@ Cada gate no escopo (ADR-0009: P4 e P6 fora) vale o mesmo. Dentro dele: 40% cód
 Sem a parte oficial, o que depende só de código e validação local está em 100% (60 de 60). Os 36 pontos restantes são medição em cluster e rodadas oficiais, que dependem da lista do Rafa no `PROGRESS.md`.
 
 Ensaio em k3d (2026-12-10), fora do ambiente-alvo e sem valor de gate: `make up` do `lab-infra`, depois alerta assinado no adapter, evento no MinIO, Workflow `alert-triage` com os quatro passos e o texto num receptor HTTP no lugar do Slack, com o mesmo trace_id do adapter. Rajada reduzida (53 envios, 13 duplicados): 40 aceitos, 40 Workflows, nenhum duplicado, 40 `Succeeded`. O modelo não foi chamado (regra da rajada sem consultas). Achados e corrigidos: o Argo v4 sobrescreve a variável `TRACEPARENT` do template, o que trocava o trace_id da triagem e derrubaria o `vuln-fix` (`agent-workflows` 29d0bbe); e o MLflow 3.18 caía em `OOMKilled` com os jobs do servidor ligados (`lab-infra` 1a76dd9).
+
+Segunda parte do ensaio, com a rede dos pods pelo proxy da sessão:
+- triagem com modelo: 5 alertas assinados, um por regra com fixture, e o modelo `nvidia/nemotron-3.5-bolt-e4b` no NIM (dado D0 sintético, ADR-0009) atrás do Service `ollama`, em `json_object` porque o NIM recusa `json_schema`. Resultado: 5 `Succeeded`, 4 `recommended` com hipóteses e evidência e 1 `output_invalid` que caiu certo em escalate, todos com linha de auditoria e `context_sha256`;
+- vuln fixer: `vuln-scan` pelo `CronWorkflow`, `scan` real, `fix` real em 10 min (16 corrigidos, 10 voltaram, como fora do cluster), `publish` em `DRY_RUN` (PR draft montado, nada enviado) e `notify` com o trace_id do scan. O N2 rodou e não mudou nada: o gateway LiteLLM não existe no lab;
+- achado e corrigido: o `fix` caía com `KeyError` quando o gancho N2 recebia a prova verde do passo 3 (`agent-workflows` 4b4804b).
 
 | Gate | Estado | Medido | Falta |
 | --- | --- | --- | --- |
