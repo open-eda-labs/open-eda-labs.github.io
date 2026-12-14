@@ -68,7 +68,7 @@ Sem coordenador: cada serviço reage a um evento. Serve aqui porque o SPI já li
 | `payment.updated` | `pay-command-ms` | `pay-query-ms` atualiza a situação |
 | `ledger.changed` | `pay-ledger-ms` | `pay-query-ms` atualiza saldo e extrato |
 | `return.received` | `pay-command-ms`, ao receber o `pacs.004` | `pay-ledger-ms` credita a conta |
-| `return.unapplied` | `pay-ledger-ms`, se a conta está encerrada | Compensação: o valor vai para uma conta transitória; métrica e log avisam |
+| `return.unapplied` | `pay-ledger-ms`, se a conta está encerrada ou se a devolução passa do valor pago | Compensação: o valor, ou só o excedente, vai para uma conta transitória; métrica e log avisam |
 
 São os quatro eventos do sistema. `ledger.changed` leva o estado inteiro da conta e uma versão por conta: evento atrasado ou repetido não estraga a leitura.
 
@@ -120,12 +120,12 @@ A regra geral está no ADR-0017: usar o padrão, menos onde o padrão perde dinh
 | Prazo máximo no canal primário | 40 s | Manual de Tempos v7.0 |
 | Experiência de quem paga | p50 6 s, p99 10 s | Manual de Tempos v7.0 |
 | Início no banco de quem paga | p50 0,9 s, p95 1,5 s | Manual de Tempos v7.0 |
-| `EndToEndId` | `E` + ISPB (8) + data e hora UTC (12) + 11 caracteres | Catálogo do SFN, vol. VI, v5.13 |
-| Idempotência | 24 h; mesmo id com outro conteúdo é erro | Catálogo do SFN, vol. VI, v5.13 |
+| `EndToEndId` | `E` + agente (8 caracteres `[0-9A-Z]`: ISPB ou início do CNPJ) + data e hora UTC (12, tolerância de 12 h) + 11 caracteres; nunca se repete | `pacs.008.spi.1.16.xsd` e `PACS008.xlsx`, pacote spi.5.13.2 |
+| Idempotência | sem janela: a chave é guardada para sempre; mesmo id com outro conteúdo é erro | Catálogo do SFN, vol. VI, v5.13 |
 | Leitura de mensagens | até 6 leitores e 10 mensagens por resposta, com cursor | ICOM v1.12 |
 | HTTP 5xx no envio | resultado desconhecido: reenviar | ICOM v1.12 |
-| Saldo insuficiente na conta PI | rejeição imediata (`AM04`), sem fila | Resolução BCB 195 |
-| Prazo estourado no SPI | `AB03` | Catálogo do SFN, vol. VI, v5.13 |
+| Saldo insuficiente na conta PI | rejeição imediata (`AM04`), sem fila | Resolução BCB 195, art. 36; `PACS002.xlsx`, pacote spi.5.13.2 |
+| Prazo estourado no SPI | `AB03` | `PACS002.xlsx`, pacote spi.5.13.2 |
 
 Os prazos do Bacen são referência de comportamento. Número medido em notebook não prova que cumprimos SLA do Pix.
 
@@ -198,6 +198,7 @@ Lidas pelos subagentes de estudo em 2026-12-13:
 - [Manual de Fluxos do Pix v2.1](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/III_ManualdeFluxosdoProcessodeEfetivacaodoPix.pdf)
 - [Manual das Interfaces de Comunicação (ICOM) v1.12](https://www.bcb.gov.br/content/estabilidadefinanceira/cedsfn/Manual%20das%20Interfaces%20de%20Comunica%C3%A7%C3%A3o-1.12.pdf)
 - [Catálogo de Serviços do SFN, volume VI, v5.13](https://www.bcb.gov.br/content/estabilidadefinanceira/cedsfn/Catalogos/Catalogo_de_Servicos_do_SFN_Volume_VI_Versao_513.pdf)
+- [Definições detalhadas das mensagens do SPI, pacote spi.5.13.2](https://www.bcb.gov.br/content/estabilidadefinanceira/cedsfn/Catalogos/spi.5.13.2.zip): XSD e planilhas por mensagem, lidos em 2026-12-14
 - [Resolução BCB 195](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=195)
 - [TigerBeetle: transferência em duas fases](https://docs.tigerbeetle.com/coding/two-phase-transfers/)
 - [Stripe: idempotência](https://docs.stripe.com/api/idempotent_requests)
