@@ -6,7 +6,7 @@
 
 **Objetivo:** construir e testar os serviços na nuvem. O ultrabook fica só com o que a nuvem não alcança: k3s, chave do NIM e imagem do Java.
 
-**Arquitetura:** contrato primeiro, numa sessão só. Depois, uma sessão por onda, que reparte as tarefas entre sub-agentes, cada um dono das próprias pastas. Por fim, integração e bancada de defeitos.
+**Arquitetura:** contrato primeiro, numa sessão só. Depois, uma sessão por onda, que reparte as tarefas entre sub-agentes, cada um dono do próprio repositório. Por fim, integração e bancada de defeitos.
 
 **Especificação:** [pagamentos.md](pagamentos.md), [agentes.md](agentes.md) e ADR-0017 a ADR-0022.
 
@@ -22,7 +22,7 @@
 
 - **Máquina:** cerca de 4 vCPU, 16 GB de RAM e 30 GB de disco, Ubuntu 24.04. Docker, Go, Rust, Python, Java 21, PostgreSQL 16 e Redis já vêm instalados.
 - **Não documentado:** Testcontainers e k3d. A tarefa 0 testa os dois antes de qualquer decisão.
-- **O que viaja:** só o que está no repositório. O `CLAUDE.md` pessoal e os plugins do usuário não vão.
+- **O que viaja:** só o que está nos repositórios escolhidos na sessão. O `CLAUDE.md` pessoal e os plugins do usuário não vão.
 - **Segredos:** nenhum é necessário. A sessão do Java clona os três repositórios e roda `mvn install` em ordem, sem token do GitHub Packages.
 - **GitHub:** tag e exclusão de branch são bloqueadas, e `gh pr` falha (GraphQL). O PR sai pelo cartão da sessão ou por `gh api`.
 - **Cota:** as sessões consomem o mesmo limite do plano que o uso local. Por isso, no máximo três sub-agentes ao mesmo tempo, que é também o que cabe na máquina.
@@ -30,42 +30,65 @@
 ## Regras de toda sessão
 
 - Um PR em rascunho por onda e por repositório. Nunca faz merge, nunca marca como pronto, nunca usa `force-push`.
-- Só mexe nas pastas da própria tarefa. Precisa mudar o contrato? Para e avisa.
+- Só mexe no repositório da própria tarefa. Precisa mudar o contrato? Para e avisa.
 - Segue a regra de convenção (ADR-0017). Desvio leva o comentário `deviation:`.
 - Só dados sintéticos. Nenhum nome ou dado de empresa. Nenhum segredo.
 - Dinheiro é inteiro em centavos. Prazo estourado nunca vira recusa.
-- O código principal fica correto. Defeito plantado só existe em `bench/cases/`.
+- O código principal fica correto. Defeito plantado só existe em `bench/cases/`, no `pay-platform`.
 - Termina com a saída real dos testes no corpo do PR e a lista do que não foi testado.
 
 ## Pré-requisitos do Rafa
 
-1. Aceitar o desenho.
-2. Autorizar o push dos documentos: a nuvem só enxerga o que está no GitHub.
-3. Criar o repositório `payments-lab`, com README:
+1. Repositórios criados e Java renomeado. **Feito em 2026-12-14.**
+2. Dar ao GitHub App do Claude acesso ao `.github` e aos repositórios da tabela abaixo.
+3. Antes da onda 1: decidir o PR 4 do `pay-query-ms`, que está aberto e mexe no mesmo código.
 
-```powershell
-gh repo create open-eda-labs/payments-lab --public --add-readme
-```
+## Repositórios
 
-4. Conferir se o GitHub App do Claude alcança esse repositório e os três do Java.
+| Repositório | Linguagem | Dono de |
+|---|---|---|
+| `pay-platform` | vários | contrato, ambiente local, teste de ponta a ponta, deploy e bancada |
+| `pay-command-ms` | Go | comandos e saga orquestrada |
+| `pay-ledger-ms` | Rust | saldo e lançamentos |
+| `pay-query-ms` | Java | consultas. É o antigo `demo-service`; usa `demo-parent` e `demo-lib` |
+| `pay-risk-ms` | Python | nota de risco |
+| `pay-recon-job` | Python | conferência |
+| `pay-spi-sim` | Go | simulador do SPI |
 
-## Repositório `payments-lab`
+Dentro do `pay-platform`:
 
 ```text
 CLAUDE.md            regra de convenção e limites do lab
 proto/               ledger/v1 e risk/v1, com buf
 events/              JSON Schema e exemplos dos quatro eventos
-db/                  papéis e esquemas do PostgreSQL
-payments/  spi-sim/  Go
-ledger/              Rust
-risk/  recon/        Python
+db/                  papéis e esquemas do PostgreSQL (as tabelas são de cada serviço)
 deploy/              Kustomize base; NATS e PostgreSQL pelos charts oficiais
 e2e/                 fluxo completo e quedas
-bench/cases/         defeitos plantados
-compose.yaml         ambiente local completo
+bench/cases/         defeitos plantados, como patch sobre um commit fixo do serviço
+compose.yaml         ambiente local; constrói os serviços a partir das pastas vizinhas
+docs/PROGRESSO.md    onda atual e estado de cada tarefa
 ```
 
-Os três repositórios do Java continuam onde estão, em branches novas.
+### Como o contrato chega a cada serviço
+
+Mesma prática do `agent-workflows` com o `triage-contract`: cópia conferida.
+
+- Cada serviço guarda em `contract/` a cópia de `proto/` e `events/` que usa, e em `contract/COMMIT` o commit do `pay-platform` de onde ela veio.
+- O CI do serviço baixa esse commit e falha se a cópia for diferente.
+- Ninguém edita a cópia. Contrato só muda por PR no `pay-platform`, e cada serviço atualiza depois.
+
+### CI comum, sem cópia
+
+Os workflows com dois usos ou mais moram no repositório `.github` da organização (`workflow_call`), como o `lint.yml` já faz. Cada serviço só os chama, com `@main`.
+
+| Workflow | Faz | Quem usa |
+|---|---|---|
+| `lint.yml` (já existe) | yamllint | todos |
+| `contract.yml` | confere `contract/` com o commit do `pay-platform` | os serviços que guardam a cópia |
+| `go.yml` | vet, lint e teste | `pay-command-ms`, `pay-spi-sim` |
+| `python.yml` | ruff e pytest, com uv | `pay-risk-ms`, `pay-recon-job` |
+
+Rust e Java ficam no próprio repositório: só há um serviço em cada linguagem. Um erro no workflow comum atinge todos que o chamam, então ele só muda por PR no `.github`.
 
 ## Contrato fixado
 
@@ -106,20 +129,22 @@ message ScoreResponse { int32 score = 1; repeated string reasons = 2; bool degra
 
 ### Tarefa 0: sondar o ambiente e fixar o contrato
 
-**Dona de:** tudo o que não é pasta de serviço.
+**Dona de:** o repositório `pay-platform` e três arquivos novos no `.github` (`contract.yml`, `go.yml` e `python.yml`).
 
 - [ ] Registrar em `docs/ambiente-nuvem.md`: `docker info`, versões das ferramentas, um Testcontainers de PostgreSQL e um `k3d cluster create`. Cada um com "funciona" ou o erro exato.
 - [ ] Escrever `proto/`, `events/` e `db/` como acima. `buf lint` verde. Cada evento com um exemplo válido e um inválido.
 - [ ] Escrever `compose.yaml` com PostgreSQL 18 e NATS, e `scripts/setup.sh` com as ferramentas fixadas por versão. Precisa rodar em menos de 5 minutos para entrar no cache da nuvem.
-- [ ] Escrever o CI: um job por pasta, mais `buf lint` e `buf breaking`. O CI fixer escolhe o pacote por esse job.
+- [ ] Escrever o CI do `pay-platform`: `buf lint`, `buf breaking` e validação dos exemplos dos eventos.
+- [ ] Escrever no `.github` os workflows `contract.yml`, `go.yml` e `python.yml`, com actions fixadas por SHA e permissão só de leitura. Provar cada um com um exemplo mínimo que passa e um que falha. O `contract.yml` precisa falhar quando a cópia é alterada.
+- [ ] Escrever em `docs/servico.md` o que todo repositório de serviço tem: `contract/` conferida no CI, `CLAUDE.md` com a regra de convenção, teste, lint e `Dockerfile` sem publicação.
 - [ ] Fixar no contrato: todo teste com banco ou NATS aceita o endereço por variável de ambiente, e só usa Testcontainers quando ela falta.
 - [ ] Copiar a especificação para `docs/` e a regra do ADR-0017 para o `CLAUDE.md`.
 
-**Pronto quando:** o CI está verde e o Rafa fez o merge. Nenhuma tarefa da onda 1 começa antes.
+**Pronto quando:** o CI está verde e o Rafa fez o merge dos dois PRs, no `pay-platform` e no `.github`. Nenhuma tarefa da onda 1 começa antes.
 
 ## Onda 1: uma sessão, com um sub-agente por tarefa
 
-### Tarefa 1: `ledger` (Rust)
+### Tarefa 1: `pay-ledger-ms` (Rust)
 
 **Base:** tonic, sqlx com consulta conferida na compilação e `migrate!`, `overflow-checks = true` no perfil de release.
 
@@ -131,7 +156,7 @@ message ScoreResponse { int32 score = 1; repeated string reasons = 2; bool degra
 - [ ] `outbox_row_exists_iff_effect_exists`: processo derrubado entre as gravações.
 - [ ] `return_to_closed_account_emits_unapplied`.
 
-### Tarefa 2: `payments` e `spi-sim` (Go)
+### Tarefa 2: `pay-command-ms` e `pay-spi-sim` (Go, dois repositórios)
 
 **Base:** `net/http`, pgx com sqlc, goose, `errgroup`, `otelhttp` e `otelgrpc`. Sem framework de rotas.
 
@@ -142,12 +167,13 @@ message ScoreResponse { int32 score = 1; repeated string reasons = 2; bool degra
 - [ ] `TestRestartResumesNonFinalPayments`.
 - [ ] `TestWindowReleasedOnEveryError`: erros em 10 vezes a janela.
 - [ ] `TestOutboxPublishesRowCommittedLate`.
-- [ ] `spi-sim`: uma resposta final por `EndToEndId`, e falha escolhida pelo valor.
+- [ ] `pay-spi-sim`: uma resposta final por `EndToEndId`, e falha escolhida pelo valor.
 
-### Tarefa 3: Java (`demo-parent`, `demo-lib`, `demo-service`)
+### Tarefa 3: Java (`demo-parent`, `demo-lib`, `pay-query-ms`)
 
 **Base:** Spring Boot 2.7.18 com Jetty, `JdbcTemplate`, Flyway, autoconfiguração própria na `demo-lib` e `jnats`. Versões antigas de propósito: não atualize.
 
+- [ ] Trocar o nome `demo-service` por `pay-query-ms` no `pom.xml`, no `app.properties` e no README. O `agent-workflows` ainda usa o nome antigo e muda depois, no ultrabook.
 - [ ] Migrar o servlet atual para controllers. **As rotas e os testes que existem hoje continuam verdes.**
 - [ ] `replayFromEmptyGivesSameReadModel`.
 - [ ] `outOfOrderAndDuplicateEventsConverge`.
@@ -157,14 +183,14 @@ message ScoreResponse { int32 score = 1; repeated string reasons = 2; bool degra
 - [ ] `paymentNotProjectedYetIs202WithRetryAfter`.
 - [ ] Registrar o scan do OSV antes e depois: a base medida do vuln fixer muda.
 
-### Tarefa 4: `risk` e `recon` (Python)
+### Tarefa 4: `pay-risk-ms` e `pay-recon-job` (Python, dois repositórios)
 
 **Base:** uv, ruff padrão, grpcio aio, psycopg 3, pydantic-settings.
 
 - [ ] `test_failure_returns_degraded_never_zero`.
 - [ ] `test_request_fields_absent_from_logs`.
 - [ ] `test_cold_start_is_flagged`.
-- [ ] `recon`: um teste por regra do sistema, com a quebra injetada no banco. Registro com menos de 60 s não conta.
+- [ ] `pay-recon-job`: um teste por regra do sistema, com a quebra injetada no banco. Registro com menos de 60 s não conta.
 
 **Pronto quando, em cada tarefa:** testes verdes contra PostgreSQL e NATS reais em contêiner, PR em rascunho e revisão por um sub-agente que não escreveu o código.
 
@@ -181,7 +207,7 @@ message ScoreResponse { int32 score = 1; repeated string reasons = 2; bool degra
 
 ### Tarefa 6: seis casos (1, 3, 4, 6, 7 e 9 da especificação)
 
-Formato descrito no README da bancada atual. Para cada caso:
+Formato definido no `pay-platform`, com aceite do Rafa antes do primeiro caso. Para cada caso:
 
 - [ ] Um sub-agente escreve o defeito e a correção de referência.
 - [ ] **Outro** escreve o teste oculto, lendo só o sintoma e a especificação.
@@ -200,11 +226,12 @@ Passos 1 a 3 de [ci-fixer.md](ci-fixer.md): contrato, rota do GitHub, reproduç�
 
 ## Depois, no ultrabook
 
-1. Trazer as branches e construir as imagens no registro local.
-2. Subir no k3s: NATS, PostgreSQL, serviços e carga. Medir a memória, com teto de 21 GB no Windows.
-3. Provar log, métrica e trace de um pagamento, do k6 ao Grafana.
-4. Ligar um defeito e ver o alerta chegar à triagem.
-5. Rodar as 36 rodadas com MiniMax e Nemotron.
+1. Trocar `demo-service` por `pay-query-ms` no vuln fixer (`scan.py`, `fix.py` e `vuln-scan.yaml`) e repetir a rodada em `DRY_RUN`.
+2. Trazer as branches e construir as imagens no registro local.
+3. Subir no k3s: NATS, PostgreSQL, serviços e carga. Medir a memória, com teto de 21 GB no Windows.
+4. Provar log, métrica e trace de um pagamento, do k6 ao Grafana.
+5. Ligar um defeito e ver o alerta chegar à triagem.
+6. Rodar as 36 rodadas com MiniMax e Nemotron.
 
 ## Pontos que merecem teste e são fáceis de esquecer
 

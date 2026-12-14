@@ -17,7 +17,7 @@ Cada gate no escopo (ADR-0009: P4 e P6 fora) vale o mesmo. Dentro dele: 40% cód
 | G-P5 | 40 | 20 | 20: Workflows no Argo do ultrabook em `DRY_RUN`; faltam PRs reais e os 10 pacotes que voltaram | 80% |
 | **PoC** | | | | **88%** |
 
-**Arquitetura alvo (escopo novo, depois da PoC): 43%.** São 10 de 23 componentes do diagrama rodando no laboratório. O workload de pagamentos está em 0 de 9, contando o `demo-service`, que existe mas ainda não entrou no fluxo. Eram 45% antes de o CI fixer entrar no desenho (ADR-0023). Componente rodando não prova fluxo: o caminho da telemetria dentro do k3s ainda não foi testado.
+**Arquitetura alvo (escopo novo, depois da PoC): 43%.** São 10 de 23 componentes do diagrama rodando no laboratório. O workload de pagamentos está em 0 de 9, contando o `pay-query-ms` (antigo `demo-service`), que existe mas ainda não entrou no fluxo. Eram 45% antes de o CI fixer entrar no desenho (ADR-0023). Componente rodando não prova fluxo: o caminho da telemetria dentro do k3s ainda não foi testado.
 
 Os 12 pontos que faltam: assinatura do `kill-criteria.md`, auditoria do G-P1 e PRs reais do G-P5.
 

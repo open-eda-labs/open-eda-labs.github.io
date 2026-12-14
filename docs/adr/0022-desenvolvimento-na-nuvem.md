@@ -12,10 +12,11 @@ Compilar cinco serviços e rodar o laboratório na mesma máquina disputa memór
 
 - **Nuvem:** código, testes com contêiner e PR em rascunho.
 - **GitHub Actions:** teste de ponta a ponta, contrato e lint.
-- **Ultrabook:** k3s, chamadas ao NIM e imagem do `demo-service`, que nunca é publicada.
+- **Ultrabook:** k3s, chamadas ao NIM e imagem do `pay-query-ms`, que nunca é publicada.
 - **Contrato primeiro:** nenhuma sessão paralela começa antes do merge do contrato.
-- **Uma sessão por onda**, com um sub-agente por conjunto de pastas e no máximo três ao mesmo tempo.
-- **Repositório novo:** `payments-lab`, um só para os serviços, o contrato e a bancada. O Java fica nos três repositórios atuais.
+- **Uma sessão por onda**, com um sub-agente por tarefa e no máximo três ao mesmo tempo.
+- **Um repositório por serviço** (decisão do Rafa, 2026-12-14): `pay-command-ms`, `pay-query-ms` (antigo `demo-service`), `pay-ledger-ms`, `pay-risk-ms`, `pay-recon-job` e `pay-spi-sim`. O `pay-platform` guarda contrato, ambiente local, teste de ponta a ponta, deploy e bancada. Cada serviço leva uma cópia do contrato, conferida no CI.
+- **CI comum no `.github`:** workflow com dois usos ou mais (`lint`, `contract`, `go`, `python`) mora lá e é só chamado pelos serviços. Rust e Java ficam no próprio repositório.
 
 ## Consequências
 

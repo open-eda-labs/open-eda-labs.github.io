@@ -46,7 +46,7 @@ O alerta escolhe o **sintoma** (latência, erro, fila, dinheiro). O serviço esc
 | `python` | coletas de GC, notas `degraded` | erro engolido que vira nota zero |
 | `postgresql` | travas, deadlocks, consultas mais pesadas, conexões | trava, consulta lenta, conexão presa |
 | `nats` | mensagens pendentes, não confirmadas e reentregues | consumidor lento, mensagem inválida em laço |
-| `money` | diferença do `recon`, idade da reserva e do outbox | falha silenciosa |
+| `money` | diferença do `pay-recon-job`, idade da reserva e do outbox | falha silenciosa |
 
 **Regras**
 

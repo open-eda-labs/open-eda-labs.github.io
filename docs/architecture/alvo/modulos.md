@@ -8,7 +8,7 @@
 
 | Módulo | Peças | Recebe | Entrega |
 |---|---|---|---|
-| `workload` | k6, `payments`, `ledger`, `risk`, `recon`, `spi-sim`, `demo-service`, NATS, PostgreSQL | carga HTTP | OTLP |
+| `workload` | k6, `pay-command-ms`, `pay-ledger-ms`, `pay-risk-ms`, `pay-recon-job`, `pay-spi-sim`, `pay-query-ms`, NATS, PostgreSQL | carga HTTP | OTLP |
 | `observability` | OTel Collector, Prometheus, Loki, Jaeger, Grafana | OTLP | PromQL, LogQL e webhook de alerta |
 | `intake` | intake-adapter, MinIO | webhook do Grafana e do GitHub | CloudEvents no S3 e submissão do workflow |
 | `agents` | Argo Workflows, triagem, vuln fixer, CI fixer | parâmetros do `WorkflowTemplate` | saída no `triage-contract` |
@@ -54,7 +54,7 @@ O juiz e o retry chamam o NIM direto hoje. No desenho, eles já aparecem atrás 
 
 - Quase tudo está no namespace `lab`, aplicado por um único `kustomization.yaml`.
 - `workflows/alert-triage.yaml` traz os endereços do MinIO e do Ollama escritos no arquivo.
-- Os manifestos do `demo-service`, do `intake-adapter` e do Job `minio-users` também trazem endereços fixos.
+- Os manifestos do `pay-query-ms`, do `intake-adapter` e do Job `minio-users` também trazem endereços fixos.
 - O `make up` sobe tudo ou nada.
 
 ## Onde cada módulo roda
@@ -74,7 +74,7 @@ O juiz e o retry chamam o NIM direto hoje. No desenho, eles já aparecem atrás 
 |---|---|
 | CachyOS sem interface gráfica | cerca de 1 GB |
 | k3s e pods de hoje | cerca de 2,5 GB |
-| Peças novas (Loki, Jaeger, Collector, NATS, LiteLLM com Postgres, demo-service) | 2 a 3 GB |
+| Peças novas (Loki, Jaeger, Collector, NATS, LiteLLM com Postgres, pay-query-ms) | 2 a 3 GB |
 | vLLM, fora da GPU | 4 a 6 GB |
 | Pico do vuln fixer (Maven) | 2 a 4 GB |
 | **Total** | **12 a 17 GB de 24** |
@@ -100,7 +100,7 @@ O juiz e o retry chamam o NIM direto hoje. No desenho, eles já aparecem atrás 
 
 ## Nuvem
 
-Fora do plano. Uma VM Linux comum de qualquer provedor pode receber um módulo pelo mesmo caminho, sem serviço gerenciado. O `workload` nunca sai do laboratório: o `demo-service` é vulnerável de propósito, e a imagem não pode ser publicada.
+Fora do plano. Uma VM Linux comum de qualquer provedor pode receber um módulo pelo mesmo caminho, sem serviço gerenciado. O `workload` nunca sai do laboratório: o `pay-query-ms` é vulnerável de propósito, e a imagem não pode ser publicada.
 
 ## Ordem
 

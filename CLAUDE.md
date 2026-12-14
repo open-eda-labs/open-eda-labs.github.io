@@ -34,7 +34,7 @@ Vale para todo código e toda configuração escritos por IA na org.
 7. Retentativa e confirmação automáticas são proibidas em caminho que move dinheiro.
 8. Desvio só por segurança, dinheiro ou medição. Deixe o comentário `deviation: <convenção>, <motivo ou medida>`.
 9. Na revisão, pergunte de cada linha de configuração e de cada classe de infraestrutura: "o que quebra se eu apagar?". Se a resposta for "nada", apague.
-10. Versão antiga no `demo-parent`, na `demo-lib` e no `demo-service` é intencional. Não atualize sem pedido.
+10. Versão antiga no `demo-parent`, na `demo-lib` e no `pay-query-ms` (antigo `demo-service`) é intencional. Não atualize sem pedido.
 
 ## Hardware
 

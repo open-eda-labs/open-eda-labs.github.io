@@ -21,7 +21,7 @@ Seguir o padrão às cegas também é perigoso com dinheiro. Valores padrão con
 7. Retentativa e confirmação automáticas são proibidas em caminho que move dinheiro.
 8. Desvio só por segurança, dinheiro ou medição. Deixe o comentário `deviation: <convenção>, <motivo ou medida>`.
 9. Na revisão, pergunte de cada linha de configuração e de cada classe de infraestrutura: "o que quebra se eu apagar?". Se a resposta for "nada", apague.
-10. Versão antiga no `demo-parent`, na `demo-lib` e no `demo-service` é intencional. Não atualize sem pedido.
+10. Versão antiga no `demo-parent`, na `demo-lib` e no `pay-query-ms` (antigo `demo-service`) é intencional. Não atualize sem pedido.
 
 A regra vai no `CLAUDE.md` de cada repositório, porque a sessão na nuvem só lê o que está no repositório.
 

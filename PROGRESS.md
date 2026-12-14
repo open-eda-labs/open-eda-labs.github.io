@@ -18,7 +18,7 @@ Leia este arquivo no início de toda sessão e atualize-o ao fim de cada tarefa.
 
 1. [ ] Autorizar o push de 2 commits do `lab-infra` e 1 do `intake-adapter`.
 2. [ ] Terminar a auditoria cega do G-P1 (3 de 15) e assinar o `kill-criteria.md`.
-3. [ ] Criar o repositório `payments-lab`.
+3. [x] Criar os repositórios `pay-*` e renomear `demo-service` para `pay-query-ms` (2026-12-14). Falta dar acesso ao GitHub App do Claude.
 4. [ ] Ver em Settings, Advanced Security do `demo-parent`, se o grafo de dependências está ligado: o Dependabot mostra zero alertas.
 5. [ ] Renovar o PAT do GitHub.
 6. [ ] Não rodar `make up` no ultrabook: a imagem local do `intake-adapter` conflita com o manifesto.
@@ -30,7 +30,8 @@ Leia este arquivo no início de toda sessão e atualize-o ao fim de cada tarefa.
 3. [ ] Telemetria provada dentro do k3s.
 4. [ ] Segundo teste: 36 rodadas com MiniMax e Nemotron.
 5. [ ] Medir de novo a base do vuln fixer.
-6. [ ] CI fixer: contrato, rota do GitHub e reprodução com Go; gerador de token da GitHub App.
+6. [ ] Trocar `demo-service` por `pay-query-ms` no vuln fixer, nas regras de alerta e nos exemplos do contrato. Os casos já medidos do replay ficam como estão. O `publish` ainda chama a API pelo nome antigo: não abrir PR real antes da troca.
+7. [ ] CI fixer: contrato, rota do GitHub e reprodução com Go; gerador de token da GitHub App.
 
 
 ### Fechamento da PoC (ADR-0008 e ADR-0009, prazo de 4 dias)
@@ -90,6 +91,7 @@ Merges do kickoff ao ADR-0005 feitos; `demo-parent` e `demo-lib` 1.0.0 publicado
 
 | Data | Feito | Pendente | Decisões |
 | --- | --- | --- | --- |
+| 2026-12-14 | Um repositório por serviço (`pay-*`) e `demo-service` renomeado para `pay-query-ms`; CI comum no `.github`; plano e prompt da nuvem adaptados | Onda 0 no `pay-platform` e no `.github` | Nomes escolhidos com o Rafa |
 | 2026-12-13 | Diagrama oficial com pacotes por tecnologia e três agentes; desenho do CI fixer e ADR-0023; `pplx-decider` fora do desenho (ADR-0018). Só documentos: nada construído | Aceite do ADR-0023 | Versão com pacotes aprovada pelo Rafa; CI fixer é proposta |
 | 2026-12-13 | Desenho do workload de pagamentos revisado por KISS/YAGNI (14 furos corrigidos, 12 defeitos plantados); desenho dos agentes por tecnologia; plano da nuvem; ADR-0017 a ADR-0022; `poc-gate.md` em 88%. Só documentos: nada construído | Aceite do Rafa; push; criar `payments-lab` | Regra de convenção pedida pelo Rafa; ADR-0018 aceita; o resto é proposta |
 | 2026-12-13 | Dez modelos do NIM medidos em seis migrações do N2 com o `n2-adapter` real: `minimax-m3.1-flash` 18 de 18, `nemotron-3.5-super-vl-120b` 15 de 18. ADR-0016 escrito. Teste de tempo limite do `RestTemplate` na `demo-lib` (branch local `test/downstream-timeout`): reprova 6 dos 8 patches do Spring que a prova aprovava | Subir o teste da `demo-lib`; rota `fix-n2` no LiteLLM; provedor da rota (ADR-0015); medir tarefas de desempenho e defeito | Rafa: MiniMax M3.1 Flash principal e Nemotron 3.5 Super reserva |

@@ -66,7 +66,7 @@ O pacote diz como achar o erro no log e como repetir o CI. O comando de prova é
 | PostgreSQL | banco vazio ao lado do teste, com as migrações | migração quebrada, consulta inválida |
 | NATS | servidor ao lado do teste | assunto ou consumidor errado, evento fora do contrato |
 
-O código escolhe o pacote pelo job que falhou, já que o `payments-lab` tem um job por pasta.
+O código escolhe o pacote pelo repositório, já que cada serviço tem o seu. A lista fixa de repositórios diz a tecnologia de cada um.
 
 **Limite a tratar:** Testcontainers precisa do Docker, e o pod do agente não tem. PostgreSQL e NATS sobem como `sidecar` do Argo, e os testes precisam aceitar o endereço por variável de ambiente. Isso entra no contrato da tarefa 0.
 
@@ -78,7 +78,7 @@ O código escolhe o pacote pelo job que falhou, já que o `payments-lab` tem um 
 - **Fork é descartado.** Só vale quando `head_repository` é o próprio repositório.
 - **Lista fixa de repositórios.** Os dos agentes ficam fora: o agente não corrige a si mesmo.
 - **Log é texto não confiável.** Vai ao modelo como dado, e o passo com o modelo não tem credencial do GitHub.
-- **Dinheiro:** mudança em `ledger` ou `payments` sai com aviso de revisão reforçada.
+- **Dinheiro:** mudança em `pay-ledger-ms` ou `pay-command-ms` sai com aviso de revisão reforçada.
 
 ## GitHub App
 

@@ -4,6 +4,8 @@
 
 Proposta de 2026-12-13 (Claude), a partir do pedido do Rafa de usar a convenção do Spring. Emenda o ADR-0002.
 
+O repositório passou a se chamar `pay-query-ms` em 2026-12-14. Onde este texto diz `demo-service`, leia `pay-query-ms`.
+
 ## Contexto
 
 O serviço é um Jetty 9 montado no código, com um servlet e um `switch` de rotas. Isso contraria o ADR-0017. Ele também precisa continuar vulnerável de propósito, para o vuln fixer ter o que corrigir.
