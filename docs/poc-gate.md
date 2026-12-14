@@ -2,7 +2,7 @@
 
 Registro do fechamento pedido pelo ADR-0009 (item 9): o que cada gate mediu, o que ficou sem medição e o que falta para fechar. Atualizar a cada rodada; os números vêm dos documentos citados, não daqui.
 
-**Estado em 2026-12-10: parcial, 64% do fechamento** (o que se valida sem o Rafa está feito). Nenhum gate rodou no ambiente-alvo: o ultrabook ainda não subiu o `make up`. Houve um ensaio em k3d na sessão (abaixo). O código, os testes, as imagens e as ferramentas de medição de P1, P3 e P5 estão prontos; o G-P1 depende de decisões do Rafa e da rodada local.
+**Estado em 2026-12-13: 88% do fechamento** (era 64% em 2026-12-10). G-P2 e G-P3 passaram no ultrabook. A porcentagem mede trabalho feito, não aprovação: o **G-P1 foi medido e não atingiu a meta** (44% de respostas úteis, meta de 60%).
 
 ## Avanço
 
@@ -11,13 +11,15 @@ Cada gate no escopo (ADR-0009: P4 e P6 fora) vale o mesmo. Dentro dele: 40% cód
 | Gate | Código (40) | Local (20) | Oficial (40) | Total |
 | --- | --- | --- | --- | --- |
 | G-P0 | 40 | 20 | 20: falta assinar o `kill-criteria.md`; baseline de MTTI dispensado no lab | 80% |
-| G-P1 | 40 | 20: ensaio no NIM, 5 de 5 | 0: rodada oficial não feita | 60% |
-| G-P2 | 40 | 20: `make up` verde duas vezes seguidas num k3d v1.37.2 com as imagens construídas na sessão (o sandbox exigiu um wrapper do runc só no ensaio, que zera `oom_score_adj` negativo) | 0: `make up` no ultrabook | 60% |
-| G-P3 | 40 | 20: Argo falso, suíte de injeção, ponta a ponta sem rede | 0: rajada no cluster | 60% |
-| G-P5 | 40 | 20: N1 fora do cluster (16 de 26), N2 em 1 pacote | 0: Workflows no Argo e PRs reais | 60% |
-| **PoC** | | | | **64%** |
+| G-P1 | 40 | 20 | 20: rodada oficial feita (causa 45 de 45, útil 24 de 55); auditoria humana parada em 3 de 15 | 80% |
+| G-P2 | 40 | 20 | 40: três critérios passaram no ultrabook (20,4 GB de RAM, modelo inteiro na GPU) | 100% |
+| G-P3 | 40 | 20 | 40: rajadas no cluster do ultrabook; resultados no commit local `af38289` do `intake-adapter`, sem push | 100% |
+| G-P5 | 40 | 20 | 20: Workflows no Argo do ultrabook em `DRY_RUN`; faltam PRs reais e os 10 pacotes que voltaram | 80% |
+| **PoC** | | | | **88%** |
 
-Sem a parte oficial, o que depende só de código e validação local está em 100% (60 de 60). Os 36 pontos restantes são medição em cluster e rodadas oficiais, que dependem da lista do Rafa no `PROGRESS.md`.
+**Arquitetura alvo (escopo novo, depois da PoC): 43%.** São 10 de 23 componentes do diagrama rodando no laboratório. O workload de pagamentos está em 0 de 9, contando o `demo-service`, que existe mas ainda não entrou no fluxo. Eram 45% antes de o CI fixer entrar no desenho (ADR-0023). Componente rodando não prova fluxo: o caminho da telemetria dentro do k3s ainda não foi testado.
+
+Os 12 pontos que faltam: assinatura do `kill-criteria.md`, auditoria do G-P1 e PRs reais do G-P5.
 
 Ensaio em k3d (2026-12-10), fora do ambiente-alvo e sem valor de gate: `make up` do `lab-infra`, depois alerta assinado no adapter, evento no MinIO, Workflow `alert-triage` com os quatro passos e o texto num receptor HTTP no lugar do Slack, com o mesmo trace_id do adapter. Rajada reduzida (53 envios, 13 duplicados): 40 aceitos, 40 Workflows, nenhum duplicado, 40 `Succeeded`. O modelo não foi chamado (regra da rajada sem consultas). Achados e corrigidos: o Argo v4 sobrescreve a variável `TRACEPARENT` do template, o que trocava o trace_id da triagem e derrubaria o `vuln-fix` (`agent-workflows` 29d0bbe); e o MLflow 3.18 caía em `OOMKilled` com os jobs do servidor ligados (`lab-infra` 1a76dd9).
 
@@ -29,11 +31,11 @@ Segunda parte do ensaio, com a rede dos pods pelo proxy da sessão:
 | Gate | Estado | Medido | Falta |
 | --- | --- | --- | --- |
 | G-P0 | parcial, adaptado ao lab | replay-set sintético v1 (55 casos, 5 tipos), runbooks, `allowed-fields.md`, `kill-criteria.md` | assinatura do `kill-criteria.md` (Q-13); baseline de MTTI não medido (sem plantão no lab) |
-| G-P1 | pendente | ferramenta completa (`run`, `judge`, `audit`, `canary`, `report`); ensaio no NIM com 5 de 5 casos ok e 0 canários | rodada oficial local (`qwen3:4b`), juiz, auditoria cega, retry, `docs/replay-report.md` |
-| G-P2 | sem medição | `lab-infra` como código; ensaio do `make up` em k3d na sessão | `make up`, `check-model.sh`, `footprint.sh` no ultrabook |
-| G-P3 | parcial | adapter contra Argo falso: 525 enviados, 0 perdidos, 0 Workflows duplicados, p95 de 2 a 3 ms; roteiro inteiro ensaiado em k3d (5 rajadas de 525, 0 perdidos, 0 duplicados, queda de réplica sem perda, Grafana real assinando; `intake-adapter/docs/g-p3-roteiro.md`); suíte de injeção; template `alert-triage` com testes ponta a ponta sem rede | rajada no cluster (`intake-adapter/docs/g-p3-roteiro.md`), auditoria por execução e canários em pods reais, relatório G-P3 |
+| G-P1 | medido, abaixo da meta | causa 45 de 45; útil 24 de 55 (44%); 5 de 55 erradas com confiança alta; 0 vazamentos | auditoria cega (3 de 15 feitas) e decisão sobre a v2 |
+| G-P2 | passou no ultrabook | 20,4 GB de RAM; `qwen3:4b` inteiro na GPU; pod alcança o modelo | push do registro (commit `05d1dda` do `lab-infra`) |
+| G-P3 | passou no ultrabook | rajadas, duplicatas e queda de um pod no cluster real (`intake-adapter/docs/g-p3-roteiro.md`) | push do registro (commit `af38289`) |
 | G-P4 | não feita | — | descartada para a PoC (ADR-0009, item 2) |
-| G-P5 | parcial | N1 fora do cluster: 16 de 26 pacotes corrigidos (49 de 95 advisories), re-scan limpo nos 16; N2 ensaiado em 1 pacote (snakeyaml) | Workflows `vuln-scan`/`vuln-fix` no Argo, PRs draft reais, `trace_id` do scan ao Slack, os 10 pacotes que voltaram como eval do N2 |
+| G-P5 | parcial; `DRY_RUN` verde no ultrabook | N1 fora do cluster: 16 de 26 pacotes corrigidos (49 de 95 advisories), re-scan limpo nos 16; N2 ensaiado em 1 pacote (snakeyaml) | Workflows `vuln-scan`/`vuln-fix` no Argo, PRs draft reais, `trace_id` do scan ao Slack, os 10 pacotes que voltaram como eval do N2 |
 | G-P6 | descartada | — | ADR-0008 |
 
 ## G-P0: preparação (versão de laboratório)
@@ -50,13 +52,15 @@ O G-P0 do Plano Mestre pressupõe alertas reais da empresa. No laboratório (D-2
 
 ## G-P1: replay
 
+Rodada oficial feita (tabela acima). O texto abaixo registra o ensaio anterior.
+
 Limiares em `triage-eval/gates/g-p1.yaml`, regras do veredicto em `triage-eval/docs/kill-criteria.md`. O ensaio de 2026-12-08 (`triage-eval/docs/rehearsal.md`) provou o caminho, não o resultado: o Gemma 3 12B respondeu 404 no NIM, o `json_schema` deu HTTP 400 e o juiz `mistral-large-4` estourou 180 s.
 
 Decisões do Rafa antes da rodada oficial: juiz (outro modelo ou `--timeout` maior), substituto do Gemma no retry, coluna de "errada com confiança alta" no CSV da auditoria e veredicto pela linha "local + Gemma".
 
 ## G-P2: laboratório base
 
-Tudo em `lab-infra` (`make up`, k3s, Argo v4.1.6, InfluxDB, Grafana, MLflow, MinIO, Service do Ollama). Nada rodou. Os três critérios (RAM até 21 GB, pod alcança o modelo, modelo inteiro na GPU) saem do `footprint.sh` e do `check-model.sh`.
+Tudo em `lab-infra` (`make up`, k3s, Argo v4.1.6, InfluxDB, Grafana, MLflow, MinIO, Service do Ollama). Rodou no ultrabook em 2026-12-11. Os três critérios (RAM até 21 GB, pod alcança o modelo, modelo inteiro na GPU) saem do `footprint.sh` e do `check-model.sh`.
 
 ## G-P3: intake e triagem
 

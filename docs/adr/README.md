@@ -21,3 +21,11 @@ Convenção: `NNNN-titulo-curto.md`, numeração sequencial, com as seções Est
 | [0013](0013-alert-triage-template-e-evidencia.md) | `alert-triage`: evento normalizado no MinIO, código do replay em produção, coletor falso | aceita |
 | [0014](0014-minio-construido-do-codigo-fonte.md) | MinIO e mc numa imagem própria construída do código-fonte (a MinIO parou de publicar imagens) | proposta |
 | [0015](0015-upstreams-do-gateway-vllm-local-e-hospedado-pago.md) | Upstreams do gateway: vLLM na RTX 3060, um provedor hospedado pago e a OpenRouter de reserva; free tier do NIM fora da cadeia | proposta |
+| [0016](0016-modelo-da-rota-fix-n2.md) | Modelo da rota `fix-n2`: MiniMax M3.1 Flash, com Nemotron 3.5 Super de reserva (emenda o ADR-0006) | escolha aceita; resto proposto |
+| [0017](0017-regra-de-convencao-para-codigo-de-ia.md) | Regra de convenção para todo código escrito com IA (amplia o ADR-0001) | princípio pedido pelo Rafa; texto proposto |
+| [0018](0018-modulos-e-observabilidade.md) | Módulos plugáveis; Prometheus, Loki, Jaeger e NATS; modelos hospedados com rota fixa no LiteLLM | aceita |
+| [0019](0019-workload-de-pagamentos.md) | Workload de pagamentos com CQRS e duas sagas | proposta |
+| [0020](0020-demo-service-em-spring-boot-2-7.md) | `demo-service` em Spring Boot 2.7.18 (emenda o ADR-0002) | proposta |
+| [0021](0021-agentes-por-tecnologia.md) | Triagem e fixer por tecnologia, sem agente novo (muda a D-29) | proposta |
+| [0022](0022-desenvolvimento-na-nuvem.md) | Desenvolvimento pelo Claude na nuvem, contrato primeiro | proposta |
+| [0023](0023-ci-fixer-por-webhook-do-github.md) | Agente que corrige falha de CI, por webhook do GitHub (muda a premissa da D-41) | proposta |

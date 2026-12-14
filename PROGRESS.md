@@ -4,11 +4,40 @@ Leia este arquivo no início de toda sessão e atualize-o ao fim de cada tarefa.
 
 ## Próximo passo
 
+### Pendências em 2026-12-13 (PoC em 88%; arquitetura alvo em 43%)
+
+**Decisões do Rafa**
+
+1. [ ] Aceitar o workload de pagamentos, o Spring Boot 2.7.18 e o plano da nuvem (ADR-0019, ADR-0020, ADR-0022).
+2. [ ] Abrir o fixer para Go, Rust e Python, o que muda a D-29, e criar a correção de código próprio (ADR-0021).
+3. [ ] Rota `fix-n2`: ficar no NIM ou ir para provedor pago (ADR-0015 e ADR-0016).
+4. [ ] CI fixer por webhook do GitHub, com a primeira porta pública do laboratório (ADR-0023).
+5. [ ] ADR-0014 (MinIO próprio), D-44 (`rule_name` ausente) e versão do Jaeger.
+
+**Só o Rafa pode fazer**
+
+1. [ ] Autorizar o push de 2 commits do `lab-infra` e 1 do `intake-adapter`.
+2. [ ] Terminar a auditoria cega do G-P1 (3 de 15) e assinar o `kill-criteria.md`.
+3. [ ] Criar o repositório `payments-lab`.
+4. [ ] Ver em Settings, Advanced Security do `demo-parent`, se o grafo de dependências está ligado: o Dependabot mostra zero alertas.
+5. [ ] Renovar o PAT do GitHub.
+6. [ ] Não rodar `make up` no ultrabook: a imagem local do `intake-adapter` conflita com o manifesto.
+
+**Claude, depois do aceite**
+
+1. [ ] Contrato e sonda da nuvem; depois uma sessão por onda, com sub-agentes (`docs/architecture/alvo/prompt-nuvem.md`).
+2. [ ] Runbook no prompt da triagem e coletor real.
+3. [ ] Telemetria provada dentro do k3s.
+4. [ ] Segundo teste: 36 rodadas com MiniMax e Nemotron.
+5. [ ] Medir de novo a base do vuln fixer.
+6. [ ] CI fixer: contrato, rota do GitHub e reprodução com Go; gerador de token da GitHub App.
+
+
 ### Fechamento da PoC (ADR-0008 e ADR-0009, prazo de 4 dias)
 
 Rafa, antes de tudo (bloqueiam o resto):
 
-1. [ ] Ultrabook: `make up`, `./check-model.sh`, `./footprint.sh` no `lab-infra` (fecha G-P2 e Q-10).
+1. [x] Ultrabook: `make up`, `./check-model.sh`, `./footprint.sh` no `lab-infra` (fecha G-P2 e Q-10). Feito em 2026-12-11.
 2. [ ] Secret `github-packages-read` (PAT `read:packages`); incoming webhook do Slack; GitHub App do vuln fixer (ou PAT fine-grained de 7 dias, desvio do ADR-0009).
 3. [ ] Publicar no GHCR por tag: harness N2 (`agent-step-images`, tag `v0.1.0`), MinIO e mc (`lab-infra`, tag git `minio-RELEASE.2025-10-15T17-29-55Z`, ADR-0014; depois fixar o digest no `k8s/kustomization.yaml`), `intake-adapter` (tag `v0.1.0`), `alert-triage-steps` (`agent-workflows`, tag `triage-v0.1.0`) e `agent-workflows-steps` (`agent-workflows`, tag `steps-v0.2.0`); os workflows de release desses dois repositórios entraram em 2026-12-10. As cinco imagens foram construídas e testadas nesta sessão (2026-12-09); falta só publicar. Aceitar ou ajustar o ADR-0014: a MinIO parou de publicar imagens, e sem isso o `make up` para no MinIO.
 4. [ ] Assinar `docs/kill-criteria.md` (60% útil, 30% para, mediana abaixo de 120 s); licença Apache-2.0 e visibilidade pública dos repositórios; rulesets da `main` e 2FA.
@@ -61,6 +90,9 @@ Merges do kickoff ao ADR-0005 feitos; `demo-parent` e `demo-lib` 1.0.0 publicado
 
 | Data | Feito | Pendente | Decisões |
 | --- | --- | --- | --- |
+| 2026-12-13 | Diagrama oficial com pacotes por tecnologia e três agentes; desenho do CI fixer e ADR-0023; `pplx-decider` fora do desenho (ADR-0018). Só documentos: nada construído | Aceite do ADR-0023 | Versão com pacotes aprovada pelo Rafa; CI fixer é proposta |
+| 2026-12-13 | Desenho do workload de pagamentos revisado por KISS/YAGNI (14 furos corrigidos, 12 defeitos plantados); desenho dos agentes por tecnologia; plano da nuvem; ADR-0017 a ADR-0022; `poc-gate.md` em 88%. Só documentos: nada construído | Aceite do Rafa; push; criar `payments-lab` | Regra de convenção pedida pelo Rafa; ADR-0018 aceita; o resto é proposta |
+| 2026-12-13 | Dez modelos do NIM medidos em seis migrações do N2 com o `n2-adapter` real: `minimax-m3.1-flash` 18 de 18, `nemotron-3.5-super-vl-120b` 15 de 18. ADR-0016 escrito. Teste de tempo limite do `RestTemplate` na `demo-lib` (branch local `test/downstream-timeout`): reprova 6 dos 8 patches do Spring que a prova aprovava | Subir o teste da `demo-lib`; rota `fix-n2` no LiteLLM; provedor da rota (ADR-0015); medir tarefas de desempenho e defeito | Rafa: MiniMax M3.1 Flash principal e Nemotron 3.5 Super reserva |
 | 2026-12-09 | Rodada de imagens e cluster. Provas sozinhas do `fix` em paralelo (`agent-workflows` b529f53: `PROVAS=4`, `installed/` por prova pelo `localPrefix` do resolver, lock de arquivo no `cached/`, o gancho N2 recebe o prefixo). Com Maven real num trio sintético, o isolamento aguentou e o tempo caiu de 86 s para 57 s em 4 provas (61 s dentro da imagem dos passos). Cinco imagens construídas e testadas na sessão: harness N2 (Cline 3.0.74, Maven 3.9.11, JDK 21), passos do fixer, triagem (272 MB), `intake-adapter` (185 MB) e MinIO. Achados e corrigidos: o `CronWorkflow` usava `spec.schedule`, que o Argo v4 recusa (`argo lint --offline` v4.1.6; corrigido para `schedules`, `agent-workflows` 24391c6); o `make up` quebrava no `kubectl apply -k` client-side, porque os CRDs do Argo v4 passam de 256 KiB (agora `--server-side`, `lab-infra` 21a17f7); e a MinIO não publica mais imagem nem binário (quay.io/minio pede login, `minio/minio` sumiu do Docker Hub, dl.min.io dá 410). Por isso a imagem própria do MinIO `RELEASE.2025-10-15T17-29-55Z` e do mc, construída do código-fonte (`lab-infra` b0a9e4c, ADR-0014), testada com servidor só leitura e o Job `minio-users`. `kustomize build` renderizado (51 recursos) e `kubeconform -strict` limpo; digests de influxdb, grafana e mlflow confirmados no pull | Ensaio do `make up` num k3d v1.37.2 na sessão: os 52 recursos entraram, mas os pods não sobem (o sandbox não deixa o runc aninhado gravar `oom_score_adj`), então nada rodou em cluster. Imagens não publicadas. O `dataref` do scan segue apontando para `s3://scan-results` (ninguém lê). Grafo dos documentos desatualizado | Java fora do ub-mode (Rafa). Paralelismo dentro do pod do `fix`, sem fan-out em pods do Argo. MinIO do código-fonte, em vez de outro S3 ou de imagem de terceiros (ADR-0014, a aceitar) |
 | 2026-12-09 | Cache do Maven entre rodadas (`agent-workflows` 4ceb05a): PVC `maven-cache` (5 Gi) montado em `/cache` no `scan` e no `fix`, repositório local dividido pelo resolver do Maven 3.9 (`cached/` persiste, `installed/` apagado no início de cada passo), mutex `maven-cache` do Argo (campo `mutexes` conferido na doc da v4.1.6). Medido na sessão: `mvn package -DskipTests` do demo-service em 129 s frio e 4 s quente (78 MB); conferido que, sem o `installed/`, um parent de prova não resolve mais do cache | Ganho na rodada inteira do `fix` em cluster não medido; `argo lint` não rodou (sem CLI), só `yamllint` com tamanho de linha e início de documento desligados; o PVC é aplicado à mão no `argo`; fan-out das provas segue pendente. Grafo dos documentos desatualizado | Rafa: Java fica fora do ub-mode (repositórios de demonstração). Cache só do que vem de fora; o que as provas instalam nunca passa de uma rodada para outra |
 | 2026-12-09 | Bucket `alert-payloads` criado pelo Job `minio-users` (`lab-infra` e542397), sem o `initContainer`; testado contra MinIO local a partir de diretório vazio (bucket criado, três rodadas idempotentes, todos os casos de permissão). Achados menores da revisão do vuln fixer resolvidos (`agent-workflows` 20cfcaf): fake estrito de `rmtree` num fixture do `conftest.py`, mutantes do `ignore_errors` seguem mortos (10 no `fix`, 1 no `publish`). `steps/triage` conferido: CRAP máximo 4 | Entre o MinIO pronto e o fim do Job o adapter recebe erro no `PutObject` (o `make up` espera o Job; o Grafana reenvia); `kubeconform` ausente nesta sessão. Grafo dos documentos desatualizado | Bucket no Job que já existia em vez de manter a premissa de `mkdir` na imagem |
