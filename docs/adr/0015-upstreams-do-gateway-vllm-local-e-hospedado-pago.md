@@ -2,7 +2,7 @@
 
 ## Estado
 
-Proposta em 2026-12-10 (Claude, a pedido do Rafa). Completa o ADR-0006, que deixou para uma decisão nova a passagem a um endpoint pago ("Sem fallback pago automático: passar a um endpoint pago pede decisão nova"). A espelhar no Plano Mestre se aceita.
+Proposta em 2026-12-10 (Claude, a pedido do Rafa). Ajustada em 2026-12-16 pela decisão do Rafa: o vLLM roda dentro do k3s do desktop, na RTX 3060 (opção B abaixo). Completa o ADR-0006, que deixou para uma decisão nova a passagem a um endpoint pago ("Sem fallback pago automático: passar a um endpoint pago pede decisão nova"). A espelhar no Plano Mestre se aceita.
 
 ## Contexto
 
@@ -14,7 +14,7 @@ Proposta em 2026-12-10 (Claude, a pedido do Rafa). Completa o ADR-0006, que deix
 
   Qualquer provedor com `json_schema` ou `json_object` serve.
 - **NIM pago.** Há dois caminhos. O primeiro é o self-host do contêiner NIM, gratuito pelo NVIDIA Developer Program só para desenvolvimento, teste e pesquisa (até 16 GPUs); produção pede NVIDIA AI Enterprise, cerca de US$ 4.500 por GPU por ano, com avaliação de 90 dias. O segundo são parceiros que hospedam modelos e cobram por token, como DeepInfra, Together, DigitalOcean, Bitdeer e GMI. O build.nvidia.com em si só tem o free tier.
-- **Hardware.** O notebook roda WSL2 com uma RTX 4070 de 8 GB. Pelo ADR-0006, o vLLM precisa de GPU em Linux nativo; o desktop com a RTX 3060 de 12 GB pela tailnet é o candidato (Q-10, opção A do segundo nó: a 3060 só como servidor de modelo, fora do k3s).
+- **Hardware.** O notebook roda WSL2 com uma RTX 4070 de 8 GB. Pelo ADR-0006, o vLLM precisa de GPU em Linux nativo; o desktop com a RTX 3060 de 12 GB pela tailnet é o candidato (Q-10). Decisão do Rafa em 2026-12-16: opção B, o desktop roda o k3s e o vLLM dentro dele.
 - **Demonstração.** O Rafa quer que a demonstração mostre o roteamento entre modelos (MaaS) sem depender só da OpenRouter.
 
 ## Decisão (proposta)
@@ -23,7 +23,7 @@ Proposta em 2026-12-10 (Claude, a pedido do Rafa). Completa o ADR-0006, que deix
 
 | Upstream | Onde | Rotas | Classe de dado |
 | --- | --- | --- | --- |
-| vLLM, imagem pinada por digest, modelo de licença Apache-2.0 | RTX 3060, Linux nativo, pela tailnet | `simple`, `internal` | D0 a D2 |
+| vLLM, imagem pinada por digest, modelo de licença Apache-2.0 | RTX 3060 do desktop, dentro do k3s do desktop (plugin de GPU da NVIDIA) | `simple`, `internal` | D0 a D2 |
 | Um provedor hospedado pago por token (a escolher, ver item 4) | Externo | `fix-n2`; juiz do G-P1 | Só D0 |
 | OpenRouter | Externo | Reserva das rotas externas, com o mesmo modelo ou um equivalente pinado | Só D0 |
 
@@ -44,7 +44,7 @@ Proposta em 2026-12-10 (Claude, a pedido do Rafa). Completa o ADR-0006, que deix
 
 ## Consequências
 
-- O segundo nó entra como servidor de modelo (opção A). Se o Rafa escolher a opção B (3060 como agente do k3s), o upstream vLLM muda de lugar, mas esta decisão continua valendo.
+- O desktop roda o k3s e o vLLM dentro dele (opção B, decisão do Rafa em 2026-12-16). Não há segundo nó de modelo: o upstream vLLM fica no mesmo cluster do gateway. Os manifestos do vLLM no `lab-infra` precisam do plugin de GPU no k3s.
 - O G-P1 continua sendo medido no notebook (`qwen3:4b`, ADR-0004). O retry e o juiz passam para o provedor pago, com o modelo pinado e a data registrada.
 - O custo deixa de ser zero. O teto diário no LiteLLM é o que segura o D-23.
 - A triagem no cluster (`alert-triage`) só muda quando o pin do `triage-eval` subir (ADR-0013): até lá ela usa `json_object` por padrão.
