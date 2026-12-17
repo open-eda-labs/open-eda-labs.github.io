@@ -222,16 +222,16 @@
     "semantic_hash": "83acd6b545aa342a6ef43d79b8519a04"
   },
   "open-eda-labs.github.io/CLAUDE.md": {
-    "mtime": 1796579755.7745414,
-    "seen": 1796920595.795792,
-    "ast_hash": "35af455679a71bca187fab73c7a2ff25",
-    "semantic_hash": "35af455679a71bca187fab73c7a2ff25"
+    "mtime": 1797249441.7597036,
+    "seen": 1797465600.3367388,
+    "ast_hash": "937899d101c45c094ff37dc7114ffd41",
+    "semantic_hash": "937899d101c45c094ff37dc7114ffd41"
   },
   "open-eda-labs.github.io/PROGRESS.md": {
-    "mtime": 1796923323.0355659,
-    "seen": 1796923487.1132517,
-    "ast_hash": "482b16d87f56334f70a0507b86edf764",
-    "semantic_hash": "482b16d87f56334f70a0507b86edf764"
+    "mtime": 1797249441.7597036,
+    "seen": 1797465600.33674,
+    "ast_hash": "77261865166fecf8d91df19014694183",
+    "semantic_hash": "77261865166fecf8d91df19014694183"
   },
   "open-eda-labs.github.io/README.md": {
     "mtime": 1796254708.238315,
@@ -264,10 +264,10 @@
     "semantic_hash": "21be7dcfd20209b43035bdeaec635dd8"
   },
   "open-eda-labs.github.io/docs/adr/README.md": {
-    "mtime": 1796918608.409873,
-    "seen": 1796920595.7958114,
-    "ast_hash": "3fe6591ac3e63666876e769de85723eb",
-    "semantic_hash": "3fe6591ac3e63666876e769de85723eb"
+    "mtime": 1797248559.4844167,
+    "seen": 1797465600.3367527,
+    "ast_hash": "786d438eb72f50db2b3cb170e5e6bec3",
+    "semantic_hash": "786d438eb72f50db2b3cb170e5e6bec3"
   },
   "open-eda-labs.github.io/docs/contradicoes-plano.md": {
     "mtime": 1796254708.2389715,
@@ -312,10 +312,10 @@
     "semantic_hash": "ce2e5899dcd9192fb2bc7c315deaf437"
   },
   "triage-eval/README.md": {
-    "mtime": 1796922809.0491714,
-    "seen": 1796923487.1132555,
-    "ast_hash": "26aed624f5ab09432aae37d8fb602a44",
-    "semantic_hash": "26aed624f5ab09432aae37d8fb602a44"
+    "mtime": 1796990663.6805847,
+    "seen": 1797465600.3367622,
+    "ast_hash": "dd69a205b4ce3cb55f4d746129b38324",
+    "semantic_hash": "dd69a205b4ce3cb55f4d746129b38324"
   },
   "agent-workflows/steps/common.py": {
     "mtime": 1796862264.2099764,
@@ -444,10 +444,10 @@
     "semantic_hash": "0167411a54877c4778af6a247c089fdb"
   },
   "lab-infra/wslconfig.md": {
-    "mtime": 1796254707.1441886,
-    "seen": 1796920595.7957911,
-    "ast_hash": "5a09d2d9a8d4666841c3a0fb56eef4a0",
-    "semantic_hash": "5a09d2d9a8d4666841c3a0fb56eef4a0"
+    "mtime": 1796994029.422522,
+    "seen": 1797465600.3367374,
+    "ast_hash": "0baaa9d50cd913dd5d349809f4d47848",
+    "semantic_hash": "0baaa9d50cd913dd5d349809f4d47848"
   },
   "open-eda-labs.github.io/docs/adr/0004-modelo-padrao-do-laboratorio.md": {
     "mtime": 1796254708.2389715,
@@ -786,10 +786,10 @@
     "semantic_hash": "09fdc4bdc98fddc3eafd0bd2b9e7568b"
   },
   "open-eda-labs.github.io/docs/adr/0006-modelos-por-rota-no-gateway.md": {
-    "mtime": 1796570628.5752223,
-    "seen": 1796920595.7958007,
-    "ast_hash": "280638190a7c6779c8f05de9315d069b",
-    "semantic_hash": "280638190a7c6779c8f05de9315d069b"
+    "mtime": 1797248559.1364167,
+    "seen": 1797465600.3367417,
+    "ast_hash": "37500bee0610bbd3288de50809c78db8",
+    "semantic_hash": "37500bee0610bbd3288de50809c78db8"
   },
   "open-eda-labs.github.io/docs/adr/0007-n2-dentro-do-pod-do-fix.md": {
     "mtime": 1796570606.0640903,
@@ -936,10 +936,10 @@
     "semantic_hash": "e167b695539287aba9b3c70137bc1b7f"
   },
   "triage-eval/src/triage_eval/cli.py": {
-    "mtime": 1796731258.2640886,
-    "seen": 1796920595.7957401,
-    "ast_hash": "6e9804b3a8214ca559536c5ae5462cf2",
-    "semantic_hash": "6e9804b3a8214ca559536c5ae5462cf2"
+    "mtime": 1796990663.8365848,
+    "seen": 1797465600.3367078,
+    "ast_hash": "51d8766a34f31a7c1b62f26f71806981",
+    "semantic_hash": "51d8766a34f31a7c1b62f26f71806981"
   },
   "triage-eval/src/triage_eval/context.py": {
     "mtime": 1796917469.1759608,
@@ -984,10 +984,10 @@
     "semantic_hash": "8ff36c9587bbb1f8ed66ebf42f6605d5"
   },
   "triage-eval/src/triage_eval/llm.py": {
-    "mtime": 1796730813.090432,
-    "seen": 1796920595.7957492,
-    "ast_hash": "8b5b3c099ad826dec154016d832c05bb",
-    "semantic_hash": "8b5b3c099ad826dec154016d832c05bb"
+    "mtime": 1796990663.8365848,
+    "seen": 1797465600.336716,
+    "ast_hash": "4096d5879d668cf7e94ed0dbefd922dc",
+    "semantic_hash": "4096d5879d668cf7e94ed0dbefd922dc"
   },
   "triage-eval/src/triage_eval/models.py": {
     "mtime": 1796690832.7427878,
@@ -1008,10 +1008,10 @@
     "semantic_hash": "945b05ffa955947be0507d3ce40db23a"
   },
   "triage-eval/src/triage_eval/run.py": {
-    "mtime": 1796922709.7403674,
-    "seen": 1796923487.1132255,
-    "ast_hash": "7e279702566548f258e6e550d7cb8f47",
-    "semantic_hash": "7e279702566548f258e6e550d7cb8f47"
+    "mtime": 1796990663.8365848,
+    "seen": 1797465600.336721,
+    "ast_hash": "f274dc91aba9032d751012ce7bbaf5c1",
+    "semantic_hash": "f274dc91aba9032d751012ce7bbaf5c1"
   },
   "triage-eval/tests/fixtures/contract-examples/alert-event.yaml": {
     "mtime": 1796690709.4467804,
@@ -1176,10 +1176,10 @@
     "semantic_hash": "e74ed3c4202c127e5defb0364bcde3b8"
   },
   "triage-eval/tests/test_cli.py": {
-    "mtime": 1796961098.4411254,
-    "seen": 1796961143.238416,
-    "ast_hash": "68dd377be015ddfaba6fefd167f985a1",
-    "semantic_hash": ""
+    "mtime": 1796990663.8365848,
+    "seen": 1797465600.3367267,
+    "ast_hash": "885e17aec6375680cdb4ad05929eb3a0",
+    "semantic_hash": "885e17aec6375680cdb4ad05929eb3a0"
   },
   "open-eda-labs.github.io/docs/adr/0012-ub-mode-crap-duplicacao-e-mutacao.md": {
     "mtime": 1796923304.608091,
@@ -1320,10 +1320,10 @@
     "semantic_hash": "901dde9675cbbc019364f03777d80153"
   },
   "open-eda-labs.github.io/docs/poc-gate.md": {
-    "mtime": 1796923304.6092017,
-    "seen": 1796923487.113254,
-    "ast_hash": "70080ae4b075ea989b4fb720dc3322ca",
-    "semantic_hash": "70080ae4b075ea989b4fb720dc3322ca"
+    "mtime": 1797249441.7837038,
+    "seen": 1797465600.336761,
+    "ast_hash": "1e96b7e13686d81687ad277758b59c40",
+    "semantic_hash": "1e96b7e13686d81687ad277758b59c40"
   },
   "lab-infra/k8s/minio-users.yaml": {
     "mtime": 1796830652.6081207,
@@ -1368,9 +1368,111 @@
     "semantic_hash": "86af8714bb9e87a4b0f727c6edd253a1"
   },
   "open-eda-labs.github.io/docs/adr/0015-upstreams-do-gateway-vllm-local-e-hospedado-pago.md": {
-    "mtime": 1796918608.4096127,
-    "seen": 1796920595.7958102,
-    "ast_hash": "8aaa6958a65851c855ba6a3a242bf705",
-    "semantic_hash": "8aaa6958a65851c855ba6a3a242bf705"
+    "mtime": 1797465246.7432761,
+    "seen": 1797465600.3367429,
+    "ast_hash": "561a97c1e0b158fc4e8168e9aa62b0a9",
+    "semantic_hash": "561a97c1e0b158fc4e8168e9aa62b0a9"
+  },
+  "open-eda-labs.github.io/docs/adr/0016-modelo-da-rota-fix-n2.md": {
+    "mtime": 1797248559.1364167,
+    "seen": 1797465600.3367436,
+    "ast_hash": "0177299e70fe3cea879c13ec8c3ee1ca",
+    "semantic_hash": "0177299e70fe3cea879c13ec8c3ee1ca"
+  },
+  "open-eda-labs.github.io/docs/adr/0017-regra-de-convencao-para-codigo-de-ia.md": {
+    "mtime": 1797249441.7597036,
+    "seen": 1797465600.3367448,
+    "ast_hash": "e61128bf63a00d8e3c1bab1ae6dae80f",
+    "semantic_hash": "e61128bf63a00d8e3c1bab1ae6dae80f"
+  },
+  "open-eda-labs.github.io/docs/adr/0018-modulos-e-observabilidade.md": {
+    "mtime": 1797248559.1422377,
+    "seen": 1797465600.336746,
+    "ast_hash": "665f3a7c277eb53ff10c1775b18fb33d",
+    "semantic_hash": "665f3a7c277eb53ff10c1775b18fb33d"
+  },
+  "open-eda-labs.github.io/docs/adr/0019-workload-de-pagamentos.md": {
+    "mtime": 1797249441.7637038,
+    "seen": 1797465600.336747,
+    "ast_hash": "09915aa162eb1a2e210cda2e3e07e788",
+    "semantic_hash": "09915aa162eb1a2e210cda2e3e07e788"
+  },
+  "open-eda-labs.github.io/docs/adr/0020-demo-service-em-spring-boot-2-7.md": {
+    "mtime": 1797249441.7637038,
+    "seen": 1797465600.336748,
+    "ast_hash": "93e2db55383e971fc94615c4f75fb6ca",
+    "semantic_hash": "93e2db55383e971fc94615c4f75fb6ca"
+  },
+  "open-eda-labs.github.io/docs/adr/0021-agentes-por-tecnologia.md": {
+    "mtime": 1797248559.1425781,
+    "seen": 1797465600.336749,
+    "ast_hash": "3d7a8a2764c2a0e8d9ef819f4cb9894a",
+    "semantic_hash": "3d7a8a2764c2a0e8d9ef819f4cb9894a"
+  },
+  "open-eda-labs.github.io/docs/adr/0022-desenvolvimento-na-nuvem.md": {
+    "mtime": 1797249441.7637038,
+    "seen": 1797465600.3367503,
+    "ast_hash": "3be3425d6ec89f8b6cfc8aa6f507718c",
+    "semantic_hash": "3be3425d6ec89f8b6cfc8aa6f507718c"
+  },
+  "open-eda-labs.github.io/docs/adr/0023-ci-fixer-por-webhook-do-github.md": {
+    "mtime": 1797248559.1425781,
+    "seen": 1797465600.3367515,
+    "ast_hash": "5787211dd482e9cbcee0a66a03d8f962",
+    "semantic_hash": "5787211dd482e9cbcee0a66a03d8f962"
+  },
+  "open-eda-labs.github.io/docs/architecture/alvo/agentes.md": {
+    "mtime": 1797249441.7637038,
+    "seen": 1797465600.3367536,
+    "ast_hash": "6ae01f27ff1a13c5b0c0ae0b0db97080",
+    "semantic_hash": "6ae01f27ff1a13c5b0c0ae0b0db97080"
+  },
+  "open-eda-labs.github.io/docs/architecture/alvo/arquitetura-alvo.html": {
+    "mtime": 1797249441.7717037,
+    "seen": 1797465600.3367548,
+    "ast_hash": "432b683faa5680b665647951ef11ec7a",
+    "semantic_hash": "432b683faa5680b665647951ef11ec7a"
+  },
+  "open-eda-labs.github.io/docs/architecture/alvo/ci-fixer.md": {
+    "mtime": 1797249441.7797036,
+    "seen": 1797465600.3367562,
+    "ast_hash": "9622e808ae7c7615b5daea91bf6397f4",
+    "semantic_hash": "9622e808ae7c7615b5daea91bf6397f4"
+  },
+  "open-eda-labs.github.io/docs/architecture/alvo/modulos.md": {
+    "mtime": 1797249441.7797036,
+    "seen": 1797465600.3367572,
+    "ast_hash": "9f598f84b43c38d8a1ecc767432b5e39",
+    "semantic_hash": "9f598f84b43c38d8a1ecc767432b5e39"
+  },
+  "open-eda-labs.github.io/docs/architecture/alvo/pagamentos.md": {
+    "mtime": 1797465246.7432761,
+    "seen": 1797465600.3367584,
+    "ast_hash": "9bf23d7142305d1e7e406a04e512724e",
+    "semantic_hash": "9bf23d7142305d1e7e406a04e512724e"
+  },
+  "open-eda-labs.github.io/docs/architecture/alvo/plano-nuvem.md": {
+    "mtime": 1797249441.7837038,
+    "seen": 1797465600.336759,
+    "ast_hash": "f959c55b4486a682673148170fbcde64",
+    "semantic_hash": "f959c55b4486a682673148170fbcde64"
+  },
+  "open-eda-labs.github.io/docs/architecture/alvo/prompt-nuvem.md": {
+    "mtime": 1797249441.7837038,
+    "seen": 1797465600.33676,
+    "ast_hash": "f33340412dbb1123bc22d20449d871bf",
+    "semantic_hash": "f33340412dbb1123bc22d20449d871bf"
+  },
+  "open-eda-labs.github.io/docs/architecture/alvo/arquitetura-alvo-dark.png": {
+    "mtime": 1797249441.7677038,
+    "seen": 1797465600.3367631,
+    "ast_hash": "8ef529497ffb65ae7a41ea136745a4a9",
+    "semantic_hash": "8ef529497ffb65ae7a41ea136745a4a9"
+  },
+  "open-eda-labs.github.io/docs/architecture/alvo/arquitetura-alvo.png": {
+    "mtime": 1797249441.7797036,
+    "seen": 1797465600.3367643,
+    "ast_hash": "34b90dc56674e5cbc6f1d44d6a53d60f",
+    "semantic_hash": "34b90dc56674e5cbc6f1d44d6a53d60f"
   }
 }
