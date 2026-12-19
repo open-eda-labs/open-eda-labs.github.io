@@ -1,6 +1,6 @@
 # Workload de pagamentos instantâneos
 
-**Estado:** proposta de 2026-12-13, revisão 3, à espera do aceite do Rafa. Nenhum serviço novo construído. O Java existente (`demo-parent`, `demo-lib`, `pay-query-ms`) entra no fluxo.
+**Estado:** proposta de 2026-12-13, revisão 4, aceita pelo Rafa em 2026-12-16 com as decisões marcadas abaixo. O merge continua com o Rafa. Nenhum serviço novo construído. O Java existente (`demo-parent`, `demo-lib`, `pay-query-ms`) entra no fluxo.
 
 **O que é:** um sistema pequeno de pagamento instantâneo, inspirado nos manuais públicos do Pix, com dados sintéticos. Ele faz o papel do banco de quem paga. Não se conecta ao SPI, não é homologado e não usa as mensagens XML assinadas do Banco Central.
 
@@ -37,7 +37,7 @@ Cada serviço tem um repositório com o mesmo nome. O contrato e os testes de po
 | `demo-lib` | Formato do evento, valor em centavos e identidade tirada do JWT |
 | `pay-query-ms` | A leitura e as duas consultas. O controle de repetição fica aqui, junto do banco |
 
-- **A base vira Spring Boot 2.7.18, com Jetty.** É antiga de propósito. Saem o servidor montado à mão e o `switch` de rotas; entram controller, autoconfiguração e Flyway.
+- **A base vira Spring Boot 2.7.18, com Jetty (aceito pelo Rafa em 2026-12-16).** É antiga de propósito. A medição do vuln fixer de 15/11 (16 de 26) deixa de valer: refazer depois da migração. Saem o servidor montado à mão e o `switch` de rotas; entram controller, autoconfiguração e Flyway.
 - **Por que isso ajuda o teste:** várias falhas do 2.7 só têm correção aberta no 3.x ou no 4.x. Subir exige trocar `javax` por `jakarta`, registro de autoconfiguração, segurança, Jackson 3 e starters. É refatoração, não troca de número.
 - **O custo:** a base medida do vuln fixer (16 de 26 pacotes) deixa de valer e precisa ser refeita.
 - **A regra de ouro continua (ADR-0005).** Versão de terceiro só no `demo-parent`, código comum só na `demo-lib`.
@@ -59,6 +59,8 @@ O `pay-command-ms` comanda e grava cada passo antes de executar.
 
 **Sem resposta não é recusa.** Vale para o SPI e também para o `pay-ledger-ms`. Perto de 24 h sem resposta, o sistema para de reenviar, mantém a reserva e abre alerta.
 
+**Duas réplicas do orquestrador (decisão do Rafa, 2026-12-16).** Cada réplica pega as ordens não finais com `SELECT ... FOR UPDATE SKIP LOCKED` no PostgreSQL. Assim duas réplicas nunca pegam a mesma ordem em voo: a que chega depois pula a linha travada.
+
 ## Saga coreografada: receber uma devolução
 
 Sem coordenador: cada serviço reage a um evento. Serve aqui porque o SPI já liquidou a devolução, e cada passo é independente.
@@ -68,7 +70,7 @@ Sem coordenador: cada serviço reage a um evento. Serve aqui porque o SPI já li
 | `payment.updated` | `pay-command-ms` | `pay-query-ms` atualiza a situação |
 | `ledger.changed` | `pay-ledger-ms` | `pay-query-ms` atualiza saldo e extrato |
 | `return.received` | `pay-command-ms`, ao receber o `pacs.004` | `pay-ledger-ms` credita a conta |
-| `return.unapplied` | `pay-ledger-ms`, se a conta está encerrada | Compensação: o valor vai para uma conta transitória; métrica e log avisam |
+| `return.unapplied` | `pay-ledger-ms`, se a conta está encerrada ou se a devolução passa do valor pago | Compensação: o valor, ou só o excedente, vai para uma conta transitória; métrica e log avisam |
 
 São os quatro eventos do sistema. `ledger.changed` leva o estado inteiro da conta e uma versão por conta: evento atrasado ou repetido não estraga a leitura.
 
@@ -99,7 +101,7 @@ São os quatro eventos do sistema. `ledger.changed` leva o estado inteiro da con
 | Devolução chega com o pagamento em `UNKNOWN` | Guardar e aplicar depois; total devolvido nunca passa do valor pago |
 | Cursor do SPI avança e o serviço cai | Mensagem e cursor na mesma transação |
 | Devolução reentregue dias depois | `pay-ledger-ms` confere pelo id da devolução |
-| Orquestrador reinicia com ordens em voo | Refaz a fila pelas linhas não finais; uma réplica só |
+| Orquestrador reinicia com ordens em voo | Refaz a fila pelas linhas não finais; duas réplicas com `FOR UPDATE SKIP LOCKED`, sem dupla execução |
 
 ## Convenção em cada serviço
 
@@ -120,12 +122,12 @@ A regra geral está no ADR-0017: usar o padrão, menos onde o padrão perde dinh
 | Prazo máximo no canal primário | 40 s | Manual de Tempos v7.0 |
 | Experiência de quem paga | p50 6 s, p99 10 s | Manual de Tempos v7.0 |
 | Início no banco de quem paga | p50 0,9 s, p95 1,5 s | Manual de Tempos v7.0 |
-| `EndToEndId` | `E` + ISPB (8) + data e hora UTC (12) + 11 caracteres | Catálogo do SFN, vol. VI, v5.13 |
-| Idempotência | 24 h; mesmo id com outro conteúdo é erro | Catálogo do SFN, vol. VI, v5.13 |
+| `EndToEndId` | `E` + agente (8 caracteres `[0-9A-Z]`: ISPB ou início do CNPJ) + data e hora UTC (12, tolerância de 12 h) + 11 caracteres; nunca se repete | `pacs.008.spi.1.16.xsd` e `PACS008.xlsx`, pacote spi.5.13.2 |
+| Idempotência | sem janela: a chave é guardada para sempre; mesmo id com outro conteúdo é erro | Catálogo do SFN, vol. VI, v5.13 |
 | Leitura de mensagens | até 6 leitores e 10 mensagens por resposta, com cursor | ICOM v1.12 |
 | HTTP 5xx no envio | resultado desconhecido: reenviar | ICOM v1.12 |
-| Saldo insuficiente na conta PI | rejeição imediata (`AM04`), sem fila | Resolução BCB 195 |
-| Prazo estourado no SPI | `AB03` | Catálogo do SFN, vol. VI, v5.13 |
+| Saldo insuficiente na conta PI | rejeição imediata (`AM04`), sem fila | Resolução BCB 195, art. 36; `PACS002.xlsx`, pacote spi.5.13.2 |
+| Prazo estourado no SPI | `AB03` | `PACS002.xlsx`, pacote spi.5.13.2 |
 
 Os prazos do Bacen são referência de comportamento. Número medido em notebook não prova que cumprimos SLA do Pix.
 
@@ -186,6 +188,17 @@ O código principal fica **correto**. Cada defeito é um patch separado, aplicad
 
 Stream bidirecional do `pay-risk-ms`, stream do `pay-ledger-ms` ao `pay-recon-job`, `GET` separado de saldo, espera de 1 s na leitura, créditos do servidor, seis leitores do SPI, marcações de risco sem pedido, ajuste do `pay-risk-ms` na devolução, pendência com fluxo próprio. Também saíram dois defeitos genéricos: soma do histórico e releitura de eventos no `pay-risk-ms`.
 
+## Perfil de carga (k6, aprovado pelo Rafa em 2026-12-16)
+
+- **Base:** 20 pagamentos/s por 10 min.
+- **Pico:** sobe até 100/s em 1 min e fica 3 min nesse nível.
+- **Consultas:** 3 por pagamento.
+- **Desfecho:** 90% liquidam; 5% recusados; 3% sem resposta (cartão 02 do simulador); 2% sem saldo.
+- **Repetição:** 2% repetem o mesmo POST, com a mesma chave.
+- **Limites:** POST p95 até 1,5 s; 5xx abaixo de 1%; regras 5 e 6 do `pay-recon-job` sem quebra.
+
+As taxas são estimativa, a medir no desktop.
+
 ## Fora desta etapa
 
 Chaves do DICT, MED, limite noturno, envio de devolução, XML assinado e vLLM.
@@ -198,6 +211,7 @@ Lidas pelos subagentes de estudo em 2026-12-13:
 - [Manual de Fluxos do Pix v2.1](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/III_ManualdeFluxosdoProcessodeEfetivacaodoPix.pdf)
 - [Manual das Interfaces de Comunicação (ICOM) v1.12](https://www.bcb.gov.br/content/estabilidadefinanceira/cedsfn/Manual%20das%20Interfaces%20de%20Comunica%C3%A7%C3%A3o-1.12.pdf)
 - [Catálogo de Serviços do SFN, volume VI, v5.13](https://www.bcb.gov.br/content/estabilidadefinanceira/cedsfn/Catalogos/Catalogo_de_Servicos_do_SFN_Volume_VI_Versao_513.pdf)
+- [Definições detalhadas das mensagens do SPI, pacote spi.5.13.2](https://www.bcb.gov.br/content/estabilidadefinanceira/cedsfn/Catalogos/spi.5.13.2.zip): XSD e planilhas por mensagem, lidos em 2026-12-14
 - [Resolução BCB 195](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=195)
 - [TigerBeetle: transferência em duas fases](https://docs.tigerbeetle.com/coding/two-phase-transfers/)
 - [Stripe: idempotência](https://docs.stripe.com/api/idempotent_requests)
