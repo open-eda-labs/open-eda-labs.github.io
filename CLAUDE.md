@@ -8,6 +8,8 @@ Este repositório é o centro do laboratório **open-eda-labs**: workflows agên
 
 Decisão nova, tomada depois do plano, vira um ADR em `docs/adr/` (convenção em `docs/adr/README.md`). `graphify-out/graph.json` é o grafo do Graphify self-hosted com toda a organização indexada, a memória entre máquinas: consulte com `graphify query "<pergunta>" --seed <nó> --graph graphify-out/graph.json` antes de reler os documentos inteiros, e regenere pela skill `/graphify` quando documentos ou código mudarem. A página do projeto no GitHub Pages fica para depois (ADR-0003).
 
+Navegação de código durante a tarefa: CodeGraph (ADR-0010). Em cada repositório com `.codegraph/`, use `codegraph explore "<símbolo ou pergunta>"` (ou a ferramenta MCP `codegraph_explore`) antes de grep ou de ler arquivos inteiros. Se não estiver instalado, siga a seção "Como instalar" do ADR-0010.
+
 ## Regras que não se negociam
 
 - Nenhum dado, código ou nome da empresa do Rafa entra na org (D-24, D-27). Só dados sintéticos ou públicos.
@@ -18,6 +20,21 @@ Decisão nova, tomada depois do plano, vira um ADR em `docs/adr/` (convenção e
 - Ecossistema do vuln fixer: Maven (D-29). Detecção: OSV-Scanner em CronWorkflow (D-30).
 - Vuln fixer (ADR-0005): o alvo é a última versão publicada no Maven Central; corrigido é re-scan limpo com build e testes verdes; o fix nasce no `demo-parent` ou na `demo-lib`, nunca no serviço, que só sobe a versão que consome.
 - Convenção antes de configuração: o padrão da org vale sem arquivo de config por repositório (o lint mora no workflow reutilizável do `.github`). YAML para configuração, schemas e fixtures. gRPC entre serviços próprios (o intake-adapter fala com a API gRPC do Argo Server); HTTP+JSON só nas bordas externas: webhooks de alerta e API do modelo (ADR-0001).
+
+## Regra de convenção (ADR-0017)
+
+Vale para todo código e toda configuração escritos por IA na org.
+
+1. Antes de escrever código ou configuração, diga qual recurso do framework, da biblioteca padrão ou da plataforma já faz isso, e use-o.
+2. Não escreva à mão rota, pool, leitura de configuração, migração, verificação de saúde, exportação de telemetria, mapeamento de linha ou manifesto que a ferramenta da stack já entrega.
+3. Não repita valor padrão. Cada ajuste explícito leva um motivo de uma linha.
+4. Siga a estrutura de pastas, os nomes e os plugins padrão da stack.
+5. Nada de wrapper, classe base ou opção sem um segundo uso real.
+6. **Exceção, sempre explícita:** prazo, retentativa, confirmação de mensagem, tamanho de pool, limite de transação, chave de idempotência, arredondamento, estouro de inteiro, autenticação, TLS e amostragem de trace.
+7. Retentativa e confirmação automáticas são proibidas em caminho que move dinheiro.
+8. Desvio só por segurança, dinheiro ou medição. Deixe o comentário `deviation: <convenção>, <motivo ou medida>`.
+9. Na revisão, pergunte de cada linha de configuração e de cada classe de infraestrutura: "o que quebra se eu apagar?". Se a resposta for "nada", apague.
+10. Versão antiga no `demo-parent`, na `demo-lib` e no `pay-query-ms` (antigo `demo-service`) é intencional. Não atualize sem pedido.
 
 ## Hardware
 
