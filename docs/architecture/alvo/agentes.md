@@ -1,6 +1,6 @@
 # Agentes por linguagem, banco e mensageria
 
-**Estado:** proposta de 2026-12-13, à espera do aceite do Rafa. Nada construído.
+**Estado:** proposta de 2026-12-13, à espera do aceite do Rafa. Em 2026-12-19, os passos 1 a 3 da ordem (só a triagem) foram construídos na tarefa 7 do plano da nuvem, em PR; fixer e D-29 sem mudança.
 
 **Em uma frase:** nenhum agente novo por tecnologia. O que muda por tecnologia vira dado (pacote de consultas e instruções) ou adaptador pequeno, nunca um agente novo.
 

@@ -8,7 +8,7 @@ Leia este arquivo no início de toda sessão e atualize-o ao fim de cada tarefa.
 
 **Decisões do Rafa**
 
-1. [ ] Aceitar o workload de pagamentos, o Spring Boot 2.7.18 e o plano da nuvem (ADR-0019, ADR-0020, ADR-0022).
+1. [x] Aceitar o workload de pagamentos, o Spring Boot 2.7.18 e o plano da nuvem (ADR-0019, ADR-0020, ADR-0022).
 2. [ ] Abrir o fixer para Go, Rust e Python, o que muda a D-29, e criar a correção de código próprio (ADR-0021).
 3. [ ] Rota `fix-n2`: ficar no NIM ou ir para provedor pago (ADR-0015 e ADR-0016).
 4. [ ] CI fixer por webhook do GitHub, com a primeira porta pública do laboratório (ADR-0023).
@@ -26,7 +26,7 @@ Leia este arquivo no início de toda sessão e atualize-o ao fim de cada tarefa.
 **Claude, depois do aceite**
 
 1. [ ] Contrato e sonda da nuvem; depois uma sessão por onda, com sub-agentes (`docs/architecture/alvo/prompt-nuvem.md`).
-2. [ ] Runbook no prompt da triagem e coletor real.
+2. [x] Runbook no prompt da triagem e coletor real (tarefa 7, em PR; o merge do `agent-workflows` espera um G-P1).
 3. [ ] Telemetria provada dentro do k3s.
 4. [ ] Segundo teste: 36 rodadas com MiniMax e Nemotron.
 5. [ ] Medir de novo a base do vuln fixer.
@@ -91,6 +91,7 @@ Merges do kickoff ao ADR-0005 feitos; `demo-parent` e `demo-lib` 1.0.0 publicado
 
 | Data | Feito | Pendente | Decisões |
 | --- | --- | --- | --- |
+| 2026-12-19 | Tarefa 7 da onda 4 (passos 1 a 3 de `agentes.md`, só a triagem): causas do runbook no prompt (`triage.v2`), pacotes `money`, `postgresql` e `nats` no `queries.yaml` do `triage-eval`, dinheiro sempre `escalate` por código; coletor real no `agent-workflows` (Prometheus, Loki e Jaeger pela API HTTP, atributos OTel pelo rótulo `job`), conferido com os três recebendo OTLP nesta nuvem. ub-mode: 0 mutantes vivos, CRAP máx. 9,3. A onda 3 do `pay-platform` ficou fora do PR #1 e segue num PR novo | Merge dos PRs; G-P1 antes do pin novo no `agent-workflows` (ADR-0013); replay v2 para medir o runbook; Prometheus, Loki e Jaeger no lab | `--runbook` desligado no replay v1 (o gabarito saiu dos runbooks); ADR-0021 segue proposta, D-29 sem mudança |
 | 2026-12-14 | Um repositório por serviço (`pay-*`) e `demo-service` renomeado para `pay-query-ms`; CI comum no `.github`; plano e prompt da nuvem adaptados | Onda 0 no `pay-platform` e no `.github` | Nomes escolhidos com o Rafa |
 | 2026-12-13 | Diagrama oficial com pacotes por tecnologia e três agentes; desenho do CI fixer e ADR-0023; `pplx-decider` fora do desenho (ADR-0018). Só documentos: nada construído | Aceite do ADR-0023 | Versão com pacotes aprovada pelo Rafa; CI fixer é proposta |
 | 2026-12-13 | Desenho do workload de pagamentos revisado por KISS/YAGNI (14 furos corrigidos, 12 defeitos plantados); desenho dos agentes por tecnologia; plano da nuvem; ADR-0017 a ADR-0022; `poc-gate.md` em 88%. Só documentos: nada construído | Aceite do Rafa; push; criar `payments-lab` | Regra de convenção pedida pelo Rafa; ADR-0018 aceita; o resto é proposta |
