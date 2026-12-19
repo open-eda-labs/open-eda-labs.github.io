@@ -32,3 +32,4 @@ Convenção: `NNNN-titulo-curto.md`, numeração sequencial, com as seções Est
 | [0024](0024-contas-por-semente-workload-observado.md) | Contas nascem por semente; o workload imita um pagamento instantâneo observado, não um banco | aceita |
 | [0025](0025-medida-do-stream-contra-grpc-simples.md) | "gRPC simples" é uma operação por chamada na comparação com o stream do ledger | aceita |
 | [0026](0026-deploy-do-workload-no-k3s.md) | Deploy do workload no k3s: charts oficiais, segredos fora do Git, usuários NATS por serviço | aceita |
+| [0027](0027-fixer-entrega-correcao-e-teste.md) | O fixer entrega a correção e o teste que faltava, rodados antes do PR para revisão humana | aceita |
