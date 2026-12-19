@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "agent-workflows/.github/workflows/ci.yml": {
-    "mtime": 1797249644.0196228,
-    "seen": 1797696760.7916582,
-    "ast_hash": "49bf4535f84effc244d965846d91dbec",
+    "mtime": 1797714561.216418,
+    "seen": 1797716248.1705153,
+    "ast_hash": "527588a046496e22d5e0e968fb9c5701",
     "semantic_hash": ""
   },
   "intake-adapter/.github/workflows/ci.yml": {
@@ -54,9 +54,9 @@
     "semantic_hash": "12315dfab292ad97aa128fcbdf2dbc4c"
   },
   "triage-contract/.github/workflows/ci.yml": {
-    "mtime": 1797249650.7861893,
-    "seen": 1797696760.7920167,
-    "ast_hash": "f769ae12991e99d339b46c4e57906a75",
+    "mtime": 1797714584.832419,
+    "seen": 1797716248.1752756,
+    "ast_hash": "bcbdc080fb9f92743b5993607daf355d",
     "semantic_hash": ""
   },
   "triage-contract/examples/alert-event.yaml": {
@@ -90,9 +90,9 @@
     "semantic_hash": "e4645fa955183d9ea481ed7528417360"
   },
   "triage-eval/.github/workflows/ci.yml": {
-    "mtime": 1797249649.428117,
-    "seen": 1797696760.7920263,
-    "ast_hash": "12315dfab292ad97aa128fcbdf2dbc4c",
+    "mtime": 1797714560.5044181,
+    "seen": 1797716248.175406,
+    "ast_hash": "f7d32b5a348bf3385ca36787a74a0071",
     "semantic_hash": ""
   },
   ".github/.github/PULL_REQUEST_TEMPLATE.md": {
@@ -120,9 +120,9 @@
     "semantic_hash": "6d24577e31d0c59f17df362b2e66adf2"
   },
   "agent-workflows/README.md": {
-    "mtime": 1797249644.0196228,
-    "seen": 1797696760.7920413,
-    "ast_hash": "50cc224c2009fc44971ff293c2585a55",
+    "mtime": 1797716148.7524748,
+    "seen": 1797716248.175626,
+    "ast_hash": "d68055901c56818fa3d8ae1454858f61",
     "semantic_hash": ""
   },
   "intake-adapter/README.md": {
@@ -144,10 +144,10 @@
     "semantic_hash": "937899d101c45c094ff37dc7114ffd41"
   },
   "open-eda-labs.github.io/PROGRESS.md": {
-    "mtime": 1797253113.251991,
-    "seen": 1797696760.7920632,
-    "ast_hash": "77261865166fecf8d91df19014694183",
-    "semantic_hash": "77261865166fecf8d91df19014694183"
+    "mtime": 1797716232.1189194,
+    "seen": 1797716248.1758175,
+    "ast_hash": "494ee0823a7a3e7bba21eaa9706b4c0f",
+    "semantic_hash": ""
   },
   "open-eda-labs.github.io/README.md": {
     "mtime": 1797249647.631659,
@@ -210,9 +210,9 @@
     "semantic_hash": "95469ec94bc131b03484ebb0d06c6935"
   },
   "triage-contract/CHANGELOG.md": {
-    "mtime": 1797249650.7861893,
-    "seen": 1797696760.7923055,
-    "ast_hash": "a2fee7a68dbe58a6009313116489cb9d",
+    "mtime": 1797714584.832419,
+    "seen": 1797716248.1771467,
+    "ast_hash": "6ff0d530351df257abbc2a46d0153f16",
     "semantic_hash": ""
   },
   "triage-contract/README.md": {
@@ -228,39 +228,39 @@
     "semantic_hash": "ce2e5899dcd9192fb2bc7c315deaf437"
   },
   "triage-eval/README.md": {
-    "mtime": 1797249649.428117,
-    "seen": 1797696760.7923129,
-    "ast_hash": "007fb132c0f22ada44e3b8d39aad9d73",
+    "mtime": 1797715479.3598206,
+    "seen": 1797716248.1771858,
+    "ast_hash": "0458bed869caabcf50eab6f98acb9717",
     "semantic_hash": ""
   },
   "agent-workflows/steps/common.py": {
-    "mtime": 1797249644.0196228,
-    "seen": 1797696760.79166,
-    "ast_hash": "016517072289321e7459166fa1cc1ddd",
+    "mtime": 1797714561.2187176,
+    "seen": 1797716248.170522,
+    "ast_hash": "a1fae87d070d6eca856d10ea3705f774",
     "semantic_hash": ""
   },
   "agent-workflows/steps/fix/fix.py": {
-    "mtime": 1797249644.0202713,
-    "seen": 1797696760.7916617,
-    "ast_hash": "b5081aa517fcfbff82a03135d5d4776b",
+    "mtime": 1797714561.2187176,
+    "seen": 1797716248.1705241,
+    "ast_hash": "c006d57b97078f5d0fe8b6c22bf0c969",
     "semantic_hash": ""
   },
   "agent-workflows/steps/notify/notify.py": {
-    "mtime": 1797249644.0202713,
-    "seen": 1797696760.7916632,
-    "ast_hash": "82871fbd293194058ba6d50929ad8c01",
+    "mtime": 1797714561.2187176,
+    "seen": 1797716248.1705267,
+    "ast_hash": "d427a88950c22c29273db96f3a6118ed",
     "semantic_hash": ""
   },
   "agent-workflows/steps/publish/publish.py": {
-    "mtime": 1797249644.0202713,
-    "seen": 1797696760.7916646,
-    "ast_hash": "7e577b23240469f235461bff6bc63563",
+    "mtime": 1797714561.2187176,
+    "seen": 1797716248.1705291,
+    "ast_hash": "67507fdbe555046bc0d4eeabcc3d0591",
     "semantic_hash": ""
   },
   "agent-workflows/steps/scan/scan.py": {
-    "mtime": 1797249644.0202713,
-    "seen": 1797696760.7916667,
-    "ast_hash": "b8cb9201116e96694855c1fe59f81412",
+    "mtime": 1797714561.2187176,
+    "seen": 1797716248.1705317,
+    "ast_hash": "e98424d61c7a050f0aa89df6d43bb5bf",
     "semantic_hash": ""
   },
   "agent-workflows/tests/contract/alert-event.yaml": {
@@ -282,33 +282,33 @@
     "semantic_hash": "e6b80b71ecb02f8659e335544c39a06a"
   },
   "agent-workflows/tests/test_fix.py": {
-    "mtime": 1797249644.0208645,
-    "seen": 1797696760.7916882,
-    "ast_hash": "5886a8f4688d43c52345d771bf1fd999",
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.1706488,
+    "ast_hash": "19716e8583003f3367a15258b152ae14",
     "semantic_hash": ""
   },
   "agent-workflows/tests/test_publish_notify.py": {
-    "mtime": 1797249644.0208645,
-    "seen": 1797696760.7916906,
-    "ast_hash": "9b4929b6ec68576e8d7b81ea9e54536b",
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.1706517,
+    "ast_hash": "0776fc4e1ab431f08acd7454e36ad015",
     "semantic_hash": ""
   },
   "agent-workflows/tests/test_scan.py": {
-    "mtime": 1797249644.0208645,
-    "seen": 1797696760.7916925,
-    "ast_hash": "16a98ab517855fd00a577817c289cd97",
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.170654,
+    "ast_hash": "4303f484cb36744a50133ac00d339799",
     "semantic_hash": ""
   },
   "agent-workflows/workflows/vuln-fix.yaml": {
-    "mtime": 1797249644.021624,
-    "seen": 1797696760.791698,
-    "ast_hash": "be8408eee47e702e3dbbf0d7ae1d92d9",
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.1706889,
+    "ast_hash": "dd2e4631e166ee54557b1dfa5d3aefc6",
     "semantic_hash": ""
   },
   "agent-workflows/workflows/vuln-scan.yaml": {
-    "mtime": 1797249644.021624,
-    "seen": 1797696760.7916996,
-    "ast_hash": "af69b8a71d0b4ab59fc236740480acc9",
+    "mtime": 1797714561.220418,
+    "seen": 1797716248.1706908,
+    "ast_hash": "6f688f39c84fd1bbfea1d4c27f473480",
     "semantic_hash": ""
   },
   "lab-infra/check-model.sh": {
@@ -372,15 +372,15 @@
     "semantic_hash": "a69713141808febfbdcd8517d7e7d1a5"
   },
   "agent-workflows/tests/test_common.py": {
-    "mtime": 1797249644.0208645,
-    "seen": 1797696760.7916734,
-    "ast_hash": "bcd3ec61829de072ea3741e26ff864c7",
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.1706269,
+    "ast_hash": "0d0648bb648c73f9211af468791ee0fc",
     "semantic_hash": ""
   },
   "agent-workflows/docs/fix-measurement.md": {
-    "mtime": 1797249644.0196228,
-    "seen": 1797696760.792043,
-    "ast_hash": "166c0312d002736d23595eaee2053a58",
+    "mtime": 1797714561.216418,
+    "seen": 1797716248.175628,
+    "ast_hash": "907134e8faa9f66d5b31b88b8bc0eaa6",
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/docs/adr/0005-correcao-total-e-regra-de-ouro.md": {
@@ -396,9 +396,9 @@
     "semantic_hash": "dad3396978f67010543ff0b5c436df15"
   },
   "agent-workflows/workflows/rbac.yaml": {
-    "mtime": 1797249644.021624,
-    "seen": 1797696760.791696,
-    "ast_hash": "f781e06253ce69dbda98d96781bdfb2d",
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.1706865,
+    "ast_hash": "ee7ce01a600d00561d833b9d984e3e72",
     "semantic_hash": ""
   },
   "lab-infra/k8s/networkpolicy.yaml": {
@@ -630,10 +630,10 @@
     "semantic_hash": "5787211dd482e9cbcee0a66a03d8f962"
   },
   "open-eda-labs.github.io/docs/architecture/alvo/agentes.md": {
-    "mtime": 1797253113.2607388,
-    "seen": 1797696760.792159,
-    "ast_hash": "6ae01f27ff1a13c5b0c0ae0b0db97080",
-    "semantic_hash": "6ae01f27ff1a13c5b0c0ae0b0db97080"
+    "mtime": 1797716232.1193295,
+    "seen": 1797716248.1764667,
+    "ast_hash": "2231e4417502a8a13ba421c92f8c256d",
+    "semantic_hash": ""
   },
   "open-eda-labs.github.io/docs/architecture/alvo/arquitetura-alvo.html": {
     "mtime": 1797253113.2672625,
@@ -1326,80 +1326,80 @@
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/01-extrato-spi-diverge/case.yaml": {
-    "mtime": 1797653652.8812501,
-    "seen": 1797696760.7918756,
+    "mtime": 1797716189.4864495,
+    "seen": 1797716248.1734152,
     "ast_hash": "d6240bb6408686bba3860952baa3a4a0",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/01-extrato-spi-diverge/hidden/hidden_test.go": {
-    "mtime": 1797654710.6515858,
-    "seen": 1797696760.7918768,
+    "mtime": 1797716189.4869437,
+    "seen": 1797716248.1734183,
     "ast_hash": "ba92ab04e72e50b134d9438b10d427ff",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/03-mais-efeitos-que-chaves/case.yaml": {
-    "mtime": 1797653652.886688,
-    "seen": 1797696760.7918782,
+    "mtime": 1797716189.487638,
+    "seen": 1797716248.173421,
     "ast_hash": "45b9871738f967ac6743c4a99857dd94",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/03-mais-efeitos-que-chaves/hidden/hidden.rs": {
-    "mtime": 1797654595.3891544,
-    "seen": 1797696760.7918794,
+    "mtime": 1797716189.4877625,
+    "seen": 1797716248.173423,
     "ast_hash": "40895acf66574bd7336e0184ba4d2d1e",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/04-leitura-diverge-fila-zerada/case.yaml": {
-    "mtime": 1797653652.8920588,
-    "seen": 1797696760.7918808,
+    "mtime": 1797716189.4877625,
+    "seen": 1797716248.1734262,
     "ast_hash": "c23cccf19db6873a0df30572b4b997f7",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/04-leitura-diverge-fila-zerada/hidden/HiddenTest.java": {
-    "mtime": 1797656282.6563175,
-    "seen": 1797696760.7918823,
+    "mtime": 1797716189.4885247,
+    "seen": 1797716248.1734285,
     "ast_hash": "201772fb7bd8a21300a712d899c87b21",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/06-p99-sobe-em-todas-as-contas/case.yaml": {
-    "mtime": 1797653652.8973038,
-    "seen": 1797696760.7918837,
+    "mtime": 1797716189.4885247,
+    "seen": 1797716248.1734304,
     "ast_hash": "90cb226473b16e129cc6cb9d06b2f044",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/06-p99-sobe-em-todas-as-contas/hidden/hidden.rs": {
-    "mtime": 1797654595.391009,
-    "seen": 1797696760.7918854,
+    "mtime": 1797716189.4895358,
+    "seen": 1797716248.173433,
     "ast_hash": "b38515df9d322bdbdc3c96525d6a3f7e",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/07-vazao-cai-com-janela-cheia/case.yaml": {
-    "mtime": 1797653652.902817,
-    "seen": 1797696760.7918866,
+    "mtime": 1797716189.4895358,
+    "seen": 1797716248.1734354,
     "ast_hash": "78f0cff10181a8fc15bf92d672879903",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/07-vazao-cai-com-janela-cheia/hidden/hidden_test.go": {
-    "mtime": 1797654710.6535192,
-    "seen": 1797696760.7918878,
+    "mtime": 1797716189.4900022,
+    "seen": 1797716248.1734376,
     "ast_hash": "bff33134de29df257139bdd3b4374148",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/09-cliente-ve-movimento-alheio/case.yaml": {
-    "mtime": 1797653652.9084017,
-    "seen": 1797696760.7918894,
+    "mtime": 1797716189.4900022,
+    "seen": 1797716248.1734402,
     "ast_hash": "e30282703649b64287bfba8d37616120",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/09-cliente-ve-movimento-alheio/hidden/HiddenTest.java": {
-    "mtime": 1797655904.0761867,
-    "seen": 1797696760.7918906,
+    "mtime": 1797716189.4908216,
+    "seen": 1797716248.1734424,
     "ast_hash": "c25bb8cdfaa7deb9e0e3815b341ffb99",
     "semantic_hash": ""
   },
   "pay-platform/bench/check_case.py": {
-    "mtime": 1797654758.4996066,
-    "seen": 1797696760.791892,
+    "mtime": 1797716189.4908216,
+    "seen": 1797716248.1734443,
     "ast_hash": "f23c61f92c7da03c01295998b71435f2",
     "semantic_hash": ""
   },
@@ -1512,8 +1512,8 @@
     "semantic_hash": ""
   },
   "pay-platform/e2e/test_chaos.py": {
-    "mtime": 1797649451.4724884,
-    "seen": 1797696760.7919173,
+    "mtime": 1797716189.4924762,
+    "seen": 1797716248.173797,
     "ast_hash": "63553878d3e25974dd93a4ef911b5669",
     "semantic_hash": ""
   },
@@ -2022,51 +2022,51 @@
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/01-extrato-spi-diverge/symptom.md": {
-    "mtime": 1797653672.2321675,
-    "seen": 1797696760.7921915,
+    "mtime": 1797716189.487638,
+    "seen": 1797716248.1767662,
     "ast_hash": "7220fde03854e26639a9b3300d9aa791",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/03-mais-efeitos-que-chaves/symptom.md": {
-    "mtime": 1797653672.2336957,
-    "seen": 1797696760.792193,
+    "mtime": 1797716189.4877625,
+    "seen": 1797716248.1767693,
     "ast_hash": "61f07bce0b13cad01197f37ff7088b53",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/04-leitura-diverge-fila-zerada/symptom.md": {
-    "mtime": 1797653672.2349346,
-    "seen": 1797696760.7921946,
+    "mtime": 1797716189.4885247,
+    "seen": 1797716248.1767716,
     "ast_hash": "98254106e23593e7f8a243d74ae465d2",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/06-p99-sobe-em-todas-as-contas/symptom.md": {
-    "mtime": 1797653672.2361643,
-    "seen": 1797696760.7921965,
+    "mtime": 1797716189.4895358,
+    "seen": 1797716248.1767738,
     "ast_hash": "2b771d4a26f80e1315ffb151d45d6c48",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/07-vazao-cai-com-janela-cheia/symptom.md": {
-    "mtime": 1797654470.868455,
-    "seen": 1797696760.792199,
+    "mtime": 1797716189.4900022,
+    "seen": 1797716248.176777,
     "ast_hash": "e2f134e9c373f2847968007d477ce4ea",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/09-cliente-ve-movimento-alheio/symptom.md": {
-    "mtime": 1797653672.2387567,
-    "seen": 1797696760.792205,
+    "mtime": 1797716189.4908216,
+    "seen": 1797716248.1767802,
     "ast_hash": "77dd098b1cb18c4d689ccee06bd95d48",
     "semantic_hash": ""
   },
   "pay-platform/deploy/README.md": {
-    "mtime": 1797649448.5137923,
-    "seen": 1797696760.7922065,
+    "mtime": 1797716189.4908216,
+    "seen": 1797716248.1767833,
     "ast_hash": "34f65e442a04caddc3811a15b4916f7b",
     "semantic_hash": ""
   },
   "pay-platform/docs/PROGRESSO.md": {
-    "mtime": 1797683995.8032773,
-    "seen": 1797696760.7922087,
-    "ast_hash": "975a482e0cbcd6d3a914a78a5bbc96bf",
+    "mtime": 1797716206.4602678,
+    "seen": 1797716248.1767855,
+    "ast_hash": "e344f93101e81a9477745c9ff7cb8c29",
     "semantic_hash": ""
   },
   "pay-platform/docs/ambiente-nuvem.md": {
@@ -2076,8 +2076,8 @@
     "semantic_hash": ""
   },
   "pay-platform/docs/bancada.md": {
-    "mtime": 1797683980.0788455,
-    "seen": 1797696760.7922122,
+    "mtime": 1797716189.4908216,
+    "seen": 1797716248.1768084,
     "ast_hash": "95454a45706712f92866ffddd47a7b7c",
     "semantic_hash": ""
   },
@@ -2088,9 +2088,9 @@
     "semantic_hash": ""
   },
   "pay-platform/docs/plano-nuvem.md": {
-    "mtime": 1797656943.8050246,
-    "seen": 1797696760.7922153,
-    "ast_hash": "7146e8412d8298cd69a13c94d46dc722",
+    "mtime": 1797716206.460497,
+    "seen": 1797716248.1768284,
+    "ast_hash": "bb29f9a47555468341e6f7750394743c",
     "semantic_hash": ""
   },
   "pay-platform/docs/servico.md": {
@@ -2175,6 +2175,432 @@
     "mtime": 1797465170.874522,
     "seen": 1797696760.7922935,
     "ast_hash": "39746473509c6427c3e86f10f801555a",
+    "semantic_hash": ""
+  },
+  "agent-workflows/.github/workflows/release.yml": {
+    "mtime": 1797714561.216418,
+    "seen": 1797716248.1705186,
+    "ast_hash": "19b5373f6b6aa7a45119c2c88c31826d",
+    "semantic_hash": ""
+  },
+  "agent-workflows/steps/triage/collect.py": {
+    "mtime": 1797716080.9076645,
+    "seen": 1797716248.170534,
+    "ast_hash": "4b01ed904d54f59e74f5bb30ac97d12c",
+    "semantic_hash": ""
+  },
+  "agent-workflows/steps/triage/fixtures/demo-dependency-down.yaml": {
+    "mtime": 1797714561.2197194,
+    "seen": 1797716248.1705353,
+    "ast_hash": "a82ec464f0f68705f29c0773cb5d79ef",
+    "semantic_hash": ""
+  },
+  "agent-workflows/steps/triage/fixtures/demo-error-rate-5xx.yaml": {
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.170537,
+    "ast_hash": "c01400b8d838a3605b2a00446e0d42f2",
+    "semantic_hash": ""
+  },
+  "agent-workflows/steps/triage/fixtures/demo-latency-p95.yaml": {
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.1705387,
+    "ast_hash": "a4a5f2dc41af99e5aa5bee4ca011e501",
+    "semantic_hash": ""
+  },
+  "agent-workflows/steps/triage/fixtures/demo-metric-drift.yaml": {
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.17054,
+    "ast_hash": "4a2f63e58fd86dfc181884844e12d9ff",
+    "semantic_hash": ""
+  },
+  "agent-workflows/steps/triage/fixtures/demo-pool-saturation.yaml": {
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.1705418,
+    "ast_hash": "9e7b84384b1d548b500cf124660741e7",
+    "semantic_hash": ""
+  },
+  "agent-workflows/steps/triage/fixtures/pay-recon-violation.yaml": {
+    "mtime": 1797715824.9796169,
+    "seen": 1797716248.1705432,
+    "ast_hash": "c66a88128d61c7a2b98395412eb3947f",
+    "semantic_hash": ""
+  },
+  "agent-workflows/steps/triage/io.py": {
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.1705453,
+    "ast_hash": "abadaab3e692f3a702842f986b9b162a",
+    "semantic_hash": ""
+  },
+  "agent-workflows/steps/triage/load.py": {
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.1705468,
+    "ast_hash": "2c7f36b8c501de70163bf3a4de1fe994",
+    "semantic_hash": ""
+  },
+  "agent-workflows/steps/triage/publish.py": {
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.170549,
+    "ast_hash": "6c5bf5e9b43d02718570c679d5c60f15",
+    "semantic_hash": ""
+  },
+  "agent-workflows/steps/triage/triage.py": {
+    "mtime": 1797715836.8686233,
+    "seen": 1797716248.1705508,
+    "ast_hash": "f5bdd7a1e9a081aa91ab02d627766494",
+    "semantic_hash": ""
+  },
+  "agent-workflows/tests/conftest.py": {
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.1705523,
+    "ast_hash": "5c3b2ac8e6b8d96eccee31cc4ec56aaa",
+    "semantic_hash": ""
+  },
+  "agent-workflows/tests/test_triage_e2e.py": {
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.170656,
+    "ast_hash": "cfb89e94e43682eded272c758196f4a9",
+    "semantic_hash": ""
+  },
+  "agent-workflows/tests/test_triage_steps.py": {
+    "mtime": 1797716019.2524703,
+    "seen": 1797716248.170658,
+    "ast_hash": "ba13b53cf10c0e83782515a7cb1bff6b",
+    "semantic_hash": ""
+  },
+  "agent-workflows/tests/triage_support.py": {
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.1706598,
+    "ast_hash": "46b900955d19ffbe04b5f7b11bc3991c",
+    "semantic_hash": ""
+  },
+  "agent-workflows/workflows/alert-triage.yaml": {
+    "mtime": 1797716133.823851,
+    "seen": 1797716248.1706614,
+    "ast_hash": "8e738eface2ace26c43f9ca357da110e",
+    "semantic_hash": ""
+  },
+  "agent-workflows/workflows/maven-cache.yaml": {
+    "mtime": 1797714561.219741,
+    "seen": 1797716248.1706626,
+    "ast_hash": "de3376a3c6616b3f481e8c195173c8f8",
+    "semantic_hash": ""
+  },
+  "triage-contract/tests/test_allowed_fields.py": {
+    "mtime": 1797714584.832419,
+    "seen": 1797716248.1753519,
+    "ast_hash": "fbf9669dc9bd7ce2665f255af5624ae6",
+    "semantic_hash": ""
+  },
+  "triage-eval/gates/g-p1.yaml": {
+    "mtime": 1797714560.5094078,
+    "seen": 1797716248.175409,
+    "ast_hash": "682864069d3c79e7dddfa4c56b6f59b8",
+    "semantic_hash": ""
+  },
+  "triage-eval/pyproject.toml": {
+    "mtime": 1797714560.5098047,
+    "seen": 1797716248.1754115,
+    "ast_hash": "cc56575f69a3ed4ff9053fa15dc6fa52",
+    "semantic_hash": ""
+  },
+  "triage-eval/queries.yaml": {
+    "mtime": 1797715718.400817,
+    "seen": 1797716248.1754136,
+    "ast_hash": "e13ae879ef033b3f4fe647d45fbac821",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/__init__.py": {
+    "mtime": 1797714560.509931,
+    "seen": 1797716248.1754153,
+    "ast_hash": "8997c52ca3b8229cacc45a08fc1d5040",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/audit.py": {
+    "mtime": 1797714560.5099492,
+    "seen": 1797716248.1754165,
+    "ast_hash": "8984666062dd621957695d410fb8c1e7",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/canary.py": {
+    "mtime": 1797714560.5099492,
+    "seen": 1797716248.175418,
+    "ast_hash": "e167b695539287aba9b3c70137bc1b7f",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/cli.py": {
+    "mtime": 1797715479.3598206,
+    "seen": 1797716248.1754198,
+    "ast_hash": "7204682aa9914d794b7219bd276dc9a3",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/context.py": {
+    "mtime": 1797715479.3608665,
+    "seen": 1797716248.1754217,
+    "ast_hash": "8194b1a1004c128a3ce06ba5941309c9",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/contract/__init__.py": {
+    "mtime": 1797714560.5101628,
+    "seen": 1797716248.1754234,
+    "ast_hash": "c0a9a11996fb0ae4aec3c00b20de2fbb",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/contract/alert-event.yaml": {
+    "mtime": 1797714560.5101628,
+    "seen": 1797716248.1754253,
+    "ast_hash": "e3d7ac821245f4fe72261a75a3849e26",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/contract/recommendation.yaml": {
+    "mtime": 1797714560.5101628,
+    "seen": 1797716248.1754267,
+    "ast_hash": "6a9487a48918627d5414490aa596f33f",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/gen.py": {
+    "mtime": 1797714560.5101628,
+    "seen": 1797716248.1754284,
+    "ast_hash": "fec850a13fc0936ce056d437dfaafbe0",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/jsonl.py": {
+    "mtime": 1797714560.5101628,
+    "seen": 1797716248.1754296,
+    "ast_hash": "345e4b09dd3c812b53e912f8d2af0c18",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/judge.py": {
+    "mtime": 1797714560.5101628,
+    "seen": 1797716248.1754315,
+    "ast_hash": "8ff36c9587bbb1f8ed66ebf42f6605d5",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/llm.py": {
+    "mtime": 1797714560.5101628,
+    "seen": 1797716248.1754332,
+    "ast_hash": "4096d5879d668cf7e94ed0dbefd922dc",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/models.py": {
+    "mtime": 1797714560.5101628,
+    "seen": 1797716248.175435,
+    "ast_hash": "b3f9f5672c4447ffd279e7458f87e44e",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/queries.py": {
+    "mtime": 1797715479.3608665,
+    "seen": 1797716248.1754367,
+    "ast_hash": "2cc0a6d42e0e99dfb7860e3b07b7f573",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/queries.yaml": {
+    "mtime": 1797715718.400817,
+    "seen": 1797716248.1754384,
+    "ast_hash": "e13ae879ef033b3f4fe647d45fbac821",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/report.py": {
+    "mtime": 1797714560.5101628,
+    "seen": 1797716248.17544,
+    "ast_hash": "945b05ffa955947be0507d3ce40db23a",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/run.py": {
+    "mtime": 1797715479.361016,
+    "seen": 1797716248.1754415,
+    "ast_hash": "6e885bcbd10b96c128f50ddd6e4e519a",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/fixtures/contract-examples/alert-event.yaml": {
+    "mtime": 1797714560.5107753,
+    "seen": 1797716248.1754434,
+    "ast_hash": "0f0223485f7f870bbe23b3db1cc6c396",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/fixtures/contract-examples/recommendation.yaml": {
+    "mtime": 1797714560.5108302,
+    "seen": 1797716248.175445,
+    "ast_hash": "879c9bd74b444428525f6f51fdef9731",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_audit.py": {
+    "mtime": 1797714560.5108302,
+    "seen": 1797716248.1754467,
+    "ast_hash": "74992d02c875aef430ec8e9d4d4d63d4",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_canary.py": {
+    "mtime": 1797714560.5108302,
+    "seen": 1797716248.1754484,
+    "ast_hash": "a3588f188bc5a17241eae45255407b9a",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_cli.py": {
+    "mtime": 1797715479.361016,
+    "seen": 1797716248.1754506,
+    "ast_hash": "68d8476263fc794fe46abacca41ec49d",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_context.py": {
+    "mtime": 1797714560.5108302,
+    "seen": 1797716248.1754525,
+    "ast_hash": "2c79dc8516707128f04ff2a271de39b2",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_contract.py": {
+    "mtime": 1797714560.5108302,
+    "seen": 1797716248.1754541,
+    "ast_hash": "6af9e838bb24d46a0b211925a1020c23",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_gen.py": {
+    "mtime": 1797714560.5108302,
+    "seen": 1797716248.1754558,
+    "ast_hash": "03459540a9de54f20f47b847165f63e4",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_judge.py": {
+    "mtime": 1797714560.5108302,
+    "seen": 1797716248.175457,
+    "ast_hash": "c95152820d3c1c5a45e47c94b882843a",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_llm.py": {
+    "mtime": 1797714560.5108302,
+    "seen": 1797716248.1754582,
+    "ast_hash": "04a5a5050c6bf56e9ef0d509915561f2",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_models.py": {
+    "mtime": 1797714560.5108302,
+    "seen": 1797716248.17546,
+    "ast_hash": "be5cc4b7b97cb910ed34d7d2769bd0be",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_packs.py": {
+    "mtime": 1797714754.376425,
+    "seen": 1797716248.1754615,
+    "ast_hash": "c030e755e254fe7841d7fa496b59d57a",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_queries.py": {
+    "mtime": 1797715479.361016,
+    "seen": 1797716248.1754637,
+    "ast_hash": "1f2bef22a4c63ba1d2fe75608ad7bfb5",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_report.py": {
+    "mtime": 1797714560.5108302,
+    "seen": 1797716248.1754649,
+    "ast_hash": "2094028ef06b8f024c9c30b942b42980",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_run.py": {
+    "mtime": 1797715479.361416,
+    "seen": 1797716248.175467,
+    "ast_hash": "e2cc6e52828d3e1210e8e9d111964b95",
+    "semantic_hash": ""
+  },
+  "triage-eval/tests/test_triage.py": {
+    "mtime": 1797715479.361505,
+    "seen": 1797716248.1754687,
+    "ast_hash": "23a231dde339026b476e3662d306a8c6",
+    "semantic_hash": ""
+  },
+  "agent-workflows/docs/superpowers/plans/2026-12-08-alert-triage.md": {
+    "mtime": 1797714561.2187176,
+    "seen": 1797716248.1756296,
+    "ast_hash": "238a8ced5854057cf922df9297f43d0b",
+    "semantic_hash": ""
+  },
+  "agent-workflows/requirements-triage-dev.txt": {
+    "mtime": 1797714561.2187176,
+    "seen": 1797716248.1756492,
+    "ast_hash": "7750c6141c474423ab7d650acd6ff607",
+    "semantic_hash": ""
+  },
+  "agent-workflows/requirements-triage.txt": {
+    "mtime": 1797716123.9398835,
+    "seen": 1797716248.1756506,
+    "ast_hash": "522df74e3925474c64b6b2e4cb611825",
+    "semantic_hash": ""
+  },
+  "triage-contract/docs/allowed-fields.md": {
+    "mtime": 1797714584.832419,
+    "seen": 1797716248.1771667,
+    "ast_hash": "88c42eb477de4d9b904858b8b5357d62",
+    "semantic_hash": ""
+  },
+  "triage-eval/docs/kill-criteria.md": {
+    "mtime": 1797714560.5044181,
+    "seen": 1797716248.177188,
+    "ast_hash": "d2ce048130541b192347e6607e1fb721",
+    "semantic_hash": ""
+  },
+  "triage-eval/docs/rehearsal.md": {
+    "mtime": 1797714560.5089629,
+    "seen": 1797716248.1771898,
+    "ast_hash": "42752496afe0c4cd6286d46d47e8870b",
+    "semantic_hash": ""
+  },
+  "triage-eval/docs/superpowers/plans/2026-12-08-triage-eval-replay.md": {
+    "mtime": 1797714560.5090544,
+    "seen": 1797716248.1771915,
+    "ast_hash": "0c5bfea0578a73de80d7e648030fb8f1",
+    "semantic_hash": ""
+  },
+  "triage-eval/docs/superpowers/specs/2026-12-07-triage-eval-replay-design.md": {
+    "mtime": 1797714560.5090544,
+    "seen": 1797716248.1771936,
+    "ast_hash": "30a05c54674d899a7f1f0c03c67494ba",
+    "semantic_hash": ""
+  },
+  "triage-eval/prompts/judge.v1.md": {
+    "mtime": 1797714560.5094078,
+    "seen": 1797716248.1771953,
+    "ast_hash": "11eda84aa520ccf664163e56ae7fcec7",
+    "semantic_hash": ""
+  },
+  "triage-eval/prompts/triage.v1.md": {
+    "mtime": 1797714560.5101628,
+    "seen": 1797716248.1771965,
+    "ast_hash": "ef190b5c67cd42cbfe823d562259e55c",
+    "semantic_hash": ""
+  },
+  "triage-eval/runbooks/dependency_down.md": {
+    "mtime": 1797714560.5098047,
+    "seen": 1797716248.177198,
+    "ast_hash": "02990d44aa52b3a67f6749278258c298",
+    "semantic_hash": ""
+  },
+  "triage-eval/runbooks/error_rate.md": {
+    "mtime": 1797714560.509853,
+    "seen": 1797716248.1771998,
+    "ast_hash": "dcda385d7d9229668bc63af2a1b52a56",
+    "semantic_hash": ""
+  },
+  "triage-eval/runbooks/latency.md": {
+    "mtime": 1797714560.509853,
+    "seen": 1797716248.1772015,
+    "ast_hash": "6641d612988e3fd45f223951e84bd97c",
+    "semantic_hash": ""
+  },
+  "triage-eval/runbooks/metric_drift.md": {
+    "mtime": 1797714560.509853,
+    "seen": 1797716248.1772032,
+    "ast_hash": "1c8f2d9e39e12feb179427e55bc4879f",
+    "semantic_hash": ""
+  },
+  "triage-eval/runbooks/pool_saturation.md": {
+    "mtime": 1797714560.509853,
+    "seen": 1797716248.177205,
+    "ast_hash": "e74ed3c4202c127e5defb0364bcde3b8",
+    "semantic_hash": ""
+  },
+  "triage-eval/src/triage_eval/prompts/triage.v1.md": {
+    "mtime": 1797714560.5101628,
+    "seen": 1797716248.1772068,
+    "ast_hash": "ef190b5c67cd42cbfe823d562259e55c",
     "semantic_hash": ""
   }
 }
