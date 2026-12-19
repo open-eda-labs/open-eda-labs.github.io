@@ -180,9 +180,9 @@
     "semantic_hash": "21be7dcfd20209b43035bdeaec635dd8"
   },
   "open-eda-labs.github.io/docs/adr/README.md": {
-    "mtime": 1797253113.2559912,
-    "seen": 1797648326.926566,
-    "ast_hash": "786d438eb72f50db2b3cb170e5e6bec3",
+    "mtime": 1797649438.7483106,
+    "seen": 1797656956.5027192,
+    "ast_hash": "2285e43ddd8fb70136759d6f7a17fc84",
     "semantic_hash": ""
   },
   "open-eda-labs.github.io/docs/contradicoes-plano.md": {
@@ -1332,9 +1332,9 @@
     "semantic_hash": ""
   },
   "pay-platform/e2e/test_chaos.py": {
-    "mtime": 1797595475.150541,
-    "seen": 1797648326.9264514,
-    "ast_hash": "a17c6edf281dfc0b6070699a554324dd",
+    "mtime": 1797649451.4724884,
+    "seen": 1797656956.5007129,
+    "ast_hash": "63553878d3e25974dd93a4ef911b5669",
     "semantic_hash": ""
   },
   "pay-platform/e2e/test_flow.py": {
@@ -1908,15 +1908,15 @@
     "semantic_hash": ""
   },
   "pay-platform/deploy/README.md": {
-    "mtime": 1797594519.8282895,
-    "seen": 1797648326.9265823,
-    "ast_hash": "cc2169046d0af1919a3e16d5c4a70b8d",
+    "mtime": 1797649448.5137923,
+    "seen": 1797656956.503028,
+    "ast_hash": "34f65e442a04caddc3811a15b4916f7b",
     "semantic_hash": ""
   },
   "pay-platform/docs/PROGRESSO.md": {
-    "mtime": 1797648307.2084167,
-    "seen": 1797648326.926583,
-    "ast_hash": "145ea71f9619fdaf1f49a385ead03266",
+    "mtime": 1797656943.8053265,
+    "seen": 1797656956.5030296,
+    "ast_hash": "b431025ea05be3116cbb72aa010596b7",
     "semantic_hash": ""
   },
   "pay-platform/docs/ambiente-nuvem.md": {
@@ -1932,9 +1932,9 @@
     "semantic_hash": ""
   },
   "pay-platform/docs/plano-nuvem.md": {
-    "mtime": 1797599661.4810104,
-    "seen": 1797648326.9265857,
-    "ast_hash": "abbefa4270b4b4cc216497033ce78b12",
+    "mtime": 1797656943.8050246,
+    "seen": 1797656956.503063,
+    "ast_hash": "7146e8412d8298cd69a13c94d46dc722",
     "semantic_hash": ""
   },
   "pay-platform/docs/servico.md": {
@@ -2031,6 +2031,144 @@
     "mtime": 1797253113.2695584,
     "seen": 1797648326.9266047,
     "ast_hash": "34b90dc56674e5cbc6f1d44d6a53d60f",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/01-extrato-spi-diverge/case.yaml": {
+    "mtime": 1797653652.8812501,
+    "seen": 1797656956.5004227,
+    "ast_hash": "d6240bb6408686bba3860952baa3a4a0",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/01-extrato-spi-diverge/hidden/hidden_test.go": {
+    "mtime": 1797654710.6515858,
+    "seen": 1797656956.5004258,
+    "ast_hash": "ba92ab04e72e50b134d9438b10d427ff",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/03-mais-efeitos-que-chaves/case.yaml": {
+    "mtime": 1797653652.886688,
+    "seen": 1797656956.5004272,
+    "ast_hash": "45b9871738f967ac6743c4a99857dd94",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/03-mais-efeitos-que-chaves/hidden/hidden.rs": {
+    "mtime": 1797654595.3891544,
+    "seen": 1797656956.5004358,
+    "ast_hash": "40895acf66574bd7336e0184ba4d2d1e",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/04-leitura-diverge-fila-zerada/case.yaml": {
+    "mtime": 1797653652.8920588,
+    "seen": 1797656956.500437,
+    "ast_hash": "c23cccf19db6873a0df30572b4b997f7",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/04-leitura-diverge-fila-zerada/hidden/HiddenTest.java": {
+    "mtime": 1797656282.6563175,
+    "seen": 1797656956.500438,
+    "ast_hash": "201772fb7bd8a21300a712d899c87b21",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/06-p99-sobe-em-todas-as-contas/case.yaml": {
+    "mtime": 1797653652.8973038,
+    "seen": 1797656956.5004387,
+    "ast_hash": "90cb226473b16e129cc6cb9d06b2f044",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/06-p99-sobe-em-todas-as-contas/hidden/hidden.rs": {
+    "mtime": 1797654595.391009,
+    "seen": 1797656956.5004404,
+    "ast_hash": "b38515df9d322bdbdc3c96525d6a3f7e",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/07-vazao-cai-com-janela-cheia/case.yaml": {
+    "mtime": 1797653652.902817,
+    "seen": 1797656956.5004413,
+    "ast_hash": "78f0cff10181a8fc15bf92d672879903",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/07-vazao-cai-com-janela-cheia/hidden/hidden_test.go": {
+    "mtime": 1797654710.6535192,
+    "seen": 1797656956.500442,
+    "ast_hash": "bff33134de29df257139bdd3b4374148",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/09-cliente-ve-movimento-alheio/case.yaml": {
+    "mtime": 1797653652.9084017,
+    "seen": 1797656956.5004432,
+    "ast_hash": "e30282703649b64287bfba8d37616120",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/09-cliente-ve-movimento-alheio/hidden/HiddenTest.java": {
+    "mtime": 1797655904.0761867,
+    "seen": 1797656956.5004442,
+    "ast_hash": "c25bb8cdfaa7deb9e0e3815b341ffb99",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/check_case.py": {
+    "mtime": 1797654758.4996066,
+    "seen": 1797656956.5004451,
+    "ast_hash": "f23c61f92c7da03c01295998b71435f2",
+    "semantic_hash": ""
+  },
+  "open-eda-labs.github.io/docs/adr/0024-contas-por-semente-workload-observado.md": {
+    "mtime": 1797649431.1242619,
+    "seen": 1797656956.5027156,
+    "ast_hash": "3b3c1446a438de748b08ff72a20adfa1",
+    "semantic_hash": ""
+  },
+  "open-eda-labs.github.io/docs/adr/0025-medida-do-stream-contra-grpc-simples.md": {
+    "mtime": 1797649431.1255305,
+    "seen": 1797656956.5027168,
+    "ast_hash": "dfe3d3244a8eff884ce3499738d0f94d",
+    "semantic_hash": ""
+  },
+  "open-eda-labs.github.io/docs/adr/0026-deploy-do-workload-no-k3s.md": {
+    "mtime": 1797649431.126792,
+    "seen": 1797656956.5027175,
+    "ast_hash": "2ce026fe2d3b0c812eee62a7c164908b",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/01-extrato-spi-diverge/symptom.md": {
+    "mtime": 1797653672.2321675,
+    "seen": 1797656956.5030212,
+    "ast_hash": "7220fde03854e26639a9b3300d9aa791",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/03-mais-efeitos-que-chaves/symptom.md": {
+    "mtime": 1797653672.2336957,
+    "seen": 1797656956.503023,
+    "ast_hash": "61f07bce0b13cad01197f37ff7088b53",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/04-leitura-diverge-fila-zerada/symptom.md": {
+    "mtime": 1797653672.2349346,
+    "seen": 1797656956.5030236,
+    "ast_hash": "98254106e23593e7f8a243d74ae465d2",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/06-p99-sobe-em-todas-as-contas/symptom.md": {
+    "mtime": 1797653672.2361643,
+    "seen": 1797656956.5030246,
+    "ast_hash": "2b771d4a26f80e1315ffb151d45d6c48",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/07-vazao-cai-com-janela-cheia/symptom.md": {
+    "mtime": 1797654470.868455,
+    "seen": 1797656956.5030258,
+    "ast_hash": "e2f134e9c373f2847968007d477ce4ea",
+    "semantic_hash": ""
+  },
+  "pay-platform/bench/cases/09-cliente-ve-movimento-alheio/symptom.md": {
+    "mtime": 1797653672.2387567,
+    "seen": 1797656956.5030267,
+    "ast_hash": "77dd098b1cb18c4d689ccee06bd95d48",
+    "semantic_hash": ""
+  },
+  "pay-platform/docs/bancada.md": {
+    "mtime": 1797656943.8043919,
+    "seen": 1797656956.5030468,
+    "ast_hash": "554702e94e6871e41a0a60be31bd58c4",
     "semantic_hash": ""
   }
 }
