@@ -1056,9 +1056,9 @@
     "semantic_hash": ""
   },
   "pay-command-ms/main_test.go": {
-    "mtime": 1797620920.326338,
-    "seen": 1797696760.7918167,
-    "ast_hash": "b348dea6493bca04aa088e2fa5be1963",
+    "mtime": 1797726212.07212,
+    "seen": 1797727302.5821662,
+    "ast_hash": "a2ad808af70132253fca1b3d9dcac555",
     "semantic_hash": ""
   },
   "pay-command-ms/outbox.go": {
@@ -1092,9 +1092,9 @@
     "semantic_hash": ""
   },
   "pay-command-ms/spi_test.go": {
-    "mtime": 1797596389.7629802,
-    "seen": 1797696760.7918239,
-    "ast_hash": "ef74cfc0fc7ded76a0297e8f40791d2c",
+    "mtime": 1797726212.0725276,
+    "seen": 1797727302.582237,
+    "ast_hash": "91268e4fbb0e2d9719128510267f9c3e",
     "semantic_hash": ""
   },
   "pay-command-ms/sqlc.yaml": {
@@ -1326,9 +1326,9 @@
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/01-extrato-spi-diverge/case.yaml": {
-    "mtime": 1797716189.4864495,
-    "seen": 1797716248.1734152,
-    "ast_hash": "d6240bb6408686bba3860952baa3a4a0",
+    "mtime": 1797726473.8886154,
+    "seen": 1797727302.5828426,
+    "ast_hash": "c8811b954701635c2322c83016b17614",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/01-extrato-spi-diverge/hidden/hidden_test.go": {
@@ -1374,9 +1374,9 @@
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/07-vazao-cai-com-janela-cheia/case.yaml": {
-    "mtime": 1797716189.4895358,
-    "seen": 1797716248.1734354,
-    "ast_hash": "78f0cff10181a8fc15bf92d672879903",
+    "mtime": 1797726473.8895142,
+    "seen": 1797727302.582981,
+    "ast_hash": "635d55597d9233e88947df9b5ed37e2f",
     "semantic_hash": ""
   },
   "pay-platform/bench/cases/07-vazao-cai-com-janela-cheia/hidden/hidden_test.go": {
@@ -2064,9 +2064,9 @@
     "semantic_hash": ""
   },
   "pay-platform/docs/PROGRESSO.md": {
-    "mtime": 1797716206.4602678,
-    "seen": 1797716248.1767855,
-    "ast_hash": "e344f93101e81a9477745c9ff7cb8c29",
+    "mtime": 1797726770.1807725,
+    "seen": 1797727302.5865612,
+    "ast_hash": "7b4d34d4d75d06e36609cc222fbde7a0",
     "semantic_hash": ""
   },
   "pay-platform/docs/ambiente-nuvem.md": {
@@ -2601,6 +2601,12 @@
     "mtime": 1797714560.5101628,
     "seen": 1797716248.1772068,
     "ast_hash": "ef190b5c67cd42cbfe823d562259e55c",
+    "semantic_hash": ""
+  },
+  "pay-platform/.github/workflows/bench.yml": {
+    "mtime": 1797725569.8901904,
+    "seen": 1797727302.5828223,
+    "ast_hash": "acf34d007633bf014456785c6107292f",
     "semantic_hash": ""
   }
 }
