@@ -1,8 +1,10 @@
 # Graph Report - user  (2026-12-20)
 
 ## Corpus Check
-- 372 files · ~229,596 words
+- 434 files · ~229,836 words
 - Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 149 file(s) not represented in the graph (top: (none) 67, .edn 44, .patch 18)
+- WARNING: 149 of 600 files seen (25%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
 - 5896 nodes · 11736 edges · 351 communities (277 shown, 74 thin omitted)
@@ -322,20 +324,20 @@
 6. `make_run()` - 37 edges
 7. `RunResult` - 35 edges
 8. `QueryRegistry` - 35 edges
-9. `small_gates()` - 35 edges
-10. `client()` - 35 edges
+9. `client()` - 35 edges
+10. `small_gates()` - 35 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Medição de 2026-12-10` --references--> `main()`  [INFERRED]
   open-eda-labs.github.io/docs/adr/0012-ub-mode-crap-duplicacao-e-mutacao.md → agent-workflows/steps/fix/fix.py
-- `Job de CI da bancada (2026-12-19)` --references--> `TestStartWaitsForDatabase()`  [INFERRED]
-  pay-platform/docs/PROGRESSO.md → pay-command-ms/spi_test.go
 - `Decisão` --references--> `app`  [INFERRED]
   open-eda-labs.github.io/docs/adr/0026-deploy-do-workload-no-k3s.md → pay-command-ms/main.go
-- `O que o agente avaliado recebe` --references--> `QueryApiTest`  [INFERRED]
-  pay-platform/docs/bancada.md → pay-query-ms/src/test/java/labs/demo/QueryApiTest.java
-- `Regra de ouro (ADR-0005)` --references--> `App`  [INFERRED]
-  demo-lib/README.md → pay-query-ms/src/main/java/labs/demo/App.java
+- `Job de CI da bancada (2026-12-19)` --references--> `TestStartWaitsForDatabase()`  [INFERRED]
+  pay-platform/docs/PROGRESSO.md → pay-command-ms/spi_test.go
+- `Review Focus` --references--> `sim`  [INFERRED]
+  triage-eval/docs/superpowers/plans/2026-12-08-triage-eval-replay.md → pay-spi-sim/sim.go
+- `Task 10: Auditoria cega (`audit`)` --references--> `sim`  [INFERRED]
+  triage-eval/docs/superpowers/plans/2026-12-08-triage-eval-replay.md → pay-spi-sim/sim.go
 
 ## Import Cycles
 - 1-file cycle: `pay-ledger-ms/src/ledger.rs -> pay-ledger-ms/src/ledger.rs`
@@ -350,32 +352,32 @@
 - **Three agents sharing tech packs** — open_eda_labs_github_io_docs_architecture_alvo_arquitetura_alvo_alert_triage, open_eda_labs_github_io_docs_architecture_alvo_arquitetura_alvo_ci_fixer, open_eda_labs_github_io_docs_architecture_alvo_arquitetura_alvo_vuln_fixer, open_eda_labs_github_io_docs_architecture_alvo_arquitetura_alvo_tech_packs [EXTRACTED 0.95]
 - **Alert intake to LLM flow** — open_eda_labs_github_io_docs_architecture_workflows_grafana, open_eda_labs_github_io_docs_architecture_workflows_intake_adapter, open_eda_labs_github_io_docs_architecture_workflows_n_triage, open_eda_labs_github_io_docs_architecture_workflows_litellm [EXTRACTED 1.00]
 - **Alert intake to LLM triage flow** — open_eda_labs_github_io_docs_architecture_workflows_grafana, open_eda_labs_github_io_docs_architecture_workflows_intake_adapter, open_eda_labs_github_io_docs_architecture_workflows_n_triage, open_eda_labs_github_io_docs_architecture_workflows_litellm [EXTRACTED 1.00]
+- **Quatro passos do alert-triage** — agent_workflows_readme_triage_load, agent_workflows_readme_triage_collect, agent_workflows_readme_triage_triage, agent_workflows_readme_triage_publish [EXTRACTED 1.00]
 - **Escada de autonomia (D-25): Shadow E2, Recomendar E3, Aprovar E4, Auto-executar E5** — open_eda_labs_github_io_docs_plano_mestre_e2, open_eda_labs_github_io_docs_plano_mestre_e3, open_eda_labs_github_io_docs_plano_mestre_e4, open_eda_labs_github_io_docs_plano_mestre_e5 [EXTRACTED 1.00]
 - **Classes de dado D0 a D3 (D-42)** — dataclass_d0, dataclass_d1, dataclass_d2, dataclass_d3 [EXTRACTED 1.00]
 - **Fix loop: bump, verify, re-scan** — open_eda_labs_github_io_docs_architecture_fixer_bump, open_eda_labs_github_io_docs_architecture_fixer_verify, open_eda_labs_github_io_docs_architecture_fixer_rescan [EXTRACTED 1.00]
 - **Vuln-scan and vuln-fix pipeline** — open_eda_labs_github_io_docs_architecture_fixer_schedule, open_eda_labs_github_io_docs_architecture_fixer_scan, open_eda_labs_github_io_docs_architecture_fixer_bump, open_eda_labs_github_io_docs_architecture_fixer_verify, open_eda_labs_github_io_docs_architecture_fixer_rescan, open_eda_labs_github_io_docs_architecture_fixer_publish, open_eda_labs_github_io_docs_architecture_fixer_notify [EXTRACTED 1.00]
 - **Vuln fixer pipeline: schedule to notify** — open_eda_labs_github_io_docs_architecture_fixer_schedule, open_eda_labs_github_io_docs_architecture_fixer_scan, open_eda_labs_github_io_docs_architecture_fixer_bump, open_eda_labs_github_io_docs_architecture_fixer_verify, open_eda_labs_github_io_docs_architecture_fixer_rescan, open_eda_labs_github_io_docs_architecture_fixer_publish, open_eda_labs_github_io_docs_architecture_fixer_notify [EXTRACTED 1.00]
+- **Stack P2 do lab-infra** — lab_infra_readme_k3s, lab_infra_readme_argo_workflows, lab_infra_readme_influxdb, lab_infra_readme_grafana, lab_infra_readme_mlflow [EXTRACTED 1.00]
 - **Modulos do laboratorio** — open_eda_labs_github_io_docs_architecture_alvo_modulos_workload, open_eda_labs_github_io_docs_architecture_alvo_modulos_observability, open_eda_labs_github_io_docs_architecture_alvo_modulos_intake, open_eda_labs_github_io_docs_architecture_alvo_modulos_agents, open_eda_labs_github_io_docs_architecture_alvo_modulos_gateway, open_eda_labs_github_io_docs_architecture_alvo_modulos_inference [EXTRACTED 1.00]
 - **LiteLLM model backends and observability** — open_eda_labs_github_io_docs_architecture_workflows_litellm, open_eda_labs_github_io_docs_architecture_workflows_vllm, open_eda_labs_github_io_docs_architecture_workflows_gemma_4_31b, open_eda_labs_github_io_docs_architecture_workflows_decision_1_1, open_eda_labs_github_io_docs_architecture_workflows_mlflow, open_eda_labs_github_io_docs_architecture_workflows_switchyard [EXTRACTED 1.00]
 - **Caminho mínimo da PoC: P0, P1, P3, P5 (todo no laboratório)** — open_eda_labs_github_io_docs_plano_mestre_p0, open_eda_labs_github_io_docs_plano_mestre_p1, open_eda_labs_github_io_docs_plano_mestre_p3, open_eda_labs_github_io_docs_plano_mestre_p5 [EXTRACTED 1.00]
 - **Cadeia de ADRs do gateway e modelos** — open_eda_labs_github_io_docs_adr_0006_modelos_por_rota_no_gateway, open_eda_labs_github_io_docs_adr_0015_upstreams_do_gateway_vllm_local_e_hospedado_pago, open_eda_labs_github_io_docs_adr_0016_modelo_da_rota_fix_n2, open_eda_labs_github_io_docs_adr_0018_modulos_e_observabilidade [EXTRACTED 1.00]
 - **Servicos do workload de pagamentos** — open_eda_labs_github_io_docs_architecture_alvo_pagamentos_pay_command_ms, open_eda_labs_github_io_docs_architecture_alvo_pagamentos_pay_ledger_ms, open_eda_labs_github_io_docs_architecture_alvo_pagamentos_pay_risk_ms, open_eda_labs_github_io_docs_architecture_alvo_pagamentos_pay_query_ms, open_eda_labs_github_io_docs_architecture_alvo_pagamentos_pay_recon_job, open_eda_labs_github_io_docs_architecture_alvo_pagamentos_pay_spi_sim [EXTRACTED 1.00]
+- **Os quatro eventos do sistema** — pay_platform_events_readme_payment_updated, pay_platform_events_readme_ledger_changed, pay_platform_events_readme_return_received, pay_platform_events_readme_return_unapplied [EXTRACTED 1.00]
+- **Seis casos da primeira leva da bancada** — pay_platform_bench_cases_01_extrato_spi_diverge_symptom_sintoma, pay_platform_bench_cases_03_mais_efeitos_que_chaves_symptom_sintoma, pay_platform_bench_cases_04_leitura_diverge_fila_zerada_symptom_sintoma, pay_platform_bench_cases_06_p99_sobe_em_todas_as_contas_symptom_sintoma, pay_platform_bench_cases_07_vazao_cai_com_janela_cheia_symptom_sintoma, pay_platform_bench_cases_09_cliente_ve_movimento_alheio_symptom_sintoma [EXTRACTED 1.00]
+- **Serviços do workload de pagamentos** — pay_platform_docs_pagamentos_pay_command_ms, pay_platform_docs_pagamentos_pay_ledger_ms, pay_platform_docs_pagamentos_pay_risk_ms, pay_platform_docs_pagamentos_pay_query_ms, pay_platform_docs_pagamentos_pay_recon_job, pay_platform_docs_pagamentos_pay_spi_sim [EXTRACTED 1.00]
+- **Pipeline do G-P1 (run, judge, audit, report)** — triage_eval_readme_triage_eval_cli, triage_eval_readme_judge, triage_eval_readme_blind_review, triage_eval_docs_kill_criteria_g_p1_thresholds, triage_eval_docs_kill_criteria_verdict_logic [EXTRACTED 1.00]
+- **Pipeline de avaliação P1 (gen, run, judge, audit, report)** — triage_eval_docs_superpowers_specs_2026_12_07_triage_eval_replay_design_replay_set, triage_eval_docs_superpowers_specs_2026_12_07_triage_eval_replay_design_runner_run, triage_eval_docs_superpowers_specs_2026_12_07_triage_eval_replay_design_juiz_judge, triage_eval_docs_superpowers_specs_2026_12_07_triage_eval_replay_design_auditoria_cega_audit, triage_eval_docs_superpowers_specs_2026_12_07_triage_eval_replay_design_report [EXTRACTED 1.00]
 - **Workflow de triagem de quatro passos** — open_eda_labs_github_io_docs_plano_mestre_workflow_passo_1, open_eda_labs_github_io_docs_plano_mestre_workflow_passo_2, open_eda_labs_github_io_docs_plano_mestre_workflow_passo_3, open_eda_labs_github_io_docs_plano_mestre_workflow_passo_4 [EXTRACTED 1.00]
 - **ub-mode quality tools** — open_eda_labs_github_io_docs_adr_0012_ub_mode_crap_duplicacao_e_mutacao_crapper, open_eda_labs_github_io_docs_adr_0012_ub_mode_crap_duplicacao_e_mutacao_dryer, open_eda_labs_github_io_docs_adr_0012_ub_mode_crap_duplicacao_e_mutacao_mutator [EXTRACTED 1.00]
+- **Fluxo do vuln fixer: scan, fix, publish, notify** — agent_workflows_readme_step_scan, agent_workflows_readme_step_fix, agent_workflows_readme_step_publish, agent_workflows_readme_step_notify [EXTRACTED 1.00]
+- **Conferência de dinheiro nos três lados** — pay_recon_job_readme_rule5_settled_three_sides, pay_spi_sim_readme_spi_statement, pay_recon_job_readme_six_money_rules, pay_platform_events_readme_ledger_changed [INFERRED 0.75]
 - **ADRs que fecham a PoC** — open_eda_labs_github_io_docs_adr_0008_executor_argo_sem_ci_nativo_e_avaliador_por_saida, open_eda_labs_github_io_docs_adr_0009_fechamento_da_poc_escopo_e_definicoes, open_eda_labs_github_io_docs_poc_gate, open_eda_labs_github_io_docs_adr_0006_modelos_por_rota_no_gateway [INFERRED 0.85]
 - **Guardrails do N2: recusa, verify, sem segredo** — agent_step_images_readme_diff_refusal, agent_step_images_readme_verify_gate, agent_step_images_readme_no_secret_env [INFERRED 0.85]
 - **ADRs do workload de pagamentos na nuvem** — open_eda_labs_github_io_docs_adr_0019_workload_de_pagamentos, open_eda_labs_github_io_docs_adr_0020_demo_service_em_spring_boot_2_7, open_eda_labs_github_io_docs_adr_0021_agentes_por_tecnologia, open_eda_labs_github_io_docs_adr_0022_desenvolvimento_na_nuvem, open_eda_labs_github_io_docs_adr_0023_ci_fixer_por_webhook_do_github [INFERRED 0.85]
 - **Desenho do vuln fixer** — open_eda_labs_github_io_docs_adr_0005_correcao_total_e_regra_de_ouro, open_eda_labs_github_io_docs_adr_0007_n2_dentro_do_pod_do_fix, open_eda_labs_github_io_docs_architecture_fixer, open_eda_labs_github_io_docs_adr_0005_correcao_total_e_regra_de_ouro_regra_de_ouro [INFERRED 0.85]
-- **Fluxo do vuln fixer: scan, fix, publish, notify** — agent_workflows_readme_step_scan, agent_workflows_readme_step_fix, agent_workflows_readme_step_publish, agent_workflows_readme_step_notify [EXTRACTED 1.00]
-- **Quatro passos do alert-triage** — agent_workflows_readme_triage_load, agent_workflows_readme_triage_collect, agent_workflows_readme_triage_triage, agent_workflows_readme_triage_publish [EXTRACTED 1.00]
-- **Stack P2 do lab-infra** — lab_infra_readme_k3s, lab_infra_readme_argo_workflows, lab_infra_readme_influxdb, lab_infra_readme_grafana, lab_infra_readme_mlflow [EXTRACTED 1.00]
-- **Seis casos da primeira leva da bancada** — pay_platform_bench_cases_01_extrato_spi_diverge_symptom_sintoma, pay_platform_bench_cases_03_mais_efeitos_que_chaves_symptom_sintoma, pay_platform_bench_cases_04_leitura_diverge_fila_zerada_symptom_sintoma, pay_platform_bench_cases_06_p99_sobe_em_todas_as_contas_symptom_sintoma, pay_platform_bench_cases_07_vazao_cai_com_janela_cheia_symptom_sintoma, pay_platform_bench_cases_09_cliente_ve_movimento_alheio_symptom_sintoma [EXTRACTED 1.00]
-- **Os quatro eventos do sistema** — pay_platform_events_readme_payment_updated, pay_platform_events_readme_ledger_changed, pay_platform_events_readme_return_received, pay_platform_events_readme_return_unapplied [EXTRACTED 1.00]
-- **Serviços do workload de pagamentos** — pay_platform_docs_pagamentos_pay_command_ms, pay_platform_docs_pagamentos_pay_ledger_ms, pay_platform_docs_pagamentos_pay_risk_ms, pay_platform_docs_pagamentos_pay_query_ms, pay_platform_docs_pagamentos_pay_recon_job, pay_platform_docs_pagamentos_pay_spi_sim [EXTRACTED 1.00]
-- **Conferência de dinheiro nos três lados** — pay_recon_job_readme_rule5_settled_three_sides, pay_spi_sim_readme_spi_statement, pay_recon_job_readme_six_money_rules, pay_platform_events_readme_ledger_changed [INFERRED 0.75]
 - **Evidência do alvo do vuln fixer** — pay_query_ms_docs_dependency_proposal_simple_bumps, pay_query_ms_docs_dependency_proposal_breaking_bumps, pay_query_ms_docs_bump_matrix_bump_results, pay_query_ms_docs_osv_scan_scan_result [INFERRED 0.85]
-- **Pipeline do G-P1 (run, judge, audit, report)** — triage_eval_readme_triage_eval_cli, triage_eval_readme_judge, triage_eval_readme_blind_review, triage_eval_docs_kill_criteria_g_p1_thresholds, triage_eval_docs_kill_criteria_verdict_logic [EXTRACTED 1.00]
-- **Pipeline de avaliação P1 (gen, run, judge, audit, report)** — triage_eval_docs_superpowers_specs_2026_12_07_triage_eval_replay_design_replay_set, triage_eval_docs_superpowers_specs_2026_12_07_triage_eval_replay_design_runner_run, triage_eval_docs_superpowers_specs_2026_12_07_triage_eval_replay_design_juiz_judge, triage_eval_docs_superpowers_specs_2026_12_07_triage_eval_replay_design_auditoria_cega_audit, triage_eval_docs_superpowers_specs_2026_12_07_triage_eval_replay_design_report [EXTRACTED 1.00]
 - **Runbooks dos 5 tipos de alerta do demo-service** — triage_eval_runbooks_dependency_down, triage_eval_runbooks_error_rate, triage_eval_runbooks_latency, triage_eval_runbooks_metric_drift, triage_eval_runbooks_pool_saturation [INFERRED 0.95]
 
 ## Communities (351 total, 74 thin omitted)
@@ -1489,32 +1491,32 @@ Cohesion: 1.00
 Nodes (3): denied(), psql(), check_db.sh script
 
 ## Ambiguous Edges - Review These
-- `Base Spring Boot 2.7.18 com Jetty 9 (ADR-0020)` → `Premissa: sem Spring Boot`  [AMBIGUOUS]
+- `Premissa: sem Spring Boot` → `Base Spring Boot 2.7.18 com Jetty 9 (ADR-0020)`  [AMBIGUOUS]
   pay-query-ms/README.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **247 isolated node(s):** `KUBECONFIG`, `KUBECONFIG`, `WSL2`, `Pagina do projeto no GitHub Pages com Astryx (adiada)`, `Repositorio central open-eda-labs.github.io` (+242 more)
+- **247 isolated node(s):** `harness`, `harness`, `PATH`, `PATH`, `labs.demo:demo-lib` (+242 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2148 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **74 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `schemas/alert-event.yaml (envelope CloudEvents 1.0 com traceparent e dataref)` connect `triage-contract / triage-contract/README.md` to `test_schemas.py / parametrize`, `P3 Intake e Workflow de 4 passos / E1 Plataforma mínima em ambiente não pro`, `P5 Vuln fixer Maven, PR-only / Skill vuln-fix-maven: repara build/teste`, `P2 Laboratório base no notebook / P4 Medição de tool-calling local`, `AGENTS.md do triage-contract (instruções / D-42: Quatro classes de dado D0 a D3; D3`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
-- **What connects `KUBECONFIG`, `KUBECONFIG`, `WSL2` to the rest of the system?**
+- **Why does `sim` connect `sim / pay-spi-sim/internal/db/db.go` to `context.Context / app`, `pay-command-ms/main_test.go / pay-command-ms/main.go`, `ledger.pb.go / risk.pb.go`, `test_allowed_fields.py / rows()`, `ExecuteRequest / ExecuteResponse`, `time.Time / harness`, `2026-12-08-triage-eval-replay.md / Review Focus`?**
+  _High betweenness centrality (0.076) - this node is a cross-community bridge._
+- **What connects `harness`, `harness`, `PATH` to the rest of the system?**
   _247 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `test_judge.py / test_audit.py` be split into smaller, more focused modules?**
   _Cohesion score 0.05080884028252449 - nodes in this community are weakly interconnected._
-- **Why does `sim` connect `sim / pay-spi-sim/internal/db/db.go` to `context.Context / app`, `pay-command-ms/main_test.go / pay-command-ms/main.go`, `ledger.pb.go / risk.pb.go`, `test_allowed_fields.py / rows()`, `ExecuteRequest / ExecuteResponse`, `time.Time / harness`, `2026-12-08-triage-eval-replay.md / Review Focus`?**
-  _High betweenness centrality (0.066) - this node is a cross-community bridge._
+- **Why does `schemas/alert-event.yaml (envelope CloudEvents 1.0 com traceparent e dataref)` connect `triage-contract / triage-contract/README.md` to `test_schemas.py / parametrize`, `P3 Intake e Workflow de 4 passos / E1 Plataforma mínima em ambiente não pro`, `P5 Vuln fixer Maven, PR-only / Skill vuln-fix-maven: repara build/teste`, `P2 Laboratório base no notebook / P4 Medição de tool-calling local`, `AGENTS.md do triage-contract (instruções / D-42: Quatro classes de dado D0 a D3; D3`?**
+  _High betweenness centrality (0.067) - this node is a cross-community bridge._
 - **Should `report.py / test_report.py` be split into smaller, more focused modules?**
   _Cohesion score 0.06273546273546274 - nodes in this community are weakly interconnected._
 - **Why does `triage-contract` connect `triage-contract / triage-contract/README.md` to `PLANO_MESTRE.md / contradicoes-plano.md`, `P1 Replay offline / P0 Preparação e baseline`, `D-01: Cobrar independência do contrato e / WorkflowEventBinding + WorkflowTemplate `, `P3 Intake e Workflow de 4 passos / E1 Plataforma mínima em ambiente não pro`, `P5 Vuln fixer Maven, PR-only / Skill vuln-fix-maven: repara build/teste`, `AGENTS.md do triage-contract (instruções / D-42: Quatro classes de dado D0 a D3; D3`, `Workflow reutilizável de lint (yamllint, / PULL_REQUEST_TEMPLATE.md`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+  _High betweenness centrality (0.041) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
 
-- **What is the exact relationship between `Base Spring Boot 2.7.18 com Jetty 9 (ADR-0020)` and `Premissa: sem Spring Boot`?**
+- **What is the exact relationship between `Premissa: sem Spring Boot` and `Base Spring Boot 2.7.18 com Jetty 9 (ADR-0020)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
