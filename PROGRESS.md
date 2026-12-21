@@ -30,7 +30,7 @@ Leia este arquivo no início de toda sessão e atualize-o ao fim de cada tarefa.
 3. [ ] Telemetria provada dentro do k3s.
 4. [ ] Segundo teste: 36 rodadas com MiniMax e Nemotron.
 5. [ ] Medir de novo a base do vuln fixer.
-6. [~] Trocar `demo-service` por `pay-query-ms` no vuln fixer, nas regras de alerta e nos exemplos do contrato. Em PR (2026-12-20): vuln fixer (`agent-workflows#7`), exemplos (`triage-contract#3`) e perfil (`.github#4`). Faltam as cópias pinadas no `intake-adapter` e no `triage-eval`, depois do merge do `triage-contract#3`. Os `rule_id` `demo-*` ficam (chaves do registro e do replay). Os casos já medidos do replay ficam como estão. O `publish` ainda chama a API pelo nome antigo: não abrir PR real antes da troca.
+6. [~] Trocar `demo-service` por `pay-query-ms` no vuln fixer, nas regras de alerta e nos exemplos do contrato. Em PR (2026-12-20): vuln fixer (`agent-workflows#7`), exemplos (`triage-contract#3`) e perfil (`.github#4`). Mesclados em 2026-12-21; cópias pinadas de `triage-contract@69d165e` em PR (`intake-adapter#3`, `triage-eval#4`). O `burstgen` do `intake-adapter` ainda gera `demo-service`. Os `rule_id` `demo-*` ficam (chaves do registro e do replay). Os casos já medidos do replay ficam como estão. O `publish` ainda chama a API pelo nome antigo: não abrir PR real antes da troca.
 7. [ ] CI fixer: contrato, rota do GitHub e reprodução com Go; gerador de token da GitHub App.
 
 
