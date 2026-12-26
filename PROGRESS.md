@@ -11,7 +11,7 @@ Leia este arquivo no início de toda sessão e atualize-o ao fim de cada tarefa.
 1. [x] Aceitar o workload de pagamentos, o Spring Boot 2.7.18 e o plano da nuvem (ADR-0019, ADR-0020, ADR-0022).
 2. [ ] Abrir o fixer para Go, Rust e Python, o que muda a D-29, e criar a correção de código próprio (ADR-0021).
 3. [ ] Rota `fix-n2`: ficar no NIM ou ir para provedor pago (ADR-0015 e ADR-0016).
-4. [ ] CI fixer por webhook do GitHub, com a primeira porta pública do laboratório (ADR-0023).
+4. [x] CI fixer (ADR-0023): aceito em 2026-12-26 com consulta periódica à API, sem porta pública; webhook e Funnel depois. Meta de medição ainda proposta.
 5. [ ] ADR-0014 (MinIO próprio), D-44 (`rule_name` ausente) e versão do Jaeger.
 
 **Só o Rafa pode fazer**
@@ -31,7 +31,7 @@ Leia este arquivo no início de toda sessão e atualize-o ao fim de cada tarefa.
 4. [ ] Segundo teste: 36 rodadas com MiniMax e Nemotron.
 5. [ ] Medir de novo a base do vuln fixer.
 6. [x] Trocar `demo-service` por `pay-query-ms` no vuln fixer, nas regras de alerta e nos exemplos do contrato (2026-12-26; último PR `intake-adapter#4`). Ficam de propósito: `rule_id` `demo-*`, fixtures da triagem do `agent-workflows` (seguem o replay medido), medições antigas e o README do `lab-infra` (commits do Rafa pendentes de push).
-7. [ ] CI fixer: contrato, rota do GitHub e reprodução com Go; gerador de token da GitHub App.
+7. [ ] CI fixer: contrato (`triage-contract#4`), poller do GitHub no adapter (`intake-adapter#5`) e `collect` mais `reproduce` com Go (`agent-workflows#8`) em PR desde 2026-12-26; faltam o `ci-fix.yaml` com `fix` e `publish` em `DRY_RUN`, a imagem com Go e o gerador de token da GitHub App.
 
 
 ### Fechamento da PoC (ADR-0008 e ADR-0009, prazo de 4 dias)
@@ -91,6 +91,7 @@ Merges do kickoff ao ADR-0005 feitos; `demo-parent` e `demo-lib` 1.0.0 publicado
 
 | Data | Feito | Pendente | Decisões |
 | --- | --- | --- | --- |
+| 2026-12-26 | CI fixer, passos 1 e 2 do `ci-fixer.md`, com o gatilho aceito (consulta à API). Contrato: evento `ci.failed` e saída `ci_fix` (PR aberto, não reproduziu, precisa de pessoa), 107 testes. Adapter: poller do GitHub pelo mesmo caminho do webhook (`server.Ingest`: auditoria, MinIO, limites, despacho no `ci-fix`), travas de fork e branch do agente, `go test -race` verde. `agent-workflows`: `collect` (log pela API, token só de leitura) e `reproduce` (`go test -race` no commit do evento: `same`, `passed`, `different`), 189 + 79 testes. ub-mode nos arquivos novos: CRAP máx. 9,0, mutantes 0 vivos | Merge na ordem `triage-contract#4`, `intake-adapter#5`, `agent-workflows#8`. Passo 3 (`ci-fix.yaml`, `fix`, `publish` e `notify` em `DRY_RUN`), imagem com Go e sidecars de PostgreSQL e NATS. Nada rodou contra o GitHub de verdade | Escolhas do Claude: o poller lembra por 1 h o que foi aceito e consulta só execuções criadas na última hora; o corpo da API não é guardado (o `dataref` aponta para a execução na API); Workflow do CI fixer com nome `ci-fix-<hash>` |
 | 2026-12-26 | ub-mode remedido: `intake-adapter` na main com mutantes 266 mortos, 0 vivos e 0 sem cobertura, CRAP máx. 9,0 (dívida do ADR-0012 paga); `pay-command-ms` 210 mortos, 0 vivos; `pay-spi-sim` 55 mortos, 0 vivos (tabela do `pay-platform#5`) | Java segue fora do ub-mode (decisão do Rafa); o resto espera o Rafa (ADR-0023, G-P1) ou o ultrabook | Par `FailNext` de 4 linhas nos fakes de `dispatch` e `payload` fica: juntar pediria abstração sem segundo uso (ADR-0017, item 5) |
 | 2026-12-20 | Troca de `demo-service` por `pay-query-ms`: vuln fixer com os nomes num lugar só (`scan.py`), 235 testes verdes depois de 24 vermelhos; exemplos do contrato (86 testes) e perfil da org | Cópias pinadas do contrato no `intake-adapter` e no `triage-eval` (esperam o merge do `triage-contract#3`); fixer real não rodado contra o `pay-query-ms` (item "medir de novo a base"); `lab-infra` README ainda cita o `demo-service` com InfluxDB | `rule_id` `demo-*` mantidos; medições antigas do `demo-service` ficam com o nome antigo |
 | 2026-12-20 | Passada dos documentos no Graphify pela skill (`/graphify . --update`): 66 documentos re-extraídos por 4 subagentes, todos lidos até a última linha; grafo com 5.896 nós, 11.736 arestas e 351 comunidades. Nenhum dos 11 valores de `pay-platform/deploy/base/secrets/` aparece no grafo. `pay-platform#4`: caixas das ondas 0 a 2 conferidas no código | Rótulos das comunidades gerados pelos nós de maior grau, não revisados um a um; 8 arestas de laço no relatório de saúde | Export com `force`: os nós que sumiram eram ids semânticos antigos dos próprios arquivos re-extraídos |

@@ -2,6 +2,8 @@
 
 ## Estado
 
+Aceita pelo Rafa (item 1 das decisões no PROGRESS, junto com o ADR-0019, o ADR-0020 e o ADR-0022).
+
 Proposta de 2026-12-13 (Claude), a partir do pedido do Rafa de usar a convenção do Spring. Emenda o ADR-0002.
 
 O repositório passou a se chamar `pay-query-ms` em 2026-12-14. Onde este texto diz `demo-service`, leia `pay-query-ms`.

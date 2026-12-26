@@ -2,7 +2,9 @@
 
 ## Estado
 
-Proposta de 2026-12-13 (Claude), a pedido do Rafa. Se aceita, muda a premissa da D-41 (laboratório sem endereço público) e acrescenta uma fonte ao intake (D-36).
+Aceita pelo Rafa em 2026-12-26, **com a consulta periódica à API como gatilho inicial** (era o plano B). O webhook e o Funnel ficam para depois, quando a defesa da porta estiver provada. Assim a premissa da D-41 (laboratório sem endereço público) segue valendo por enquanto. A meta de medição (8 de 12, 3 de 3) segue proposta.
+
+Proposta de 2026-12-13 (Claude), a pedido do Rafa.
 
 ## Contexto
 
@@ -11,8 +13,8 @@ O CI dos serviços roda no GitHub Actions (D-28). Falha de CI tem gatilho, entra
 ## Decisão
 
 - **Agente novo, `ci-fix`**, como `WorkflowTemplate` do Argo: `collect`, `reproduce`, `fix`, `publish` e `notify`.
-- **Gatilho:** evento `workflow_run` com `conclusion: failure`, enviado pela mesma GitHub App que abre o PR.
-- **Entrada pelo `intake-adapter`**, numa porta separada que só responde a `POST /v1/github`, exposta por Tailscale Funnel.
+- **Gatilho (aceito):** o `intake-adapter` consulta `GET /repos/{repo}/actions/runs?status=failure` dos repositórios da lista, a cada poucos minutos, com token só de leitura. Cada execução nova vira um evento `ci.failed`, com o mesmo id (`run_id` e `run_attempt`) que o webhook daria. Escolha do Claude: o poller mora no adapter, e não num CronWorkflow, para que auditoria, dedup pelo nome do Workflow, limites e botão de desligar fiquem numa fronteira só.
+- **Depois:** evento `workflow_run` com `conclusion: failure`, enviado pela mesma GitHub App, numa porta separada do adapter que só responde a `POST /v1/github`, exposta por Tailscale Funnel. O evento normalizado é o mesmo, então o resto do fluxo não muda.
 - **Sem reprodução, sem correção:** se a falha não se repete no k3s, o agente avisa e para.
 - **Pacotes por tecnologia:** usam o mesmo comando de prova dos adaptadores do vuln fixer.
 - **Travas em código:** não mexe em CI, imagem, script nem enfraquece teste; ignora fork e as próprias branches; uma tentativa por commit; PR sempre em rascunho.
@@ -20,7 +22,7 @@ O CI dos serviços roda no GitHub Actions (D-28). Falha de CI tem gatilho, entra
 ## Alternativas
 
 - Webhook direto no Argo Server: ele suporta, mas ficaria exposto na internet.
-- Consulta periódica à API: dispensa endereço público. Fica como plano B.
+- Consulta periódica à API: dispensa endereço público. Escolhida para começar.
 - `gh webhook forward`: só para teste, segundo o GitHub.
 
 ## Consequências
