@@ -2,6 +2,8 @@
 
 ## Estado
 
+Aceita pelo Rafa (item 1 das decisões no PROGRESS, junto com o ADR-0019, o ADR-0020 e o ADR-0022).
+
 Proposta de 2026-12-13 (Claude), a pedido do Rafa.
 
 ## Contexto

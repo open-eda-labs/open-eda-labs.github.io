@@ -24,11 +24,11 @@ Convenção: `NNNN-titulo-curto.md`, numeração sequencial, com as seções Est
 | [0016](0016-modelo-da-rota-fix-n2.md) | Modelo da rota `fix-n2`: MiniMax M3.1 Flash, com Nemotron 3.5 Super de reserva (emenda o ADR-0006) | escolha aceita; resto proposto |
 | [0017](0017-regra-de-convencao-para-codigo-de-ia.md) | Regra de convenção para todo código escrito com IA (amplia o ADR-0001) | princípio pedido pelo Rafa; texto proposto |
 | [0018](0018-modulos-e-observabilidade.md) | Módulos plugáveis; Prometheus, Loki, Jaeger e NATS; modelos hospedados com rota fixa no LiteLLM | aceita |
-| [0019](0019-workload-de-pagamentos.md) | Workload de pagamentos com CQRS e duas sagas | proposta |
-| [0020](0020-demo-service-em-spring-boot-2-7.md) | `demo-service` em Spring Boot 2.7.18 (emenda o ADR-0002) | proposta |
+| [0019](0019-workload-de-pagamentos.md) | Workload de pagamentos com CQRS e duas sagas | aceita |
+| [0020](0020-demo-service-em-spring-boot-2-7.md) | `demo-service` em Spring Boot 2.7.18 (emenda o ADR-0002) | aceita |
 | [0021](0021-agentes-por-tecnologia.md) | Triagem e fixer por tecnologia, sem agente novo (muda a D-29) | proposta |
-| [0022](0022-desenvolvimento-na-nuvem.md) | Desenvolvimento pelo Claude na nuvem, contrato primeiro | proposta |
-| [0023](0023-ci-fixer-por-webhook-do-github.md) | Agente que corrige falha de CI, por webhook do GitHub (muda a premissa da D-41) | proposta |
+| [0022](0022-desenvolvimento-na-nuvem.md) | Desenvolvimento pelo Claude na nuvem, contrato primeiro | aceita |
+| [0023](0023-ci-fixer-por-webhook-do-github.md) | Agente que corrige falha de CI, por consulta à API do GitHub; webhook depois | aceita com consulta periódica; meta proposta |
 | [0024](0024-contas-por-semente-workload-observado.md) | Contas nascem por semente; o workload imita um pagamento instantâneo observado, não um banco | aceita |
 | [0025](0025-medida-do-stream-contra-grpc-simples.md) | "gRPC simples" é uma operação por chamada na comparação com o stream do ledger | aceita |
 | [0026](0026-deploy-do-workload-no-k3s.md) | Deploy do workload no k3s: charts oficiais, segredos fora do Git, usuários NATS por serviço | aceita |

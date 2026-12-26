@@ -11,7 +11,7 @@ Leia este arquivo no início de toda sessão e atualize-o ao fim de cada tarefa.
 1. [x] Aceitar o workload de pagamentos, o Spring Boot 2.7.18 e o plano da nuvem (ADR-0019, ADR-0020, ADR-0022).
 2. [ ] Abrir o fixer para Go, Rust e Python, o que muda a D-29, e criar a correção de código próprio (ADR-0021).
 3. [ ] Rota `fix-n2`: ficar no NIM ou ir para provedor pago (ADR-0015 e ADR-0016).
-4. [ ] CI fixer por webhook do GitHub, com a primeira porta pública do laboratório (ADR-0023).
+4. [x] CI fixer (ADR-0023): aceito em 2026-12-26 com consulta periódica à API, sem porta pública; webhook e Funnel depois. Meta de medição ainda proposta.
 5. [ ] ADR-0014 (MinIO próprio), D-44 (`rule_name` ausente) e versão do Jaeger.
 
 **Só o Rafa pode fazer**

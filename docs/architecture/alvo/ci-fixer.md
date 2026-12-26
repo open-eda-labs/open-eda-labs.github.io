@@ -1,6 +1,6 @@
 # CI fixer: agente que corrige falha de CI
 
-**Estado:** proposta de 2026-12-13, pedida pelo Rafa. Nada construído.
+**Estado:** aceito em 2026-12-26 (ADR-0023), **começando pela consulta periódica à API** no lugar do webhook. O `intake-adapter` consulta as execuções que falharam e gera o mesmo evento `ci.failed`; webhook e Funnel ficam para depois. Proposta de 2026-12-13, pedida pelo Rafa.
 
 **Em uma frase:** o CI de um serviço fica vermelho, o GitHub avisa o laboratório, o agente reproduz a falha no k3s, corrige e abre um PR em rascunho. Uma pessoa revisa e faz o merge.
 

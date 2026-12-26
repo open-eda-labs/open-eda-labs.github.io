@@ -2,6 +2,8 @@
 
 ## Estado
 
+Aceita pelo Rafa (item 1 das decisões no PROGRESS, junto com o ADR-0019, o ADR-0020 e o ADR-0022).
+
 Proposta de 2026-12-13 (Claude). O Rafa definiu o domínio (pagamentos, inspirado no Banco Central), as linguagens, gRPC bidirecional, NATS, REST na borda, CQRS e as sagas orquestrada e coreografada. O desenho abaixo espera o aceite.
 
 ## Contexto
